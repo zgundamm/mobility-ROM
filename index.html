@@ -220,7 +220,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-sheet{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;color:#12211f;
     --card:#fff;--ink:#12211f;--muted:#5b6f6b;--line:#c9d6d2;--chip:#eef3f1;--teal:#0b6e63;--teal2:#0a574e;
     --warnbg:#fdf3e3;--warn:#92400e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  /* 含九項訓練影響說明的最長內容也要一頁 A4：圖縮小、說明三欄、總結兩欄 */
+  /* 含十項訓練影響說明的最長內容也要一頁 A4：圖縮小、說明三欄、總結兩欄 */
   .report-sheet{line-height:1.4}
   .report-head{padding-bottom:4px;margin-bottom:5px}
   .report-head h2{font-size:16pt}
@@ -237,20 +237,20 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-grid{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
   .rpanel{padding:6px}.rpanel h3{font-size:9.5pt}
   .rpanel .rnote{font-size:7pt;margin-bottom:2px}
-  .rpanel svg{height:23mm;width:auto;max-width:100%;margin:0 auto}
+  .rpanel svg{height:19mm;width:auto;max-width:100%;margin:0 auto}
   .legend{font-size:6.8pt;margin-top:3px;gap:6px;flex-wrap:nowrap;white-space:nowrap}
-  table.report-table{font-size:7.9pt}
-  table.report-table th,table.report-table td{padding:2.2px 4px}
+  table.report-table{font-size:7.6pt}
+  table.report-table th,table.report-table td{padding:1.6px 4px}
   table.report-table .dt{display:none}
   .pill{font-size:7.2pt;padding:1px 6px}
   .report-summary{margin-top:6px}
   .report-summary h3{font-size:9.5pt;margin-bottom:3px}
   .report-summary .muted{font-size:7pt}
   .impact-grid{grid-template-columns:1fr 1fr 1fr;gap:4px}
-  .impact{padding:4px 6px}.impact h4{font-size:8.2pt;margin-bottom:2px}
-  .impact p{font-size:7.3pt;line-height:1.35;margin:1px 0}
+  .impact{padding:3px 5px}.impact h4{font-size:7.9pt;margin-bottom:1px}
+  .impact p{font-size:6.9pt;line-height:1.28;margin:1px 0}
   .report-summary ul{columns:2;column-gap:20px;padding-left:16px}
-  .report-summary li{font-size:7.8pt;line-height:1.4;margin:2px 0;break-inside:avoid}
+  .report-summary li{font-size:7.5pt;line-height:1.35;margin:2px 0;break-inside:avoid}
   .report-disc{margin-top:6px;font-size:7.2pt;line-height:1.4;padding:5px 8px}
 }
 </style>
@@ -411,7 +411,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   <section id="pane-report" class="hidden">
     <div class="card no-print">
       <h2>輸出報告</h2>
-      <p style="margin-top:0">建議<b>人物圖＋雷達圖兩者都看</b>：人物圖一眼看出哪一側、哪個關節受限；雷達圖看九個項目整體輪廓與左右差。報告以每項目、每邊<b>最新一筆</b>紀錄組成，缺項顯示「未檢測」。</p>
+      <p style="margin-top:0">建議<b>人物圖＋雷達圖兩者都看</b>：人物圖一眼看出哪一側、哪個關節受限；雷達圖看十個項目整體輪廓與左右差。報告以每項目、每邊<b>最新一筆</b>紀錄組成，缺項顯示「未檢測」。</p>
       <div class="row">
         <button class="btn" style="flex:1 1 42%" onclick="printReport()">列印／存 PDF（A4 一頁）</button>
         <button class="btn lime" style="flex:1 1 42%" onclick="exportReportPNG()">下載報告 PNG 圖片</button>
@@ -437,7 +437,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
       <div class="report-grid">
         <div class="rpanel">
           <h3>人物圖（正面）</h3>
-          <p class="rnote">畫面右側為本人左側。肩／髖取該側相關項目的最低達成率，顏色越紅越受限。</p>
+          <p class="rnote">畫面右側為本人左側。肩／髖取該側相關項目的最低達成率，胸椎為坐姿旋轉正面投影估算，顏色越紅越受限。</p>
           <div id="bodyMap"></div>
           <div class="legend">
             <span><i style="background:#177245"></i>≥90% 接近參考</span>
@@ -448,7 +448,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
           </div>
         </div>
         <div class="rpanel">
-          <h3>雷達圖（9 項目）</h3>
+          <h3>雷達圖（10 項目）</h3>
           <p class="rnote">軸為 AAOS 參考值的百分比，100% 虛線圈＝AAOS 參考；未檢測的項目不畫點（不以 0 計算）。</p>
           <div id="radarMap"></div>
           <div class="legend">
@@ -502,23 +502,23 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     </details>
     <details><summary>檢測報告怎麼看、怎麼輸出</summary>
       <ul>
-        <li><b>兩者都看</b>：人物圖（正面）標示肩／髖／膝／踝左右位置並依達成率上色，一眼看出哪側哪關節受限；雷達圖把 9 項目左右兩條線畫在同一張圖（軸為 AAOS 百分比），看整體輪廓與左右不對稱。</li>
+        <li><b>兩者都看</b>：人物圖（正面）標示肩／胸椎／髖／膝／踝左右位置並依達成率上色，一眼看出哪側哪關節受限；雷達圖把 10 項目左右兩條線畫在同一張圖（軸為 AAOS 百分比），看整體輪廓與左右不對稱。</li>
         <li>報告用每項目、每邊<b>最新一筆</b>紀錄組成，沒測的顯示「未檢測」，雷達圖不畫點、不以 0 計算；明細表列左、右、AAOS、左右差、達成率與狀態，總結列完成度、最受限前三項與左右不對稱（≥10°）提醒。</li>
         <li>達成率＝角度÷AAOS 參考值；≥90% 綠（接近參考）、75–89% 黃（輕度受限）、&lt;75% 紅（明顯受限），僅供前後追蹤，不是診斷分級。</li>
-        <li><b>輸出</b>：「列印／存 PDF」直接開啟列印視窗、只印報告一頁 A4，印表機選「另存為 PDF」即可存檔；「下載 PNG」產生完整報告圖片（九項訓練影響說明依實際換行完整顯示、不截斷）；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
+        <li><b>輸出</b>：「列印／存 PDF」直接開啟列印視窗、只印報告一頁 A4，印表機選「另存為 PDF」即可存檔；「下載 PNG」產生完整報告圖片（十項訓練影響說明依實際換行完整顯示、不截斷）；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
       </ul>
     </details>
     <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
     <details><summary>AAOS 參考值說明</summary>
-      <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
+      <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）、胸椎旋轉（坐姿）35°（胸腰椎旋轉參考值，本工具以正面投影估算）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
     </details>
     <details><summary>模型載入失敗怎麼辦？</summary>
-      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都有多個免費 CDN 來源：失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
+      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都都有多個免費 CDN 來源：失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
     </details>
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v15・GitHub Pages 版（2026-12-27）<br><a class="line-qr-wrap" href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener" aria-label="LINE 官方 @oos1684u，掃描 QR Code 或點按加入"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></a></p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v16・GitHub Pages 版（2026-12-27）<br><a class="line-qr-wrap" href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener" aria-label="LINE 官方 @oos1684u，掃描 QR Code 或點按加入"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></a></p>
 </div>
 
 <script>
@@ -560,7 +560,14 @@ var ITEMS=[
  {id:"ankle_df",name:"踝背屈",aaos:20,view:"側面・非負重",pose:"坐姿或仰躺、膝伸直，腳放鬆後主動把腳尖往小腿方向勾到最大（非負重，對照 AAOS 20°）。",
   cam:"手機架在被測側正側方，高度約踝高，小腿到腳尖入鏡、盡量靠近拍。",
   tips:["腳跟／腳尖點模型抓不到，請手動拖到正確位置","膝彎曲會讓背屈變大，要分開記錄、不要混比"],
-  pts:function(s){return [s==="L"?13:14,s==="L"?15:16,17,18];}}
+  pts:function(s){return [s==="L"?13:14,s==="L"?15:16,17,18];}},
+ {id:"thoracic_rot",name:"胸椎旋轉（坐姿）",short:"胸椎旋轉",aaos:35,view:"正面・坐姿",
+  pose:"坐姿雙腳踩地、膝約 90°，骨盆固定不轉、雙膝朝前，雙手抱胸或扶對側肩，軀幹向左／右旋轉到最大，頭跟著軀幹一起轉。參考值為胸腰椎旋轉約 35°。",
+  cam:"手機架正前方，高度約胸口，頭到骨盆完整入鏡，鏡頭正對身體正面。",
+  tips:["正面投影估算：以左右肩連線相對骨盆（左右髖）連線的投影長度估算旋轉角，不是直接量脊椎角度；左右比較與同拍法前後追蹤較可靠",
+        "骨盆跟著轉會高估角度，軀幹側彎也會灌水；骨盆與雙膝全程朝前，可請人輕扶骨盆確認",
+        "不要甩頭或用手臂借力，轉到最大停 1 秒再拍／凍結；手動標點時把左右肩、左右髖點放到照片實際位置"],
+  pts:function(){return [5,6,11,12];}}
 ];
 var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt:null,manual:false,liveStream:null,
   liveFacing:"environment",liveRunning:false,liveGen:0,liveBox:null,liveFrame:0,liveMiss:0,
@@ -633,11 +640,13 @@ function angVec(v,w){
   return Math.acos(Math.min(1,Math.max(-1,(v.x*w.x+v.y*w.y)/d)))*180/Math.PI;
 }
 function sub(a,b){return{x:a.x-b.x,y:a.y-b.y};}
+function lineTilt(a,b){return Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI;}
 function computeAngle(){
   if(!state.points)return null;
   var s=state.side,L=s==="L";
   var sh=P(L?5:6),el=P(L?7:8),wr=P(L?9:10),hip=P(L?11:12),knee=P(L?13:14),ank=P(L?15:16);
   var heel=P(17),toe=P(18);
+  var shL=P(5),shR=P(6),hipL=P(11),hipR=P(12);
   switch(state.item.id){
     case "sh_flex": case "sh_abd": return (hip&&sh&&el)?angAt(hip,sh,el):null;
     case "sh_ir": case "sh_er": return (el&&wr)?angVec(sub(wr,el),{x:0,y:-1}):null;
@@ -647,6 +656,15 @@ function computeAngle(){
     case "ankle_df": {
       if(!knee||!ank||!heel||!toe)return null;
       var c=angVec(sub(knee,ank),sub(toe,heel));return c===null?null:90-c;}
+    case "thoracic_rot": {
+      /* 正面投影估算：中立位肩連線長約為骨盆（左右髖）連線長的 1.55 倍；
+         軀幹旋轉 θ 時肩連線投影縮短為 cosθ 倍，骨盆固定時髖連線不變，
+         故 cosθ ≈（肩寬／髖寬）/1.55。骨盆跟著轉會高估，側彎也會灌水。 */
+      if(!shL||!shR||!hipL||!hipR)return null;
+      var sw=Math.hypot(shL.x-shR.x,shL.y-shR.y);
+      var hw=Math.hypot(hipL.x-hipR.x,hipL.y-hipR.y);
+      if(!hw)return null;
+      return Math.acos(Math.min(1,Math.max(0,(sw/hw)/1.55)))*180/Math.PI;}
   }
   return null;
 }
@@ -673,6 +691,29 @@ function compensations(){
   }
   if(id==="hip_flex"&&sh&&hip){var th=angVec(sub(sh,hip),{x:1,y:0});var td=Math.min(th,180-th);
     if(td>18)out.push("軀幹未平躺（偏離水平約 "+Math.round(td)+"°），骨盆可能後傾代償。");}
+  if(id==="thoracic_rot"){
+    var tShL=P(5),tShR=P(6),tHipL=P(11),tHipR=P(12);
+    if(tShL&&tShR&&tHipL&&tHipR){
+      var pelvisTilt=lineTilt(tHipL,tHipR),shoulderTilt=lineTilt(tShL,tShR);
+      if(Math.abs(pelvisTilt)>10)
+        out.push("骨盆傾斜約 "+Math.round(Math.abs(pelvisTilt))+"°，骨盆可能跟著轉動／側移，會高估旋轉角，請固定骨盆、雙膝朝前重拍。");
+      var bend=shoulderTilt-pelvisTilt;
+      if(Math.abs(bend)>10&&Math.abs(pelvisTilt)<=10)
+        out.push("肩連線相對骨盆連線傾斜約 "+Math.round(Math.abs(bend))+"°，可能有軀幹側彎代償，請保持軀幹直立旋轉。");
+      var shMidX=(tShL.x+tShR.x)/2,shMidY=(tShL.y+tShR.y)/2;
+      var hipMidX=(tHipL.x+tHipR.x)/2,hipMidY=(tHipL.y+tHipR.y)/2;
+      var torsoH=Math.abs(hipMidY-shMidY);
+      if(torsoH>0&&Math.abs(shMidX-hipMidX)>torsoH*0.22)
+        out.push("軀幹中心偏離骨盆中心，可能有側移／側彎代償，請坐正、骨盆固定再轉。");
+      var nose=P(0),noseConf=state.points[0]?state.points[0].conf:null;
+      var shW=Math.hypot(tShL.x-tShR.x,tShL.y-tShR.y);
+      if(nose&&shW>0&&(noseConf===null||noseConf>=0.35)){
+        var noseOff=(nose.x-shMidX)/shW; /* 向本人左轉時鼻應偏向畫面右側（正值） */
+        if((L&&noseOff<-0.22)||(!L&&noseOff>0.22))
+          out.push("頭部方向與所選邊別相反，可能轉錯邊或頭未跟著軀幹轉，請確認左／右側選擇。");
+      }
+    }
+  }
   if(id==="ankle_df"&&hip&&knee&&ank){var ka=angAt(hip,knee,ank);
     if(ka!==null&&ka<160)out.push("膝蓋彎曲（膝角約 "+Math.round(ka)+"°），腓腸肌放鬆會讓背屈變大；與膝伸直的紀錄分開比較。");}
   var need=state.item.pts(state.side),low=need.filter(function(i){return state.points[i]&&state.points[i].conf!==null&&state.points[i].conf<0.35;});
@@ -753,6 +794,14 @@ function drawLines(vis){
     ctx.beginPath();ctx.moveTo(ma.x*c.width,ma.y*c.height);ctx.lineTo(mb.x*c.width,mb.y*c.height);ctx.stroke();
   });
   var id=state.item.id,ref=null;
+  if(id==="thoracic_rot"&&state.points[5]&&state.points[6]&&state.points[11]&&state.points[12]){
+    ctx.strokeStyle="rgba(255,210,63,.95)";ctx.lineWidth=6;
+    [[5,6],[11,12]].forEach(function(bn){
+      var ma=stageMap(state.points[bn[0]]),mb=stageMap(state.points[bn[1]]);
+      ctx.beginPath();ctx.moveTo(ma.x*c.width,ma.y*c.height);
+      ctx.lineTo(mb.x*c.width,mb.y*c.height);ctx.stroke();
+    });
+  }
   if(id==="sh_ir"||id==="sh_er")ref=state.points[state.side==="L"?7:8];
   if(id==="hip_ir"||id==="hip_er")ref=state.points[state.side==="L"?13:14];
   if(ref){var mr=stageMap(ref);
@@ -830,7 +879,9 @@ function updateResult(){
   $("refMax").textContent=maxRef+"°";
   $("refFill").style.width=(a===null?0:Math.min(100,a/maxRef*100))+"%";
   $("refMark").style.left="calc("+(state.item.aaos/maxRef*100)+"% - 1px)";
-  $("aaosDiff").textContent=a===null?"":(a>=state.item.aaos?"已達／超過參考值":"距參考值 "+(state.item.aaos-a).toFixed(1)+"°");
+  var diffText=a===null?"":(a>=state.item.aaos?"已達／超過參考值":"距參考值 "+(state.item.aaos-a).toFixed(1)+"°");
+  if(state.item.id==="thoracic_rot")diffText=(diffText?diffText+"・":"")+"正面投影估算";
+  $("aaosDiff").textContent=diffText;
   var warns=compensations();
   $("warnBox").innerHTML=warns.length?'<div class="notice warn"><b>代償／品質提醒</b><br>'+warns.join("<br>")+"</div>":
     '<div class="notice ok">未偵測到明顯代償。存檔前仍請目視確認每個點位都在正確關節位置。</div>';
@@ -1062,6 +1113,7 @@ function updateLiveHud(angle){
   var sub="AAOS 參考 "+state.item.aaos+"°";
   if(angle!==null)sub+=angle>=state.item.aaos?"・已達／超過":"・距參考 "+(state.item.aaos-angle).toFixed(1)+"°";
   if(state.item.id==="ankle_df")sub+="・腳跟/腳尖為估計，凍結後請手動修正";
+  if(state.item.id==="thoracic_rot")sub+="・正面投影估算，骨盆固定不轉";
   $("liveAngleSub").textContent=sub;
   $("liveStats").textContent=
     (state.liveFps?state.liveFps.toFixed(1)+" FPS":"— FPS")+
@@ -1901,7 +1953,10 @@ var IMPACT={
    high:"膝屈活動度明顯較大，深蹲底部可能更需要膝關節穩定與控制。"},
  ankle_df:{low:"深蹲腳跟可能離地、膝前移受限，常見軀幹過度前傾或足外八代償。",
    ok:"深蹲膝前移的活動度大致足夠，仍需小腿肌力與足弓控制配合。",
-   high:"背屈活動度明顯較大，深蹲膝前移空間大，可能更需要足踝穩定與足弓控制。"}
+   high:"背屈活動度明顯較大，深蹲膝前移空間大，可能更需要足踝穩定與足弓控制。"},
+ thoracic_rot:{low:"高爾夫揮桿、揮拍、投擲等旋轉動作可能受限，常見以腰椎扭轉或骨盆提前轉動代償，旋轉力量傳遞效率可能下降。",
+   ok:"軀幹旋轉活動度大致足夠，揮桿、揮拍與投擲的旋轉表現更取決於髖胸分離與核心控制。",
+   high:"胸椎旋轉活動度明顯較大，旋轉動作可能更需要核心與肩胛穩定，避免只靠腰椎扭轉硬轉。"}
 };
 function pctOf(rec,it){return rec?rec.angle/it.aaos*100:null;}
 function statusOf(pct){
@@ -1988,6 +2043,7 @@ function summaryLines(d){
 }
 var BODY_GROUPS=[
   {name:"肩",ids:["sh_flex","sh_abd","sh_ir","sh_er"],y:118,off:64},
+  {name:"胸椎",ids:["thoracic_rot"],y:206,off:36},
   {name:"髖",ids:["hip_ir","hip_er","hip_flex"],y:300,off:40},
   {name:"膝",ids:["knee_flex"],y:408,off:42},
   {name:"踝",ids:["ankle_df"],y:508,off:44}
@@ -2003,7 +2059,7 @@ function groupInfo(d,side,group){
     tested:tested,total:group.ids.length};
 }
 function bodyMapSVG(d){
-  var s='<svg viewBox="0 0 420 545" role="img" aria-label="人物圖：肩髖膝踝左右達成率">';
+  var s='<svg viewBox="0 0 420 545" role="img" aria-label="人物圖：肩胸椎髖膝踝左右達成率">';
   s+='<text x="128" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--muted)">本人右</text>';
   s+='<text x="292" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--muted)">本人左</text>';
   /* 人體示意：正面，畫面右側為本人左側 */
@@ -2050,7 +2106,7 @@ function radarPoint(cx,cy,R,i,n,pct){
 }
 function radarSVG(d){
   var cx=210,cy=196,R=118,n=ITEMS.length;
-  var s='<svg viewBox="0 0 420 400" role="img" aria-label="雷達圖：九項目左右達成率">';
+  var s='<svg viewBox="0 0 420 400" role="img" aria-label="雷達圖：十項目左右達成率">';
   [25,50,75,100,120].forEach(function(v){
     var pts=ITEMS.map(function(it,i){
       var p=radarPoint(cx,cy,R,i,n,v);return p.x.toFixed(1)+","+p.y.toFixed(1);
@@ -2072,7 +2128,7 @@ function radarSVG(d){
     var bothMissing=row.lp===null&&row.rp===null;
     s+='<text x="'+lx.toFixed(1)+'" y="'+(ly+5).toFixed(1)+'" text-anchor="'+anchor+
       '" font-size="14.5" font-weight="700" style="fill:'+
-      (bothMissing?"var(--muted)":"var(--ink)")+'">'+it.name+"</text>";
+      (bothMissing?"var(--muted)":"var(--ink)")+'">'+(it.short||it.name)+"</text>";
   });
   [["L","#0b6e63"],["R","#d95d26"]].forEach(function(cfg){
     var side=cfg[0],color=cfg[1];
@@ -2267,7 +2323,7 @@ function drawRadarCanvas(ctx,d,cx,cy,R){
     var row=d.rows[i];
     ctx.fillStyle=(row.lp===null&&row.rp===null)?"#5b6f6b":"#12211f";
     ctx.font="700 21px 'Noto Sans TC',sans-serif";
-    ctx.fillText(it.name,lx,ly+7);
+    ctx.fillText(it.short||it.name,lx,ly+7);
   });
   [["L","#0b6e63"],["R","#d95d26"]].forEach(function(cfg){
     var side=cfg[0],color=cfg[1];
@@ -2303,7 +2359,7 @@ function buildReportCanvas(){
   var W=1240;
   var F="'Noto Sans TC',sans-serif";
   /* 先依實際換行量測每項說明、總結與聲明的行數，動態計算
-     每列高度與畫布總高，九項完整說明都不截斷。 */
+     每列高度與畫布總高，十項完整說明都不截斷。 */
   var mctx=document.createElement("canvas").getContext("2d");
   var colW=(W-108-24)/2;
   mctx.font="19.5px "+F;
@@ -2326,7 +2382,7 @@ function buildReportCanvas(){
   var discText="非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%／115%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。";
   var discLines=wrapLines(mctx,discText,W-156);
   var discBoxH=discLines.length*26+14;
-  /* 固定區塊高度：表頭 922＋表頭列 46＋9 列明細×44，
+  /* 固定區塊高度：表頭 922＋表頭列 46＋10 列明細×44，
      再加說明標題區 26+48、總結標題與聲明間距。 */
   var impactStart=922+46+d.rows.length*44+26+48;
   var H=impactStart+impactH+16+14+summaryH+20+discBoxH+202;
@@ -2373,9 +2429,9 @@ function buildReportCanvas(){
   rr(ctx,638,288,548,606,18);ctx.stroke();
   ctx.fillStyle="#12211f";ctx.font="700 28px "+F;
   ctx.fillText("人物圖（正面）",80,334);
-  ctx.fillText("雷達圖（9 項目）",664,334);
+  ctx.fillText("雷達圖（10 項目）",664,334);
   ctx.fillStyle="#5b6f6b";ctx.font="19px "+F;
-  ctx.fillText("畫面右側為本人左側；肩／髖取最低達成率",80,364);
+  ctx.fillText("畫面右側為本人左側；肩／髖取最低值，胸椎為投影估算",80,364);
   ctx.fillText("軸為 AAOS 百分比；未檢測不畫點",664,364);
   drawBodyCanvas(ctx,d,104,378,448);
   drawRadarCanvas(ctx,d,912,612,152);
