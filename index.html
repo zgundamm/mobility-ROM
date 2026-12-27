@@ -140,7 +140,68 @@ details p,details li{font-size:.93rem}
 #liveWrap.live-full #liveBtns .btn{min-height:58px;font-size:1.02rem}
 #liveWrap.live-full #liveBtns .btn.alt{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
 #liveWrap.live-full .guideframe{inset:9% 7% 15%}
-@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}#liveAngle{font-size:3.9rem}}
+@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}#liveAngle{font-size:3.9rem}
+.tabs button{padding:11px 3px;font-size:.92rem}}
+/* ===== 檢測報告 ===== */
+.report-sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px;box-shadow:var(--shadow)}
+.report-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:3px solid var(--teal);padding-bottom:12px;margin-bottom:14px}
+.report-head h2{margin:0;font-size:1.45rem;font-weight:900}
+.report-head .rmeta{color:var(--muted);font-size:.88rem;text-align:right}
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.rstat{background:var(--chip);border-radius:12px;padding:10px 12px;text-align:center}
+.rstat b{display:block;font-size:1.45rem;line-height:1.2;color:var(--teal2)}
+.rstat span{color:var(--muted);font-size:.8rem}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media(max-width:700px){.report-grid{grid-template-columns:1fr}}
+.rpanel{border:1px solid var(--line);border-radius:14px;padding:12px}
+.rpanel h3{margin:0 0 4px;font-size:1rem}
+.rpanel .rnote{color:var(--muted);font-size:.8rem;margin:0 0 6px}
+.rpanel svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend .ln{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px}
+table.report-table{font-size:.88rem}
+table.report-table th,table.report-table td{padding:7px 5px}
+table.report-table .dt{color:var(--muted);font-size:.72rem}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.pill.good{background:#e6f4ec;color:#177245}
+.pill.mid{background:#fdf3e3;color:#b45309}
+.pill.low{background:#fdecea;color:#b3261e}
+.pill.none{background:var(--chip);color:var(--muted)}
+@media(prefers-color-scheme:dark){.pill.good{background:#12301f;color:#7fd6a8}.pill.mid{background:#2c2113;color:#f0b269}.pill.low{background:#331714;color:#ff9d97}}
+.report-summary{margin-top:14px}
+.report-summary h3{margin:0 0 6px;font-size:1rem}
+.report-summary ul{margin:0;padding-left:20px}
+.report-summary li{margin:4px 0;font-size:.93rem}
+.report-disc{margin-top:14px;border-radius:12px;padding:10px 14px;font-size:.84rem;background:var(--warnbg);color:var(--warn)}
+.pill.excess{background:#efeafd;color:#5b3ea8}
+@media(prefers-color-scheme:dark){.pill.excess{background:#2a2145;color:#c4b0f5}}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.impact-grid{grid-template-columns:1fr}}
+.impact{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.impact h4{margin:0 0 4px;font-size:.95rem}
+.impact p{margin:3px 0;font-size:.88rem}
+@page{size:A4 portrait;margin:9mm}
+@media print{
+  html,body{background:#fff!important}
+  .wrap{max-width:none;padding:0}
+  .wrap>*{display:none!important}
+  #pane-report{display:block!important}
+  #pane-report>*:not(.report-sheet){display:none!important}
+  .report-sheet{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;color:#12211f;
+    --card:#fff;--ink:#12211f;--muted:#5b6f6b;--line:#c9d6d2;--chip:#eef3f1;--teal:#0b6e63;--teal2:#0a574e;
+    --warnbg:#fdf3e3;--warn:#92400e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report-head h2{font-size:19pt}
+  .report-stats{margin-bottom:8px}.rstat{padding:6px}.rstat b{font-size:15pt}
+  .report-grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .rpanel{padding:7px}.rpanel svg{max-height:54mm}
+  table.report-table{font-size:8.4pt}
+  table.report-table th,table.report-table td{padding:3px 4px}
+  .impact-grid{grid-template-columns:1fr 1fr;gap:5px}
+  .impact{padding:5px 8px}.impact h4{font-size:8.8pt}.impact p{font-size:8.2pt;margin:1px 0}
+  .report-summary{margin-top:7px}.report-summary li{font-size:9pt;margin:1.5px 0}
+  .report-disc{margin-top:8px;font-size:8.2pt;padding:7px 10px}
+}
 </style>
 </head>
 <body>
@@ -151,6 +212,7 @@ details p,details li{font-size:.93rem}
   <div class="tabs" role="tablist">
     <button id="tabMeasure" class="on" onclick="showTab('measure')">量測</button>
     <button id="tabRecords" onclick="showTab('records')">紀錄與左右差</button>
+    <button id="tabReport" onclick="showTab('report')">檢測報告</button>
     <button id="tabGuide" onclick="showTab('guide')">拍法與說明</button>
   </div>
 
@@ -278,6 +340,7 @@ details p,details li{font-size:.93rem}
         <tbody></tbody>
       </table></div>
       <p class="muted">左右差比絕對角度更能看出問題；差異 ≥10° 會標示提醒，仍需結合症狀與臨床判斷。</p>
+      <div class="row"><button class="btn lime" onclick="showTab('report')">產生檢測報告（人物圖＋雷達圖）</button></div>
     </div>
     <div class="card">
       <h2>歷史紀錄</h2>
@@ -290,6 +353,68 @@ details p,details li{font-size:.93rem}
         <button class="btn alt sm" onclick="clearRecords(this)">清空全部</button>
       </div>
       <p class="muted">紀錄只存在這支手機的瀏覽器，換手機或清除瀏覽器資料前請先匯出備份。</p>
+    </div>
+  </section>
+
+  <section id="pane-report" class="hidden">
+    <div class="card no-print">
+      <h2>輸出報告</h2>
+      <p style="margin-top:0">建議<b>人物圖＋雷達圖兩者都看</b>：人物圖一眼看出哪一側、哪個關節受限；雷達圖看九個項目整體輪廓與左右差。報告以每項目、每邊<b>最新一筆</b>紀錄組成，缺項顯示「未檢測」。</p>
+      <div class="row">
+        <button class="btn" style="flex:1 1 42%" onclick="printReport()">列印／存 PDF（A4 一頁）</button>
+        <button class="btn lime" style="flex:1 1 42%" onclick="exportReportPNG()">下載報告 PNG 圖片</button>
+        <button class="btn alt" style="flex:1 1 42%" onclick="shareReport()">分享報告圖片</button>
+        <button class="btn alt" style="flex:1 1 42%" onclick="renderReport()">重新整理報告</button>
+      </div>
+      <div id="reportStatus"></div>
+      <p class="muted">列印時只會輸出下方報告（一頁 A4）：手機 Chrome 用「⋮→分享→列印」並選「另存為 PDF」，電腦用 Ctrl／Cmd+P。PNG 與分享都在本機產生，免費、不上傳。</p>
+    </div>
+    <div class="report-sheet" id="reportSheet">
+      <div class="report-head">
+        <div>
+          <h2>運動活動度檢測報告</h2>
+          <div class="muted">人物圖看受限位置・雷達圖看整體與左右差・AAOS 為參考值（非及格線）</div>
+        </div>
+        <div class="rmeta" id="reportMeta">—</div>
+      </div>
+      <div class="report-stats" id="reportStats"></div>
+      <div class="report-grid">
+        <div class="rpanel">
+          <h3>人物圖（正面）</h3>
+          <p class="rnote">畫面右側為本人左側。肩／髖取該側相關項目的最低達成率，顏色越紅越受限。</p>
+          <div id="bodyMap"></div>
+          <div class="legend">
+            <span><i style="background:#177245"></i>≥90% 接近參考</span>
+            <span><i style="background:#d97706"></i>75–89% 輕度受限</span>
+            <span><i style="background:#b3261e"></i>&lt;75% 明顯受限</span>
+            <span><i style="background:#6d4fc2"></i>&gt;115% 過大</span>
+            <span><i style="background:#9aa7a3"></i>未檢測</span>
+          </div>
+        </div>
+        <div class="rpanel">
+          <h3>雷達圖（9 項目）</h3>
+          <p class="rnote">軸為 AAOS 參考值的百分比，100% 虛線圈＝AAOS 參考；未檢測的項目不畫點（不以 0 計算）。</p>
+          <div id="radarMap"></div>
+          <div class="legend">
+            <span><span class="ln" style="background:#0b6e63"></span>左側</span>
+            <span><span class="ln" style="background:#d95d26"></span>右側</span>
+          </div>
+        </div>
+      </div>
+      <div style="overflow-x:auto"><table class="report-table" id="reportTable">
+        <thead><tr><th>項目</th><th>左</th><th>右</th><th>AAOS</th><th>左右差</th><th>達成率<br>左／右</th><th>狀態</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="report-summary">
+        <h3>各項目說明：可能影響的訓練動作</h3>
+        <p class="muted" style="margin:0 0 8px">依本次結果（不足／接近參考／過大）只顯示相關說明；用語為「可能、常見」，是訓練觀察參考，不是醫療診斷。</p>
+        <div class="impact-grid" id="reportImpact"></div>
+      </div>
+      <div class="report-summary">
+        <h3>總結與追蹤建議</h3>
+        <ul id="reportSummary"></ul>
+      </div>
+      <div class="report-disc">非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
     </div>
   </section>
 
@@ -318,6 +443,14 @@ details p,details li{font-size:.93rem}
         <li>即時角度有平滑處理避免跳動，適合觀察趨勢；正式紀錄請以凍結後人工確認的點位為準。踝背屈的腳跟／腳尖即時模式為估計值，凍結後務必手動拖到正確位置。</li>
       </ul>
     </details>
+    <details><summary>檢測報告怎麼看、怎麼輸出</summary>
+      <ul>
+        <li><b>兩者都看</b>：人物圖（正面）標示肩／髖／膝／踝左右位置並依達成率上色，一眼看出哪側哪關節受限；雷達圖把 9 項目左右兩條線畫在同一張圖（軸為 AAOS 百分比），看整體輪廓與左右不對稱。</li>
+        <li>報告用每項目、每邊<b>最新一筆</b>紀錄組成，沒測的顯示「未檢測」，雷達圖不畫點、不以 0 計算；明細表列左、右、AAOS、左右差、達成率與狀態，總結列完成度、最受限前三項與左右不對稱（≥10°）提醒。</li>
+        <li>達成率＝角度÷AAOS 參考值；≥90% 綠（接近參考）、75–89% 黃（輕度受限）、&lt;75% 紅（明顯受限），僅供前後追蹤，不是診斷分級。</li>
+        <li><b>輸出</b>：「列印／存 PDF」說明如何用瀏覽器選單只印報告一頁 A4 並另存 PDF；「下載 PNG」產生報告圖片；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
+      </ul>
+    </details>
     <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
     <details><summary>AAOS 參考值說明</summary>
       <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
@@ -328,7 +461,7 @@ details p,details li{font-size:.93rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v8・GitHub Pages 版（2026-12-27）</p>
+  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v9・GitHub Pages 版（2026-12-27）</p>
 </div>
 
 <script>
@@ -380,11 +513,12 @@ var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt
 var $=function(id){return document.getElementById(id);};
 
 function showTab(t){
-  ["measure","records","guide"].forEach(function(k){
+  ["measure","records","report","guide"].forEach(function(k){
     $("pane-"+k).classList.toggle("hidden",k!==t);
     $("tab"+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle("on",k===t);
   });
   if(t==="records")renderRecords();
+  if(t==="report")renderReport();
   window.scrollTo(0,0);
 }
 function buildItems(){
@@ -1632,6 +1766,7 @@ function renderRecords(){
       (r.warnings&&r.warnings.length?'<div class="muted" style="color:var(--warn)">⚠ '+esc(r.warnings.join("；"))+"</div>":"")+
       '</div><button class="del" data-del-id="'+esc(r.id)+'">刪除</button></div>';
   }).join(""):'<p class="muted">尚無紀錄。完成一次量測後按「儲存這筆紀錄」。</p>';
+  if(typeof renderReport==="function")renderReport();
 }
 function deleteRecord(id){storeRecords(loadRecords().filter(function(r){return r.id!==id;}));renderRecords();}
 $("recList").addEventListener("click",function(e){
@@ -1677,8 +1812,615 @@ $("importInput").addEventListener("change",function(){
     showTab("records");
   }).catch(function(){$("recList").innerHTML='<div class="notice err">匯入失敗：檔案格式不正確。</div>'+$("recList").innerHTML;});
 });
+/* ===== 檢測報告：人物圖＋雷達圖＋明細＋訓練影響說明＋輸出 =====
+   以每項目、每邊最新一筆紀錄組成；缺項顯示未檢測，雷達圖不以 0 計算。
+   達成率＝角度/AAOS；>=90 且 <=115 接近參考、75-89 輕度受限、
+   <75 明顯受限、>115 過大。分級僅供追蹤比較，非醫療診斷。 */
+var IMPACT={
+ sh_flex:{low:"過頭推舉、引體向上頂端可能受限，常見以腰椎後仰、肋骨外翻代償。",
+   ok:"過頭動作的活動度大致足夠，表現更取決於肩胛控制與肌力配合。",
+   high:"過頭活動度明顯較大，可能更需要肩關節穩定與控制，避免只靠被動活動度硬撐。"},
+ sh_abd:{low:"側平舉、過頭動作可能受限，常見聳肩或軀幹側彎代償。",
+   ok:"手臂側舉與過頭動作的活動度大致足夠，仍需肩胛上轉配合。",
+   high:"側舉活動度明顯較大，可能更需要肩袖與肩胛穩定，避免聳肩硬舉。"},
+ sh_ir:{low:"背後摸背、臥推底部、手放背後等動作可能受限，常見肩前側緊繃或手肘外飄代償。",
+   ok:"背後摸背、臥推底部的活動度大致足夠，仍需胸椎活動度配合。",
+   high:"內轉活動度明顯較大，可能更需要肩關節後側穩定與控制。"},
+ sh_er:{low:"深蹲握槓、過頭穩定、投擲預備姿勢可能受限，常見手腕或腰椎代償。",
+   ok:"握槓與過頭穩定的活動度大致足夠，仍需肩袖肌力配合。",
+   high:"外轉活動度明顯較大，過頭動作可能更需要肩關節穩定，避免只靠活動度。"},
+ hip_ir:{low:"深蹲底部可能出現髖部夾擠感、膝內夾或骨盆旋轉代償，常見需調整站距與腳尖角度。",
+   ok:"深蹲與髖旋轉動作的活動度大致足夠，仍需臀肌控制配合。",
+   high:"股骨內轉活動度明顯較大，深蹲時可能更需要髖與膝的對齊控制，避免膝內夾。"},
+ hip_er:{low:"深蹲外展姿勢、盤腿可能受限，常見膝內夾或足弓塌陷代償。",
+   ok:"深蹲外展、盤腿的活動度大致足夠，仍需臀肌力量配合。",
+   high:"常見鴨子站（足外八）站姿，可能影響深蹲足膝對齊，髖穩定與臀肌控制需求較高。"},
+ hip_flex:{low:"深蹲深度、硬舉髖鉸鏈可能受限，常見下背彎曲（骨盆後傾）代償。",
+   ok:"深蹲深度與髖鉸鏈的活動度大致足夠，仍需核心與臀肌配合。",
+   high:"髖屈活動度明顯較大，深蹲底部可能更需要骨盆與腰椎控制，避免只靠柔軟度。"},
+ knee_flex:{low:"全蹲、跪姿、腳跟踢臀可能受限，常見骨盆或髖部代償。",
+   ok:"全蹲與跪姿的活動度大致足夠，仍需股四頭肌力量與耐受配合。",
+   high:"膝屈活動度明顯較大，深蹲底部可能更需要膝關節穩定與控制。"},
+ ankle_df:{low:"深蹲腳跟可能離地、膝前移受限，常見軀幹過度前傾或足外八代償。",
+   ok:"深蹲膝前移的活動度大致足夠，仍需小腿肌力與足弓控制配合。",
+   high:"背屈活動度明顯較大，深蹲膝前移空間大，可能更需要足踝穩定與足弓控制。"}
+};
+function pctOf(rec,it){return rec?rec.angle/it.aaos*100:null;}
+function statusOf(pct){
+  if(pct===null||pct===undefined)return{key:"none",label:"未檢測",color:"#9aa7a3",sym:"—"};
+  if(pct>115)return{key:"excess",label:"過大",color:"#6d4fc2",sym:"↑"};
+  if(pct>=90)return{key:"good",label:"接近參考",color:"#177245",sym:"✓"};
+  if(pct>=75)return{key:"mid",label:"輕度受限",color:"#d97706",sym:"!"};
+  return{key:"low",label:"明顯受限",color:"#b3261e",sym:"!!"};
+}
+function catOf(pct){ /* 說明欄分類：不足 / 接近參考 / 過大 / 未檢測 */
+  if(pct===null||pct===undefined)return"none";
+  if(pct>115)return"high";
+  if(pct>=90)return"ok";
+  return"low";
+}
+function reportData(){
+  var list=loadRecords();
+  var rows=ITEMS.map(function(it){
+    var L=list.filter(function(r){return r.item===it.id&&r.side==="L";})[0]||null;
+    var R=list.filter(function(r){return r.item===it.id&&r.side==="R";})[0]||null;
+    return{it:it,L:L,R:R,lp:pctOf(L,it),rp:pctOf(R,it),
+      diff:(L&&R)?Math.abs(L.angle-R.angle):null};
+  });
+  var entries=[];
+  rows.forEach(function(r){
+    if(r.L)entries.push({it:r.it,side:"L",rec:r.L,pct:r.lp});
+    if(r.R)entries.push({it:r.it,side:"R",rec:r.R,pct:r.rp});
+  });
+  var present=entries.length,total=ITEMS.length*2;
+  var avg=present?entries.reduce(function(s,e){return s+Math.min(100,e.pct);},0)/present:null;
+  var limited=entries.slice().sort(function(a,b){return a.pct-b.pct;}).slice(0,3);
+  var excess=entries.filter(function(e){return e.pct>115;})
+    .sort(function(a,b){return b.pct-a.pct;});
+  var asym=rows.filter(function(r){return r.diff!==null&&r.diff>=10;})
+    .sort(function(a,b){return b.diff-a.diff;});
+  var missing=[];
+  rows.forEach(function(r){
+    if(!r.L)missing.push(r.it.name+"（左）");
+    if(!r.R)missing.push(r.it.name+"（右）");
+  });
+  var warnEntries=entries.filter(function(e){return e.rec.warnings&&e.rec.warnings.length;});
+  var dates=entries.map(function(e){return e.rec.ts;}).filter(Boolean).sort();
+  return{rows:rows,entries:entries,present:present,total:total,avg:avg,
+    limited:limited,excess:excess,asym:asym,missing:missing,
+    warnEntries:warnEntries,dates:dates,generatedAt:new Date()};
+}
+function sideName(s){return s==="L"?"左":"右";}
+function impactLines(row){
+  var imp=IMPACT[row.it.id],lines=[];
+  var cats={L:catOf(row.lp),R:catOf(row.rp)};
+  function sides(cat){return["L","R"].filter(function(s){return cats[s]===cat;})
+    .map(sideName).join("、");}
+  if(sides("low"))lines.push({tag:"不足（"+sides("low")+"）",text:imp.low});
+  if(sides("high"))lines.push({tag:"過大（"+sides("high")+"）",text:imp.high});
+  if(!lines.length&&sides("ok"))lines.push({tag:"接近參考（"+sides("ok")+"）",text:imp.ok});
+  if(!lines.length)lines.push({tag:"未檢測",
+    text:"完成左右測量後，這裡會依結果顯示可能受影響的訓練動作。"});
+  else if(sides("none"))lines.push({tag:"未檢測（"+sides("none")+"）",
+    text:"另一側尚未測量，補測後才能比較左右差。"});
+  return lines;
+}
+function summaryLines(d){
+  var out=[];
+  out.push("完成度 "+d.present+"/"+d.total+"（"+Math.round(d.present/d.total*100)+"%）"+
+    (d.avg===null?"。":"，平均達成率 "+Math.round(d.avg)+"%（超過 100% 以 100% 計）。"));
+  if(d.limited.length)out.push("最受限前三項："+d.limited.map(function(e){
+    return e.it.name+"（"+sideName(e.side)+"）"+e.rec.angle+"°／達成率 "+Math.round(e.pct)+"%";
+  }).join("；")+"。");
+  if(d.excess.length)out.push("活動度過大（>115%）："+d.excess.map(function(e){
+    return e.it.name+"（"+sideName(e.side)+"）"+Math.round(e.pct)+"%";
+  }).join("、")+"，訓練上可能更需要關節穩定與控制。");
+  var bothSides=d.rows.filter(function(r){return r.diff!==null;}).length;
+  if(d.asym.length)out.push("左右不對稱（差 ≥10°）："+d.asym.map(function(r){
+    return r.it.name+" 差 "+r.diff.toFixed(1)+"°";
+  }).join("、")+"，建議優先追蹤較小的一側。");
+  else if(bothSides)out.push("已測項目左右差皆 <10°，未見明顯左右不對稱。");
+  else out.push("尚無左右都測完的項目，補測另一側才能看左右不對稱。");
+  if(d.missing.length)out.push("未檢測："+d.missing.join("、")+"。");
+  if(d.warnEntries.length)out.push("代償提醒："+d.warnEntries.map(function(e){
+    return e.it.name+"（"+sideName(e.side)+"）";
+  }).join("、")+" 量測時有代償／品質提醒，建議同拍法複測確認。");
+  out.push("追蹤建議：優先處理最受限與左右不對稱項目；用相同拍法複測，左右差與前後變化比單次絕對值更重要；訓練調整以不痛、可控制的範圍為原則。");
+  return out;
+}
+var BODY_GROUPS=[
+  {name:"肩",ids:["sh_flex","sh_abd","sh_ir","sh_er"],y:118,off:64},
+  {name:"髖",ids:["hip_ir","hip_er","hip_flex"],y:300,off:40},
+  {name:"膝",ids:["knee_flex"],y:408,off:42},
+  {name:"踝",ids:["ankle_df"],y:508,off:44}
+];
+function groupInfo(d,side,group){
+  var vals=[],tested=0;
+  group.ids.forEach(function(id){
+    var row=d.rows.filter(function(r){return r.it.id===id;})[0];
+    var pct=side==="L"?row.lp:row.rp;
+    if(pct!==null){vals.push(pct);tested++;}
+  });
+  return{pct:vals.length?Math.min.apply(null,vals):null,
+    tested:tested,total:group.ids.length};
+}
+function bodyMapSVG(d){
+  var s='<svg viewBox="0 0 420 545" role="img" aria-label="人物圖：肩髖膝踝左右達成率">';
+  s+='<text x="128" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--muted)">本人右</text>';
+  s+='<text x="292" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--muted)">本人左</text>';
+  /* 人體示意：正面，畫面右側為本人左側 */
+  s+='<g stroke-linecap="round" fill="none">';
+  s+='<path d="M162 112 L132 212 L122 302" style="stroke:var(--muted)" stroke-width="31"/>';
+  s+='<path d="M258 112 L288 212 L298 302" style="stroke:var(--muted)" stroke-width="31"/>';
+  s+='<path d="M188 298 L184 408 L182 504" style="stroke:var(--muted)" stroke-width="35"/>';
+  s+='<path d="M232 298 L236 408 L238 504" style="stroke:var(--muted)" stroke-width="35"/>';
+  s+='<path d="M162 112 L132 212 L122 302" style="stroke:var(--chip)" stroke-width="25"/>';
+  s+='<path d="M258 112 L288 212 L298 302" style="stroke:var(--chip)" stroke-width="25"/>';
+  s+='<path d="M188 298 L184 408 L182 504" style="stroke:var(--chip)" stroke-width="29"/>';
+  s+='<path d="M232 298 L236 408 L238 504" style="stroke:var(--chip)" stroke-width="29"/>';
+  s+="</g>";
+  s+='<path d="M156 102 L264 102 L250 248 L240 302 L180 302 L170 248 Z" style="fill:var(--chip);stroke:var(--muted)" stroke-width="2.5"/>';
+  s+='<circle cx="210" cy="56" r="31" style="fill:var(--chip);stroke:var(--muted)" stroke-width="2.5"/>';
+  s+='<ellipse cx="180" cy="516" rx="20" ry="8" style="fill:var(--chip);stroke:var(--muted)" stroke-width="2"/>';
+  s+='<ellipse cx="240" cy="516" rx="20" ry="8" style="fill:var(--chip);stroke:var(--muted)" stroke-width="2"/>';
+  ["R","L"].forEach(function(side){
+    BODY_GROUPS.forEach(function(g){
+      var info=groupInfo(d,side,g),st=statusOf(info.pct);
+      var cx=side==="L"?210+g.off:210-g.off,cy=g.y;
+      var lx=side==="L"?302:118,anchor=side==="L"?"start":"end";
+      var sub=info.pct===null?"未檢測":
+        "最低 "+Math.round(info.pct)+"%・"+info.tested+"/"+info.total+" 項";
+      s+='<line x1="'+(side==="L"?cx+18:cx-18)+'" y1="'+cy+'" x2="'+
+        (side==="L"?lx-6:lx+6)+'" y2="'+cy+'" style="stroke:var(--line)" stroke-width="2"/>';
+      s+='<text x="'+lx+'" y="'+(cy-3)+'" text-anchor="'+anchor+
+        '" font-size="16" font-weight="700" style="fill:var(--ink)">'+
+        sideName(side)+g.name+"</text>";
+      s+='<text x="'+lx+'" y="'+(cy+16)+'" text-anchor="'+anchor+
+        '" font-size="12.5" style="fill:var(--muted)">'+sub+"</text>";
+      s+="<title>"+sideName(side)+g.name+"："+sub+"（"+st.label+"）</title>";
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="'+st.color+
+        '" stroke="#fff" stroke-width="3"/>';
+      s+='<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+st.sym+"</text>";
+    });
+  });
+  return s+"</svg>";
+}
+function radarPoint(cx,cy,R,i,n,pct){
+  var a=-Math.PI/2+i*2*Math.PI/n;
+  var r=R*Math.min(120,Math.max(0,pct))/120;
+  return{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a:a};
+}
+function radarSVG(d){
+  var cx=210,cy=196,R=118,n=ITEMS.length;
+  var s='<svg viewBox="0 0 420 400" role="img" aria-label="雷達圖：九項目左右達成率">';
+  [25,50,75,100,120].forEach(function(v){
+    var pts=ITEMS.map(function(it,i){
+      var p=radarPoint(cx,cy,R,i,n,v);return p.x.toFixed(1)+","+p.y.toFixed(1);
+    }).join(" ");
+    s+='<polygon points="'+pts+'" fill="none" stroke="'+
+      (v===100?"#0b6e63":"var(--line)")+'" stroke-width="'+(v===100?2.2:1.2)+
+      '"'+(v===100?' stroke-dasharray="6 4"':"")+"/>";
+    var lp=radarPoint(cx,cy,R,0,n,v);
+    s+='<text x="'+(lp.x+5)+'" y="'+(lp.y-3)+'" font-size="11" style="fill:var(--muted)">'+v+"%</text>";
+  });
+  ITEMS.forEach(function(it,i){
+    var p=radarPoint(cx,cy,R,i,n,120);
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+
+      '" style="stroke:var(--line)" stroke-width="1.2"/>';
+    var a=-Math.PI/2+i*2*Math.PI/n;
+    var lx=cx+Math.cos(a)*(R+30),ly=cy+Math.sin(a)*(R+24);
+    var anchor=Math.abs(Math.cos(a))<0.3?"middle":(Math.cos(a)>0?"start":"end");
+    var row=d.rows[i];
+    var bothMissing=row.lp===null&&row.rp===null;
+    s+='<text x="'+lx.toFixed(1)+'" y="'+(ly+5).toFixed(1)+'" text-anchor="'+anchor+
+      '" font-size="14.5" font-weight="700" style="fill:'+
+      (bothMissing?"var(--muted)":"var(--ink)")+'">'+it.name+"</text>";
+  });
+  [["L","#0b6e63"],["R","#d95d26"]].forEach(function(cfg){
+    var side=cfg[0],color=cfg[1];
+    var pts=d.rows.map(function(row,i){
+      var pct=side==="L"?row.lp:row.rp;
+      return pct===null?null:radarPoint(cx,cy,R,i,n,pct);
+    });
+    var complete=pts.every(function(p){return p;});
+    if(complete){
+      s+='<polygon points="'+pts.map(function(p){
+        return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" ")+
+        '" fill="'+color+'" fill-opacity="0.14" stroke="'+color+'" stroke-width="2.6"/>';
+    }else{
+      for(var i=0;i<n;i++){
+        var a=pts[i],b=pts[(i+1)%n];
+        if(a&&b)s+='<line x1="'+a.x.toFixed(1)+'" y1="'+a.y.toFixed(1)+
+          '" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+
+          '" stroke="'+color+'" stroke-width="2.6"/>';
+      }
+    }
+    pts.forEach(function(p,i){
+      if(!p)return;
+      var pct=side==="L"?d.rows[i].lp:d.rows[i].rp;
+      s+="<title>"+ITEMS[i].name+"（"+sideName(side)+"）達成率 "+Math.round(pct)+"%</title>";
+      s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4.6" fill="'+
+        color+'" stroke="#fff" stroke-width="1.6"/>';
+    });
+  });
+  return s+"</svg>";
+}
+function fmtShortDate(iso){
+  var dt=new Date(iso);if(isNaN(dt))return "";
+  return (dt.getMonth()+1)+"/"+dt.getDate();
+}
+function renderReport(){
+  var d=reportData();
+  var gen=d.generatedAt;
+  var meta="報告日期："+gen.getFullYear()+"/"+(gen.getMonth()+1)+"/"+gen.getDate();
+  if(d.dates.length)meta+="<br>資料日期："+fmtDate(d.dates[0])+
+    (d.dates.length>1?" ～ "+fmtDate(d.dates[d.dates.length-1]):"");
+  meta+="<br>每項目每邊取最新一筆";
+  $("reportMeta").innerHTML=meta;
+  var bothSides=d.rows.filter(function(r){return r.diff!==null;}).length;
+  $("reportStats").innerHTML=
+    '<div class="rstat"><b>'+d.present+"/"+d.total+"</b><span>完成度（項目×左右）</span></div>"+
+    '<div class="rstat"><b>'+(d.avg===null?"—":Math.round(d.avg)+"%")+
+      "</b><span>平均達成率（上限 100%）</span></div>"+
+    '<div class="rstat"><b>'+(bothSides?d.asym.length+" 項":"—")+
+      "</b><span>左右不對稱 ≥10°</span></div>";
+  $("bodyMap").innerHTML=bodyMapSVG(d);
+  $("radarMap").innerHTML=radarSVG(d);
+  $("reportTable").querySelector("tbody").innerHTML=d.rows.map(function(r){
+    function cell(rec){return rec?"<b>"+esc(rec.angle)+"°</b>"+
+      '<div class="dt">'+fmtShortDate(rec.ts)+"</div>":"—";}
+    function pctCell(pct){return pct===null?"—":
+      '<span style="color:'+statusOf(pct).color+';font-weight:700">'+
+      Math.round(pct)+"%</span>";}
+    var labels=[];
+    [r.lp,r.rp].forEach(function(p){
+      var lab=statusOf(p).label;
+      if(labels.indexOf(lab)<0)labels.push(lab);
+    });
+    var worst=r.lp===null?r.rp:(r.rp===null?r.lp:Math.min(r.lp,r.rp));
+    var pillKey=(r.lp!==null&&r.lp>115)||(r.rp!==null&&r.rp>115)&&
+      (worst===null||worst>=90)?"excess":statusOf(worst).key;
+    if(worst!==null&&worst<90)pillKey=statusOf(worst).key;
+    return "<tr><td><b>"+r.it.name+"</b></td><td>"+cell(r.L)+"</td><td>"+cell(r.R)+
+      "</td><td>"+r.it.aaos+"°</td>"+
+      '<td class="'+(r.diff!==null&&r.diff>=10?"diff-pos":"")+'">'+
+      (r.diff===null?"—":r.diff.toFixed(1)+"°"+(r.diff>=10?" ⚠":""))+"</td>"+
+      "<td>"+pctCell(r.lp)+"／"+pctCell(r.rp)+"</td>"+
+      '<td><span class="pill '+pillKey+'">'+labels.join("／")+"</span></td></tr>";
+  }).join("");
+  $("reportImpact").innerHTML=d.rows.map(function(r){
+    return '<div class="impact"><h4>'+r.it.name+"</h4>"+
+      impactLines(r).map(function(l){
+        return "<p><b>"+esc(l.tag)+"：</b>"+esc(l.text)+"</p>";
+      }).join("")+"</div>";
+  }).join("");
+  $("reportSummary").innerHTML=summaryLines(d).map(function(l){
+    return "<li>"+esc(l)+"</li>";}).join("");
+  return d;
+}
+function printReport(){
+  renderReport();
+  $("reportSheet").scrollIntoView({behavior:"smooth"});
+  setStatus("reportStatus","報告已整理為一頁 A4 版面。請用瀏覽器選單列印：手機 Chrome 按右上「⋮」→「分享」→「列印」，印表機選「另存為 PDF」即可存檔；電腦按 Ctrl／Cmd+P。列印時只會輸出下方報告，不會印其他頁面。","ok");
+}
+/* ---- PNG 報告：canvas 本機繪製（人物圖＋雷達圖＋明細＋說明＋總結）---- */
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function wrapLines(ctx,text,maxW){
+  var lines=[],cur="";
+  String(text).split("").forEach(function(ch){
+    if(ctx.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch;}
+    else cur+=ch;
+  });
+  if(cur)lines.push(cur);
+  return lines;
+}
+function drawWrapped(ctx,text,x,y,maxW,lineH,maxLines){
+  var lines=wrapLines(ctx,text,maxW);
+  if(maxLines&&lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…";
+  }
+  lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lineH);});
+  return y+lines.length*lineH;
+}
+function drawBodyCanvas(ctx,d,x,y,w){
+  var cx=x+w/2,scale=w/420;
+  function X(v){return x+v*scale;} function Y(v){return y+v*scale;}
+  ctx.font="700 22px 'Noto Sans TC',sans-serif";ctx.fillStyle="#5b6f6b";
+  ctx.textAlign="center";
+  ctx.fillText("本人右",X(128),Y(24));ctx.fillText("本人左",X(292),Y(24));
+  ctx.lineCap="round";
+  function limb(pts,width,color){
+    ctx.strokeStyle=color;ctx.lineWidth=width*scale;ctx.beginPath();
+    pts.forEach(function(p,i){if(i===0)ctx.moveTo(X(p[0]),Y(p[1]));
+      else ctx.lineTo(X(p[0]),Y(p[1]));});
+    ctx.stroke();
+  }
+  var limbs=[[[162,112],[132,212],[122,302]],[[258,112],[288,212],[298,302]],
+    [[188,298],[184,408],[182,504]],[[232,298],[236,408],[238,504]]];
+  limbs.forEach(function(p,i){limb(p,i<2?31:35,"#8fa8a2");});
+  limbs.forEach(function(p,i){limb(p,i<2?25:29,"#e3edea");});
+  ctx.fillStyle="#e3edea";ctx.strokeStyle="#8fa8a2";ctx.lineWidth=2.5*scale;
+  ctx.beginPath();
+  [[156,102],[264,102],[250,248],[240,302],[180,302],[170,248]].forEach(function(p,i){
+    if(i===0)ctx.moveTo(X(p[0]),Y(p[1]));else ctx.lineTo(X(p[0]),Y(p[1]));});
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(X(210),Y(56),31*scale,0,Math.PI*2);ctx.fill();ctx.stroke();
+  [180,240].forEach(function(fx){
+    ctx.beginPath();ctx.ellipse(X(fx),Y(516),20*scale,8*scale,0,0,Math.PI*2);
+    ctx.fill();ctx.stroke();
+  });
+  ["R","L"].forEach(function(side){
+    BODY_GROUPS.forEach(function(g){
+      var info=groupInfo(d,side,g),st=statusOf(info.pct);
+      var mx=side==="L"?210+g.off:210-g.off,my=g.y;
+      var lx=side==="L"?302:118;
+      ctx.strokeStyle="#d8e2df";ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(X(side==="L"?mx+18:mx-18),Y(my));
+      ctx.lineTo(X(side==="L"?lx-6:lx+6),Y(my));ctx.stroke();
+      ctx.textAlign=side==="L"?"left":"right";
+      ctx.fillStyle="#12211f";ctx.font="700 23px 'Noto Sans TC',sans-serif";
+      ctx.fillText(sideName(side)+g.name,X(lx),Y(my-3));
+      ctx.fillStyle="#5b6f6b";ctx.font="18px 'Noto Sans TC',sans-serif";
+      ctx.fillText(info.pct===null?"未檢測":
+        "最低 "+Math.round(info.pct)+"%・"+info.tested+"/"+info.total+" 項",
+        X(lx),Y(my+18));
+      ctx.beginPath();ctx.arc(X(mx),Y(my),17*scale,0,Math.PI*2);
+      ctx.fillStyle=st.color;ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#fff";ctx.textAlign="center";
+      ctx.font="700 18px 'Noto Sans TC',sans-serif";
+      ctx.fillText(st.sym,X(mx),Y(my+6));
+    });
+  });
+  ctx.textAlign="left";
+}
+function drawRadarCanvas(ctx,d,cx,cy,R){
+  var n=ITEMS.length;
+  [25,50,75,100,120].forEach(function(v){
+    ctx.beginPath();
+    ITEMS.forEach(function(it,i){
+      var p=radarPoint(cx,cy,R,i,n,v);
+      if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle=v===100?"#0b6e63":"#d8e2df";
+    ctx.lineWidth=v===100?2.4:1.4;
+    ctx.setLineDash(v===100?[7,5]:[]);ctx.stroke();ctx.setLineDash([]);
+    var lp=radarPoint(cx,cy,R,0,n,v);
+    ctx.fillStyle="#5b6f6b";ctx.font="16px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="left";ctx.fillText(v+"%",lp.x+6,lp.y-4);
+  });
+  ITEMS.forEach(function(it,i){
+    var p=radarPoint(cx,cy,R,i,n,120);
+    ctx.strokeStyle="#d8e2df";ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);ctx.stroke();
+    var a=-Math.PI/2+i*2*Math.PI/n;
+    var lx=cx+Math.cos(a)*(R+42),ly=cy+Math.sin(a)*(R+34);
+    ctx.textAlign=Math.abs(Math.cos(a))<0.3?"center":
+      (Math.cos(a)>0?"left":"right");
+    var row=d.rows[i];
+    ctx.fillStyle=(row.lp===null&&row.rp===null)?"#5b6f6b":"#12211f";
+    ctx.font="700 21px 'Noto Sans TC',sans-serif";
+    ctx.fillText(it.name,lx,ly+7);
+  });
+  [["L","#0b6e63"],["R","#d95d26"]].forEach(function(cfg){
+    var side=cfg[0],color=cfg[1];
+    var pts=d.rows.map(function(row,i){
+      var pct=side==="L"?row.lp:row.rp;
+      return pct===null?null:radarPoint(cx,cy,R,i,n,pct);
+    });
+    if(pts.every(function(p){return p;})){
+      ctx.beginPath();
+      pts.forEach(function(p,i){if(i===0)ctx.moveTo(p.x,p.y);
+        else ctx.lineTo(p.x,p.y);});
+      ctx.closePath();
+      ctx.globalAlpha=0.14;ctx.fillStyle=color;ctx.fill();
+      ctx.globalAlpha=1;ctx.strokeStyle=color;ctx.lineWidth=3.4;ctx.stroke();
+    }else{
+      ctx.strokeStyle=color;ctx.lineWidth=3.4;
+      for(var i=0;i<n;i++){
+        var a=pts[i],b=pts[(i+1)%n];
+        if(a&&b){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      }
+    }
+    pts.forEach(function(p){
+      if(!p)return;
+      ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);
+      ctx.fillStyle=color;ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+    });
+  });
+  ctx.textAlign="left";
+}
+function buildReportCanvas(){
+  var d=renderReport();
+  var W=1240,H=3100;
+  var c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  var F="'Noto Sans TC',sans-serif";
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#0b6e63";ctx.fillRect(0,0,W,148);
+  ctx.fillStyle="#ffffff";ctx.font="900 46px "+F;ctx.textAlign="left";
+  ctx.fillText("運動活動度檢測報告",54,66);
+  ctx.font="23px "+F;
+  ctx.fillText("人物圖看受限位置・雷達圖看整體與左右差・AAOS 為參考值（非及格線）",54,112);
+  ctx.textAlign="right";ctx.font="700 25px "+F;
+  var gen=d.generatedAt;
+  ctx.fillText(gen.getFullYear()+"/"+(gen.getMonth()+1)+"/"+gen.getDate(),W-54,66);
+  ctx.font="21px "+F;
+  ctx.fillText("完成度 "+d.present+"/"+d.total,W-54,112);
+  ctx.textAlign="left";
+  /* 統計 */
+  var bothSides=d.rows.filter(function(r){return r.diff!==null;}).length;
+  var stats=[[d.present+"/"+d.total,"完成度（項目×左右）"],
+    [d.avg===null?"—":Math.round(d.avg)+"%","平均達成率（上限 100%）"],
+    [bothSides?d.asym.length+" 項":"—","左右不對稱 ≥10°"]];
+  stats.forEach(function(st,i){
+    var x=54+i*386;
+    ctx.fillStyle="#eef3f1";rr(ctx,x,172,362,92,16);ctx.fill();
+    ctx.fillStyle="#0a574e";ctx.font="900 40px "+F;ctx.textAlign="center";
+    ctx.fillText(st[0],x+181,218);
+    ctx.fillStyle="#5b6f6b";ctx.font="20px "+F;
+    ctx.fillText(st[1],x+181,248);
+  });
+  ctx.textAlign="left";
+  /* 人物圖＋雷達圖 */
+  ctx.strokeStyle="#d8e2df";ctx.lineWidth=2;
+  rr(ctx,54,288,548,606,18);ctx.stroke();
+  rr(ctx,638,288,548,606,18);ctx.stroke();
+  ctx.fillStyle="#12211f";ctx.font="700 28px "+F;
+  ctx.fillText("人物圖（正面）",80,334);
+  ctx.fillText("雷達圖（9 項目）",664,334);
+  ctx.fillStyle="#5b6f6b";ctx.font="19px "+F;
+  ctx.fillText("畫面右側為本人左側；肩／髖取最低達成率",80,364);
+  ctx.fillText("軸為 AAOS 百分比；未檢測不畫點",664,364);
+  drawBodyCanvas(ctx,d,104,378,448);
+  drawRadarCanvas(ctx,d,912,612,152);
+  ctx.font="19px "+F;
+  var legend=[["#177245","≥90%"],["#d97706","75–89%"],["#b3261e","<75%"],
+    ["#6d4fc2",">115% 過大"],["#9aa7a3","未檢測"]];
+  var lx=80;
+  legend.forEach(function(lg){
+    ctx.beginPath();ctx.arc(lx+9,872,9,0,Math.PI*2);
+    ctx.fillStyle=lg[0];ctx.fill();
+    ctx.fillStyle="#5b6f6b";ctx.fillText(lg[1],lx+24,879);
+    lx+=24+ctx.measureText(lg[1]).width+22;
+  });
+  [["#0b6e63","左側"],["#d95d26","右側"]].forEach(function(lg,i){
+    var x=830+i*150;
+    ctx.fillStyle=lg[0];ctx.fillRect(x,866,30,6);
+    ctx.fillStyle="#5b6f6b";ctx.fillText(lg[1],x+40,879);
+  });
+  /* 明細表 */
+  var ty=922;
+  var cols=[54,330,470,610,730,880,1020];
+  var heads=["項目","左","右","AAOS","左右差","達成率 左／右","狀態"];
+  ctx.fillStyle="#0b6e63";rr(ctx,54,ty,W-108,46,10);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.font="700 22px "+F;
+  heads.forEach(function(h,i){ctx.fillText(h,cols[i]+16,ty+31);});
+  ty+=46;
+  d.rows.forEach(function(r,i){
+    if(i%2===0){ctx.fillStyle="#f4f8f7";ctx.fillRect(54,ty,W-108,44);}
+    ctx.strokeStyle="#e2eae7";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(54,ty+44);ctx.lineTo(W-54,ty+44);ctx.stroke();
+    ctx.fillStyle="#12211f";ctx.font="700 23px "+F;
+    ctx.fillText(r.it.name,cols[0]+16,ty+31);
+    ctx.font="23px "+F;
+    ctx.fillText(r.L?r.L.angle+"°":"—",cols[1]+16,ty+31);
+    ctx.fillText(r.R?r.R.angle+"°":"—",cols[2]+16,ty+31);
+    ctx.fillText(r.it.aaos+"°",cols[3]+16,ty+31);
+    ctx.fillStyle=(r.diff!==null&&r.diff>=10)?"#b45309":"#12211f";
+    if(r.diff!==null&&r.diff>=10)ctx.font="700 23px "+F;
+    ctx.fillText(r.diff===null?"—":r.diff.toFixed(1)+"°",cols[4]+16,ty+31);
+    ctx.font="23px "+F;ctx.fillStyle="#12211f";
+    ctx.fillText((r.lp===null?"—":Math.round(r.lp)+"%")+"／"+
+      (r.rp===null?"—":Math.round(r.rp)+"%"),cols[5]+16,ty+31);
+    var labels=[];
+    [r.lp,r.rp].forEach(function(p){
+      var lab=statusOf(p).label;
+      if(labels.indexOf(lab)<0)labels.push(lab);
+    });
+    ctx.font="700 21px "+F;
+    ctx.fillText(labels.join("／"),cols[6]+16,ty+31);
+    ty+=44;
+  });
+  /* 訓練影響說明（兩欄） */
+  ty+=26;
+  ctx.fillStyle="#12211f";ctx.font="900 29px "+F;
+  ctx.fillText("各項目說明：可能影響的訓練動作",54,ty);
+  ctx.fillStyle="#5b6f6b";ctx.font="19px "+F;
+  ctx.fillText("依不足／接近參考／過大只顯示相關說明；「可能、常見」為訓練觀察，非醫療診斷",54,ty+30);
+  ty+=48;
+  var colW=(W-108-24)/2,rowH=104;
+  d.rows.forEach(function(r,i){
+    var x=54+(i%2)*(colW+24),y=ty+Math.floor(i/2)*rowH;
+    ctx.strokeStyle="#d8e2df";ctx.lineWidth=1.6;
+    rr(ctx,x,y,colW,rowH-12,12);ctx.stroke();
+    ctx.fillStyle="#12211f";ctx.font="700 22px "+F;
+    ctx.fillText(r.it.name,x+16,y+30);
+    ctx.font="19.5px "+F;ctx.fillStyle="#33413d";
+    var text=impactLines(r).map(function(l){
+      return l.tag+"："+l.text;}).join(" ");
+    drawWrapped(ctx,text,x+16,y+58,colW-32,25,2);
+  });
+  ty+=Math.ceil(d.rows.length/2)*rowH+16;
+  /* 總結 */
+  ctx.fillStyle="#12211f";ctx.font="900 29px "+F;
+  ctx.fillText("總結與追蹤建議",54,ty);ty+=14;
+  ctx.font="22px "+F;ctx.fillStyle="#22332f";
+  summaryLines(d).forEach(function(l){
+    ty=drawWrapped(ctx,"・"+l,54,ty+28,W-108,29,3);
+  });
+  /* 聲明 */
+  ty+=20;
+  ctx.fillStyle="#fdf3e3";rr(ctx,54,ty,W-108,92,14);ctx.fill();
+  ctx.fillStyle="#92400e";ctx.font="19.5px "+F;
+  drawWrapped(ctx,"非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%／115%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。",
+    78,ty+34,W-156,26,3);
+  var finalH=Math.min(H,ty+92+36);
+  var out=document.createElement("canvas");out.width=W;out.height=finalH;
+  out.getContext("2d").drawImage(c,0,0);
+  return out;
+}
+function reportFileName(){
+  var n=new Date();
+  return "活動度檢測報告_"+n.getFullYear()+
+    String(n.getMonth()+1).padStart(2,"0")+
+    String(n.getDate()).padStart(2,"0")+".png";
+}
+function canvasBlob(c){
+  return new Promise(function(resolve,reject){
+    if(c.toBlob)c.toBlob(function(b){
+      if(b)resolve(b);else reject(new Error("圖片產生失敗"));},"image/png");
+    else reject(new Error("此瀏覽器不支援圖片輸出"));
+  });
+}
+function downloadBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+}
+function exportReportPNG(){
+  canvasBlob(buildReportCanvas()).then(function(blob){
+    downloadBlob(blob,reportFileName());
+    setStatus("reportStatus","報告 PNG 已下載（人物圖＋雷達圖＋明細＋訓練影響說明＋總結）。","ok");
+  }).catch(function(err){
+    setStatus("reportStatus","PNG 產生失敗："+errText(err)+"。可改用列印／存 PDF。","err");
+  });
+}
+function shareReport(){
+  canvasBlob(buildReportCanvas()).then(function(blob){
+    var file=null;
+    try{file=new File([blob],reportFileName(),{type:"image/png"});}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      return navigator.share({files:[file],title:"運動活動度檢測報告",
+        text:"運動活動度檢測報告（人物圖＋雷達圖）"});
+    }
+    if(navigator.share){
+      downloadBlob(blob,reportFileName());
+      setStatus("reportStatus","此裝置不支援直接分享圖片，已下載 PNG，請從相簿／檔案分享。","warn");
+      return navigator.share({title:"運動活動度檢測報告",
+        text:summaryLines(reportData()).join("\n")});
+    }
+    downloadBlob(blob,reportFileName());
+    setStatus("reportStatus","此瀏覽器不支援分享，已改為下載報告 PNG。","warn");
+  }).then(function(){
+    setStatus("reportStatus","已開啟分享選單。","ok");
+  }).catch(function(err){
+    if(err&&err.name==="AbortError")return;
+    setStatus("reportStatus","分享未完成："+errText(err)+"。可改用下載 PNG。","err");
+  });
+}
+
 window.addEventListener("resize",function(){if(state.points)drawLines(visiblePts());});
 buildItems();
+renderReport();
 </script>
 </body>
 </html>
