@@ -98,7 +98,43 @@ details p,details li{font-size:.93rem}
 .foot{color:var(--muted);font-size:.82rem;text-align:center;margin-top:18px}
 .switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:.92rem}
 .switch input{width:22px;height:22px;accent-color:var(--teal)}
-@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}}
+/* 即時相機：全螢幕（Fullscreen API）或全視窗固定版面 */
+#liveWrap{position:relative}
+#liveWrap.live-full{position:fixed;inset:0;z-index:1000;background:#000}
+#liveWrap.live-full #stage{position:absolute;inset:0;border-radius:0}
+#liveWrap.live-full #stage video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+#stage video.mirror{transform:scaleX(-1)}
+.livehud{display:none}
+#liveWrap.live-full .livehud{display:flex}
+#liveTop{position:absolute;top:0;left:0;right:0;z-index:6;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;pointer-events:none}
+#liveTop .grp{display:flex;gap:8px;align-items:center;pointer-events:auto;flex-wrap:wrap}
+#liveItemSel{width:auto;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(8,20,18,.72);color:#fff;font:inherit;font-weight:700}
+.liveSideBtn{min-height:44px;min-width:52px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(8,20,18,.72);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.liveSideBtn.on{background:var(--lime);color:#22300a;border-color:var(--lime)}
+#liveStats{pointer-events:none;background:rgba(8,20,18,.72);color:#fff;border-radius:10px;padding:8px 12px;
+  font-size:.85rem;font-weight:700;white-space:nowrap}
+#liveWarn{position:absolute;top:calc(74px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:6;
+  justify-content:center;pointer-events:none}
+#liveWarn span{background:rgba(120,53,4,.88);color:#fff;border-radius:10px;padding:8px 14px;font-size:.9rem;font-weight:700;text-align:center}
+#liveStatus{position:absolute;top:42%;left:16px;right:16px;z-index:6;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+#liveStatus span{background:rgba(8,20,18,.8);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;text-align:center}
+#liveStatus button{pointer-events:auto}
+#liveAngleBox{position:absolute;left:14px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:6;flex-direction:column;pointer-events:none;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+#liveAngleBox .lab{font-size:.95rem;font-weight:700;background:rgba(8,20,18,.55);border-radius:8px;padding:2px 10px;align-self:flex-start}
+#liveAngle{font-size:4.6rem;font-weight:900;line-height:1.05}
+#liveAngle small{font-size:1.8rem}
+#liveAngleSub{font-size:.92rem;font-weight:700;background:rgba(8,20,18,.55);border-radius:8px;padding:2px 10px;align-self:flex-start}
+#liveWrap.live-full #liveBtns{position:absolute;left:0;right:0;bottom:0;z-index:7;margin:0!important;
+  padding:12px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(transparent,rgba(0,0,0,.72) 38%)}
+#liveWrap.live-full #liveBtns .btn{min-height:58px;font-size:1.02rem}
+#liveWrap.live-full #liveBtns .btn.alt{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+#liveWrap.live-full .guideframe{inset:9% 7% 15%}
+@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}#liveAngle{font-size:3.9rem}}
 </style>
 </head>
 <body>
@@ -131,7 +167,7 @@ details p,details li{font-size:.93rem}
         <div class="row">
           <button class="btn alt" id="loadModelBtn" onclick="loadModels(true).catch(function(){})">載入 AI 模型（首次共約 38MB，建議用 Wi-Fi，之後快取）</button>
         </div>
-        <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，優先從本站同源下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
+        <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，從免費 CDN 下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
         <progress id="modelProg" class="hidden" value="0" max="100"></progress>
         <div id="modelProgText" class="muted hidden" style="margin-top:6px"></div>
         <div class="row hidden" id="modelCancelRow" style="margin-top:10px">
@@ -153,7 +189,7 @@ details p,details li{font-size:.93rem}
         <label class="btn alt" style="flex:1 1 42%">手機相機拍照
           <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
         </label>
-        <button class="btn alt" style="flex:1 1 42%" onclick="startLive()">即時相機預覽</button>
+        <button class="btn alt" style="flex:1 1 42%" onclick="startLive()">即時相機動態分析（全螢幕）</button>
         <button class="btn alt" style="flex:1 1 42%" onclick="manualBlank()">手動標點（無照片）</button>
       </div>
       <div id="analyzeStatus"></div>
@@ -162,18 +198,42 @@ details p,details li{font-size:.93rem}
     <div class="card hidden" id="stageCard">
       <h2><span class="step">3</span>確認關節點（可拖曳修正）</h2>
       <p class="muted" style="margin-top:0">直接拖曳黃色點修正位置，拖曳時會出現放大鏡；也可以先點下方點位名稱，再點照片上正確位置。紅色虛線點＝模型信心低，務必檢查。</p>
-      <div id="stage">
-        <img id="stageImg" alt="檢測照片">
-        <video id="stageVideo" class="hidden" playsinline muted></video>
-        <canvas id="lines"></canvas>
-        <canvas id="loupe" class="hidden" width="256" height="256"></canvas>
-        <div class="guideframe hidden" id="liveGuide"><span>全身入鏡・動作平面與鏡頭垂直</span></div>
-      </div>
-      <div class="row hidden" id="liveBtns" style="margin-top:12px">
-        <button class="btn lime" onclick="captureLive()">擷取這一幀並分析</button>
-        <button class="btn alt" onclick="stopLive()">關閉相機</button>
+      <div id="liveWrap">
+        <div id="stage">
+          <img id="stageImg" alt="檢測照片">
+          <video id="stageVideo" class="hidden" playsinline muted></video>
+          <canvas id="lines"></canvas>
+          <canvas id="loupe" class="hidden" width="256" height="256"></canvas>
+          <div class="guideframe hidden" id="liveGuide"><span>全身入鏡・動作平面與鏡頭垂直</span></div>
+        </div>
+        <div class="livehud" id="liveTop">
+          <div class="grp">
+            <select id="liveItemSel" aria-label="檢測項目" onchange="pickItem(Number(this.value))"></select>
+            <button class="liveSideBtn on" id="liveSideL" onclick="setSide('L')">左側</button>
+            <button class="liveSideBtn" id="liveSideR" onclick="setSide('R')">右側</button>
+          </div>
+          <div id="liveStats">準備中…</div>
+        </div>
+        <div class="livehud hidden" id="liveWarn"><span id="liveWarnText"></span></div>
+        <div class="livehud hidden" id="liveStatus">
+          <span id="liveStatusText"></span>
+          <button class="btn lime hidden" id="liveRetryBtn" onclick="retryLiveModel()">重試載入 AI 模型</button>
+        </div>
+        <div class="livehud" id="liveAngleBox">
+          <span class="lab" id="liveAngleLab">即時角度</span>
+          <div id="liveAngle">–<small>°</small></div>
+          <span id="liveAngleSub"></span>
+        </div>
+        <div class="row hidden" id="liveBtns" style="margin-top:12px">
+          <button class="btn lime" style="flex:2" onclick="freezeLive()">凍結這一幀・人工修正</button>
+          <button class="btn alt" onclick="switchCamera()">切換鏡頭</button>
+          <button class="btn alt" onclick="stopLive()">關閉相機</button>
+        </div>
       </div>
       <div class="ptlist" id="ptList"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn alt sm" onclick="startLive()">回到即時相機動態分析（全螢幕）</button>
+      </div>
       <label class="switch"><input type="checkbox" id="showAll" onchange="renderPoints()">顯示全部 17 個關節點（預設只顯示本項目需要的點）</label>
     </div>
 
@@ -242,17 +302,26 @@ details p,details li{font-size:.93rem}
         <li><b>環境</b>：光線充足、背景單純、畫面中只有一人、全身或被測肢段完整入鏡。</li>
       </ul>
     </details>
+    <details><summary>即時相機動態分析怎麼用</summary>
+      <ul>
+        <li>按「即時相機動態分析（全螢幕）」開啟相機，畫面直接全螢幕，骨架與目前項目的角度即時顯示，方便邊做動作邊觀察。</li>
+        <li>全螢幕上方可以切換檢測項目與左／右側，右上角顯示推論 FPS 與點位信心；偵測到代償（軀幹傾斜、上臂未固定等）會即時提醒。</li>
+        <li>做到最大角度、姿勢穩定時按「凍結這一幀・人工修正」，即時抓到的關節點會帶入照片，拖曳修正後再儲存紀錄。</li>
+        <li>「切換鏡頭」可換前／後鏡頭（前鏡頭預覽會鏡像，左右側標示仍以本人為準）；「關閉相機」回到一般畫面。</li>
+        <li>即時角度有平滑處理避免跳動，適合觀察趨勢；正式紀錄請以凍結後人工確認的點位為準。踝背屈的腳跟／腳尖即時模式為估計值，凍結後務必手動拖到正確位置。</li>
+      </ul>
+    </details>
     <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
     <details><summary>AAOS 參考值說明</summary>
       <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
     </details>
     <details><summary>模型載入失敗怎麼辦？</summary>
-      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都有多個來源：本站同源優先，失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
+      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都有多個免費 CDN 來源：失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
     </details>
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v6・GitHub Pages 版（2026-12-27）</p>
+  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v7・GitHub Pages 版（2026-12-27）</p>
 </div>
 
 <script>
@@ -296,7 +365,10 @@ var ITEMS=[
   tips:["腳跟／腳尖點模型抓不到，請手動拖到正確位置","膝彎曲會讓背屈變大，要分開記錄、不要混比"],
   pts:function(s){return [s==="L"?13:14,s==="L"?15:16,17,18];}}
 ];
-var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt:null,manual:false,liveStream:null};
+var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt:null,manual:false,liveStream:null,
+  liveFacing:"environment",liveRunning:false,liveGen:0,liveBox:null,liveFrame:0,liveMiss:0,
+  liveAngleSmooth:null,liveFps:0,liveConf:null,liveInferMs:0,liveLastWarnAt:0,liveCanvas:null,liveWakeLock:null,liveErrCount:0,
+  livePrevPoints:null,livePrevManual:false};
 var $=function(id){return document.getElementById(id);};
 
 function showTab(t){
@@ -311,29 +383,38 @@ function buildItems(){
   $("itemGrid").innerHTML=ITEMS.map(function(it,i){
     return '<button class="item'+(it===state.item?" on":"")+'" onclick="pickItem('+i+')"><b>'+it.name+'</b><span>'+it.view+'・AAOS '+it.aaos+'°</span></button>';
   }).join("");
+  var sel=$("liveItemSel");
+  if(sel){sel.innerHTML=ITEMS.map(function(it,i){
+    return '<option value="'+i+'">'+it.name+"</option>";}).join("");
+    sel.value=String(ITEMS.indexOf(state.item));}
   $("guideAll").innerHTML=ITEMS.map(function(it){
     return "<p><b>"+it.name+"（AAOS "+it.aaos+"°，"+it.view+"）</b><br>"+it.pose+"<br><span class='muted'>拍法："+it.cam+"</span></p>";
   }).join("");
   renderGuide();
 }
-function pickItem(i){state.item=ITEMS[i];buildItems();if(state.points){ensureExtraPoints();renderPoints();updateResult();}}
+function pickItem(i){state.item=ITEMS[i];state.liveAngleSmooth=null;buildItems();
+  if(state.points){ensureExtraPoints();renderPoints();if(!state.liveRunning)updateResult();}}
 function renderGuide(){
   var it=state.item;
   $("guideBox").innerHTML="<b>"+it.name+"・"+(state.side==="L"?"左側":"右側")+"（"+it.view+"，AAOS 參考 "+it.aaos+"°）</b><ul>"+
     "<li><b>姿勢：</b>"+it.pose+"</li><li><b>手機：</b>"+it.cam+"</li>"+
     it.tips.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>";
 }
+function setSide(s){
+  state.side=s;state.liveAngleSmooth=null;
+  Array.prototype.forEach.call($("sideSeg").children,function(c){c.classList.toggle("on",c.dataset.side===s);});
+  $("liveSideL").classList.toggle("on",s==="L");
+  $("liveSideR").classList.toggle("on",s==="R");
+  renderGuide();
+  if(state.points){ensureExtraPoints();renderPoints();if(!state.liveRunning)updateResult();}
+}
 $("sideSeg").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  state.side=b.dataset.side;
-  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===b);});
-  renderGuide();
-  if(state.points){ensureExtraPoints();renderPoints();updateResult();}
+  setSide(b.dataset.side);
 });
 function switchSide(){
-  state.side=state.side==="L"?"R":"L";
-  Array.prototype.forEach.call($("sideSeg").children,function(c){c.classList.toggle("on",c.dataset.side===state.side);});
-  renderGuide();ensureExtraPoints();renderPoints();updateResult();
+  setSide(state.side==="L"?"R":"L");
+  ensureExtraPoints();renderPoints();updateResult();
   $("stageCard").scrollIntoView({behavior:"smooth"});
   setStatus("saveStatus","已切換到"+(state.side==="L"?"左":"右")+"側，請重新拍照或上傳另一邊的照片（目前照片的點位僅供參考）。","warn");
 }
@@ -410,16 +491,33 @@ function visiblePts(){
   if($("showAll").checked)return Object.keys(state.points).map(Number);
   return state.item.pts(state.side);
 }
+/* 影像座標（0–1）→ 舞台座標（0–1）。照片時舞台與照片同比例，為恆等；
+   即時全螢幕 video 以 object-fit:cover 裁切，需換算裁切偏移；
+   前鏡頭預覽鏡像顯示，疊加點同步鏡像（左右側標示仍以本人為準）。 */
+function stageMap(p){
+  if(!state.liveStream)return{x:p.x,y:p.y};
+  var stage=$("stage"),v=$("stageVideo");
+  var sw=stage.clientWidth,sh=stage.clientHeight;
+  var vw=v.videoWidth||state.imgW,vh=v.videoHeight||state.imgH;
+  if(!sw||!sh||!vw||!vh)return{x:p.x,y:p.y};
+  var scale=Math.max(sw/vw,sh/vh),dw=vw*scale,dh=vh*scale;
+  var px=state.liveFacing==="user"?(1-p.x):p.x;
+  return{x:((sw-dw)/2+px*dw)/sw,y:((sh-dh)/2+p.y*dh)/sh};
+}
 function renderPoints(){
   var stage=$("stage");
   Array.prototype.forEach.call(stage.querySelectorAll(".pt"),function(e){e.remove();});
-  if(!state.points)return;
+  if(!state.points){drawLines([]);return;}
   var vis=visiblePts();
+  if(state.liveStream){ /* 即時模式：點位畫在 canvas 上，不建可拖曳按鈕 */
+    drawLines(vis);$("ptList").innerHTML="";return;
+  }
   vis.forEach(function(i){
     var p=state.points[i];if(!p)return;
+    var m=stageMap(p);
     var b=document.createElement("button");
     b.className="pt"+(p.conf!==null&&p.conf<0.35?" low":"")+(state.selPt===i?" sel":"");
-    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";
+    b.style.left=(m.x*100)+"%";b.style.top=(m.y*100)+"%";
     b.dataset.pt=i;b.setAttribute("aria-label",PT_NAMES[i]);
     b.innerHTML="<em>"+PT_NAMES[i]+"</em><i></i>";
     stage.appendChild(b);
@@ -436,16 +534,28 @@ function drawLines(vis){
   c.width=stage.clientWidth*2;c.height=stage.clientHeight*2;
   var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
   ctx.strokeStyle="rgba(198,226,101,.9)";ctx.lineWidth=4;ctx.lineCap="round";
+  if(!state.points)return;
   BONES.forEach(function(bn){
     if(vis.indexOf(bn[0])<0||vis.indexOf(bn[1])<0)return;
     var a=state.points[bn[0]],b=state.points[bn[1]];if(!a||!b)return;
-    ctx.beginPath();ctx.moveTo(a.x*c.width,a.y*c.height);ctx.lineTo(b.x*c.width,b.y*c.height);ctx.stroke();
+    var ma=stageMap(a),mb=stageMap(b);
+    ctx.beginPath();ctx.moveTo(ma.x*c.width,ma.y*c.height);ctx.lineTo(mb.x*c.width,mb.y*c.height);ctx.stroke();
   });
   var id=state.item.id,ref=null;
   if(id==="sh_ir"||id==="sh_er")ref=state.points[state.side==="L"?7:8];
   if(id==="hip_ir"||id==="hip_er")ref=state.points[state.side==="L"?13:14];
-  if(ref){ctx.strokeStyle="rgba(255,210,63,.85)";ctx.setLineDash([10,8]);ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(ref.x*c.width,0);ctx.lineTo(ref.x*c.width,c.height);ctx.stroke();ctx.setLineDash([]);}
+  if(ref){var mr=stageMap(ref);
+    ctx.strokeStyle="rgba(255,210,63,.85)";ctx.setLineDash([10,8]);ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(mr.x*c.width,0);ctx.lineTo(mr.x*c.width,c.height);ctx.stroke();ctx.setLineDash([]);}
+  if(state.liveStream){ /* 即時骨架點：黃點，低信心紅圈白點 */
+    vis.forEach(function(i){
+      var p=state.points[i];if(!p)return;
+      var m=stageMap(p),low=p.conf!==null&&p.conf<0.35;
+      ctx.beginPath();ctx.arc(m.x*c.width,m.y*c.height,11,0,Math.PI*2);
+      ctx.fillStyle=low?"#ffffff":"#ffd23f";ctx.fill();
+      ctx.lineWidth=4;ctx.strokeStyle=low?"#b3261e":"#12211f";ctx.stroke();
+    });
+  }
 }
 function selectPt(i){state.selPt=i;renderPoints();}
 function stagePos(e){
@@ -474,7 +584,8 @@ $("stage").addEventListener("pointercancel",endDrag);
 function movePt(i,pos){
   state.points[i]={x:pos.x,y:pos.y,conf:null};
   var el=$("stage").querySelector('.pt[data-pt="'+i+'"]');
-  if(el){el.style.left=(pos.x*100)+"%";el.style.top=(pos.y*100)+"%";el.classList.remove("low");}
+  if(el){var m=stageMap(state.points[i]);
+    el.style.left=(m.x*100)+"%";el.style.top=(m.y*100)+"%";el.classList.remove("low");}
   drawLines(visiblePts());updateResult();
 }
 function showLoupe(pos){
@@ -551,34 +662,272 @@ function defaultPoints(){
   return out;
 }
 
+/* ===== 即時相機動態自動分析（全螢幕）=====
+   開啟即全螢幕（Fullscreen API，失敗或不支援則全視窗固定版面），
+   連續推論 RTMDet（每 6 幀重偵測人體框）＋RTMPose（每幀抓點），
+   骨架疊加、目前項目角度大字即時顯示，點位與角度皆平滑處理。
+   凍結後把該幀與即時抓點帶入照片，進入既有人工拖曳修正流程。 */
+function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function liveStatus(msg,showRetry){
+  var box=$("liveStatus");
+  if(!msg){box.classList.add("hidden");return;}
+  $("liveStatusText").textContent=msg;
+  $("liveRetryBtn").classList.toggle("hidden",!showRetry);
+  box.classList.remove("hidden");
+}
+function enterLiveFullscreen(){
+  var el=$("liveWrap");
+  try{
+    var p=null;
+    if(el.requestFullscreen)p=el.requestFullscreen({navigationUI:"hide"});
+    else if(el.webkitRequestFullscreen)p=el.webkitRequestFullscreen();
+    if(p&&p.catch)p.catch(function(){
+      try{var p2=el.requestFullscreen&&el.requestFullscreen();
+        if(p2&&p2.catch)p2.catch(function(){});}catch(e){}
+    });
+  }catch(e){/* 全視窗固定版面已生效，不影響使用 */}
+}
+function exitLiveFullscreen(){
+  try{
+    if(document.fullscreenElement&&document.exitFullscreen){
+      var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});
+    }else if(document.webkitFullscreenElement&&document.webkitExitFullscreen){
+      document.webkitExitFullscreen();
+    }
+  }catch(e){}
+}
+function openCamera(facing){
+  return navigator.mediaDevices.getUserMedia({
+    video:{facingMode:facing,width:{ideal:960},height:{ideal:1280}},audio:false
+  }).then(function(stream){
+    state.liveStream=stream;
+    var v=$("stageVideo");
+    v.srcObject=stream;
+    v.classList.toggle("mirror",facing==="user");
+    v.classList.remove("hidden");
+    return v.play().catch(function(){});
+  });
+}
 function startLive(){
+  if(state.liveRunning)return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     setStatus("analyzeStatus","此瀏覽器不支援即時相機，請改用「手機相機拍照」或上傳照片。","err");return;
   }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:960}},audio:false})
-  .then(function(stream){
-    state.liveStream=stream;
-    var v=$("stageVideo");v.srcObject=stream;v.classList.remove("hidden");
-    $("stageImg").classList.add("hidden");
-    $("stageCard").classList.remove("hidden");$("liveBtns").classList.remove("hidden");$("liveGuide").classList.remove("hidden");
-    Array.prototype.forEach.call($("stage").querySelectorAll(".pt"),function(e){e.remove();});
-    $("ptList").innerHTML="";setStatus("analyzeStatus","即時預覽中：擺好姿勢、動作平面與鏡頭垂直後，按「擷取這一幀並分析」。建議連拍 3 次取平均。","warn");
-    $("stageCard").scrollIntoView({behavior:"smooth"});
-    return v.play();
+  state.livePrevPoints=state.points?JSON.parse(JSON.stringify(state.points)):null;
+  state.livePrevManual=state.manual;
+  state.liveRunning=true;state.liveGen++;
+  state.liveBox=null;state.liveFrame=0;state.liveMiss=0;state.liveErrCount=0;
+  state.liveAngleSmooth=null;state.liveFps=0;state.liveConf=null;
+  $("stageCard").classList.remove("hidden");
+  $("stageImg").classList.add("hidden");
+  $("liveBtns").classList.remove("hidden");
+  $("liveGuide").classList.remove("hidden");
+  $("liveWrap").classList.add("live-full");
+  document.body.style.overflow="hidden";
+  Array.prototype.forEach.call($("stage").querySelectorAll(".pt"),function(e){e.remove();});
+  $("ptList").innerHTML="";
+  $("liveStats").textContent="開啟相機中…";
+  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左側":"右側")+"即時角度";
+  $("liveAngle").innerHTML="–<small>°</small>";
+  $("liveAngleSub").textContent="AAOS 參考 "+state.item.aaos+"°";
+  $("liveWarn").classList.add("hidden");
+  liveStatus(sessions?"動態分析啟動中…":"AI 模型載入中（首次約 38MB，建議 Wi-Fi），相機先開啟方便擺位…");
+  enterLiveFullscreen(); /* 在點擊手勢內同步呼叫，直接全螢幕 */
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+    navigator.wakeLock.request("screen").then(function(wl){state.liveWakeLock=wl;}).catch(function(){});
+  }
+  loadModels(false).then(function(){
+    if(state.liveRunning)liveStatus(null);
+  }).catch(function(){
+    if(state.liveRunning)liveStatus("AI 模型載入失敗，無法即時分析。可重試載入，或按「凍結這一幀」先拍照再手動標點。",true);
+  });
+  var gen=state.liveGen;
+  openCamera(state.liveFacing).then(function(){
+    if(!state.liveRunning||gen!==state.liveGen)return;
+    liveLoop(gen);
   }).catch(function(err){
+    if(gen!==state.liveGen)return;
+    stopLive();
     setStatus("analyzeStatus","相機開啟失敗（"+err.name+"）。請允許相機權限，或改用「手機相機拍照」上傳。","err");
+    $("stageCard").scrollIntoView({behavior:"smooth"});
+  });
+}
+function retryLiveModel(){
+  liveStatus("AI 模型重新載入中…");
+  loadModels(true).then(function(){
+    if(state.liveRunning)liveStatus(null);
+  }).catch(function(){
+    if(state.liveRunning)liveStatus("AI 模型載入仍失敗。可再重試，或按「凍結這一幀」先拍照再手動標點。",true);
+  });
+}
+function switchCamera(){
+  if(!state.liveRunning)return;
+  state.liveFacing=state.liveFacing==="environment"?"user":"environment";
+  state.liveBox=null;state.liveAngleSmooth=null;state.liveMiss=0;
+  if(state.liveStream){state.liveStream.getTracks().forEach(function(t){t.stop();});state.liveStream=null;}
+  $("liveStats").textContent="切換鏡頭中…";
+  var gen=state.liveGen;
+  openCamera(state.liveFacing).catch(function(err){
+    if(!state.liveRunning||gen!==state.liveGen)return;
+    liveStatus("鏡頭切換失敗（"+err.name+"），請按「切換鏡頭」再試一次，或關閉相機重新開啟。");
   });
 }
 function stopLive(){
+  var wasRunning=state.liveRunning;
+  state.liveRunning=false;state.liveGen++;
   if(state.liveStream){state.liveStream.getTracks().forEach(function(t){t.stop();});state.liveStream=null;}
-  $("stageVideo").classList.add("hidden");$("liveBtns").classList.add("hidden");$("liveGuide").classList.add("hidden");
+  var v=$("stageVideo");v.srcObject=null;v.classList.add("hidden");v.classList.remove("mirror");
+  $("liveBtns").classList.add("hidden");$("liveGuide").classList.add("hidden");
+  $("liveWarn").classList.add("hidden");liveStatus(null);
+  $("liveWrap").classList.remove("live-full");
+  document.body.style.overflow="";
+  exitLiveFullscreen();
+  if(state.liveWakeLock){try{state.liveWakeLock.release();}catch(e){}state.liveWakeLock=null;}
+  if(state.hasImage)$("stageImg").classList.remove("hidden");
+  if(wasRunning){ /* 未凍結就關閉／相機開啟失敗：還原開啟前的照片點位 */
+    if(state.hasImage&&state.livePrevPoints){
+      state.points=state.livePrevPoints;state.manual=state.livePrevManual;
+      renderPoints();updateResult();
+    }else if(!state.hasImage){
+      state.points=null;renderPoints();
+      $("stageCard").classList.add("hidden");
+    }
+    state.livePrevPoints=null;
+  }
 }
-function captureLive(){
-  var v=$("stageVideo");if(!v.videoWidth)return;
+function freezeLive(){
+  var v=$("stageVideo");
+  if(!v.videoWidth){liveStatus("相機畫面尚未就緒，請稍候再凍結。");return;}
+  var snap=null;
+  if(state.points&&sessions){
+    snap={};Object.keys(state.points).forEach(function(k){
+      var p=state.points[k];snap[k]={x:p.x,y:p.y,conf:p.conf};});
+  }
   var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
   c.getContext("2d").drawImage(v,0,0);
+  var url=c.toDataURL("image/jpeg",0.92);
   stopLive();
-  loadImageSource(c.toDataURL("image/jpeg",0.92),false).then(function(img){return analyze(img);});
+  loadImageSource(url,false).then(function(img){
+    if(snap){
+      state.points=snap;state.manual=false;ensureExtraPoints();state.selPt=null;
+      renderPoints();updateResult();
+      setStatus("analyzeStatus","已凍結這一幀並帶入即時抓點。請拖曳關節點人工修正到正確位置（拖曳時有放大鏡），確認角度後儲存紀錄；也可按「回到即時相機」繼續動態觀察。"+(state.liveFacing==="user"?"（前鏡頭凍結照片為未鏡像原圖，左右側以本人為準。）":""),"ok");
+      $("stageCard").scrollIntoView({behavior:"smooth"});
+    }else{
+      return analyze(img);
+    }
+  });
+}
+function smoothLivePoints(raw){
+  var prev=state.points,out={};
+  for(var k=0;k<17;k++){
+    var p=raw[k],q=prev?prev[k]:null;
+    if(q&&Math.hypot(p.x-q.x,p.y-q.y)<0.28){
+      var a=p.conf>=0.35?0.55:0.28; /* 高信心跟得快，低信心多平滑 */
+      out[k]={x:q.x+(p.x-q.x)*a,y:q.y+(p.y-q.y)*a,conf:p.conf};
+    }else out[k]={x:p.x,y:p.y,conf:p.conf};
+  }
+  return out;
+}
+function updateLiveHud(angle){
+  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左側":"右側")+"即時角度";
+  $("liveAngle").innerHTML=(angle===null?"–":angle.toFixed(1))+"<small>°</small>";
+  var sub="AAOS 參考 "+state.item.aaos+"°";
+  if(angle!==null)sub+=angle>=state.item.aaos?"・已達／超過":"・距參考 "+(state.item.aaos-angle).toFixed(1)+"°";
+  if(state.item.id==="ankle_df")sub+="・腳跟/腳尖為估計，凍結後請手動修正";
+  $("liveAngleSub").textContent=sub;
+  $("liveStats").textContent=
+    (state.liveFps?state.liveFps.toFixed(0)+" FPS":"— FPS")+
+    "・信心 "+(state.liveConf===null?"—":Math.round(state.liveConf*100)+"%")+
+    (state.liveInferMs?"・"+Math.round(state.liveInferMs)+"ms":"");
+  var now=Date.now();
+  if(now-state.liveLastWarnAt>350){
+    state.liveLastWarnAt=now;
+    var warns=state.points?compensations():[];
+    if(warns.length){
+      $("liveWarnText").textContent="⚠ "+warns.slice(0,2).join("；");
+      $("liveWarn").classList.remove("hidden");
+    }else $("liveWarn").classList.add("hidden");
+  }
+}
+async function liveLoop(gen){
+  var lastEnd=0;
+  while(state.liveRunning&&gen===state.liveGen){
+    try{
+      var v=$("stageVideo");
+      if(!sessions){
+        var pt=$("modelProgText");
+        if(loadingModels&&pt&&pt.textContent)
+          liveStatus("AI 模型載入中："+pt.textContent);
+        await sleepMs(300);continue;
+      }
+      if(!state.liveStream||!v.videoWidth||v.readyState<2){await sleepMs(80);continue;}
+      var t0=performance.now();
+      var scale=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+      var fw=Math.max(2,Math.round(v.videoWidth*scale)),fh=Math.max(2,Math.round(v.videoHeight*scale));
+      if(!state.liveCanvas)state.liveCanvas=document.createElement("canvas");
+      var fc=state.liveCanvas;
+      if(fc.width!==fw||fc.height!==fh){fc.width=fw;fc.height=fh;state.liveBox=null;}
+      fc.getContext("2d").drawImage(v,0,0,fw,fh);
+      state.imgW=fw;state.imgH=fh;
+      var needDetect=!state.liveBox||state.liveFrame%6===0||
+        (state.liveConf!==null&&state.liveConf<0.25);
+      if(needDetect){
+        var box=await detectPersonSrc(fc,fw,fh);
+        if(!state.liveRunning||gen!==state.liveGen)break;
+        if(box){
+          var old=state.liveBox;
+          if(old&&Math.abs(box.x1-old.x1)<fw*0.35&&Math.abs(box.y1-old.y1)<fh*0.35){
+            state.liveBox={x1:old.x1+(box.x1-old.x1)*0.5,y1:old.y1+(box.y1-old.y1)*0.5,
+              x2:old.x2+(box.x2-old.x2)*0.5,y2:old.y2+(box.y2-old.y2)*0.5,sc:box.sc};
+          }else state.liveBox=box;
+          state.liveMiss=0;
+        }else{
+          state.liveMiss++;
+          if(state.liveMiss>=4){
+            state.liveBox=null;state.points=null;state.liveAngleSmooth=null;state.liveConf=null;
+            renderPoints();updateLiveHud(null);
+            liveStatus("未偵測到人體：請全身入鏡、背景單純、光線充足，動作平面與鏡頭垂直。");
+            await sleepMs(120);continue;
+          }
+        }
+      }
+      if(!state.liveBox){await sleepMs(60);continue;}
+      var raw=await poseFromBoxSrc(fc,fw,fh,state.liveBox);
+      if(!state.liveRunning||gen!==state.liveGen)break;
+      state.points=smoothLivePoints(raw);
+      delete state.points[17];delete state.points[18];
+      ensureExtraPoints();
+      state.manual=false;state.liveErrCount=0;
+      var need=state.item.pts(state.side),confSum=0,confN=0;
+      need.forEach(function(i){var p=state.points[i];
+        if(p&&p.conf!==null){confSum+=p.conf;confN++;}});
+      state.liveConf=confN?confSum/confN:null;
+      var ang=computeAngle();
+      if(ang!==null){
+        if(state.liveAngleSmooth===null||Math.abs(ang-state.liveAngleSmooth)>28)
+          state.liveAngleSmooth=ang;
+        else state.liveAngleSmooth+=(ang-state.liveAngleSmooth)*0.4;
+      }
+      var now=performance.now();
+      state.liveInferMs=now-t0;
+      if(lastEnd){
+        var inst=1000/Math.max(1,now-lastEnd);
+        state.liveFps=state.liveFps?state.liveFps+(inst-state.liveFps)*0.25:inst;
+      }
+      lastEnd=now;state.liveFrame++;
+      liveStatus(null);
+      renderPoints();
+      updateLiveHud(state.liveAngleSmooth);
+      if(state.liveInferMs<33)await sleepMs(33-state.liveInferMs);
+    }catch(err){
+      if(!state.liveRunning||gen!==state.liveGen)break;
+      state.liveErrCount++;
+      if(state.liveErrCount>=5)
+        liveStatus("即時分析連續出錯（"+errText(err)+"）。可按「凍結這一幀」拍照分析，或關閉相機重新開啟。");
+      await sleepMs(400);
+    }
+  }
 }
 
 /* ===== AI 模型載入：外部 CDN 多來源自動切換（GitHub Pages 版）=====
@@ -1072,13 +1421,14 @@ function canvasTensor(canvas,mean,std){
   return new ort.Tensor("float32",out,[1,3,h,w]);
 }
 var MEAN=[123.675,116.28,103.53],STD=[58.395,57.12,57.375];
-function detectPerson(img){
-  var S=320,scale=Math.min(S/img.naturalWidth,S/img.naturalHeight);
-  var dw=Math.round(img.naturalWidth*scale),dh=Math.round(img.naturalHeight*scale);
+function detectPerson(img){return detectPersonSrc(img,img.naturalWidth,img.naturalHeight);}
+function detectPersonSrc(src,W,H){
+  var S=320,scale=Math.min(S/W,S/H);
+  var dw=Math.round(W*scale),dh=Math.round(H*scale);
   var ox=(S-dw)/2,oy=(S-dh)/2;
   var c=document.createElement("canvas");c.width=S;c.height=S;
   var ctx=c.getContext("2d");ctx.fillStyle="rgb(114,114,114)";ctx.fillRect(0,0,S,S);
-  ctx.drawImage(img,ox,oy,dw,dh);
+  ctx.drawImage(src,ox,oy,dw,dh);
   var input={};input[sessions.det.inputNames[0]]=canvasTensor(c,MEAN,STD);
   return sessions.det.run(input).then(function(out){
     var dets=out[sessions.det.outputNames[0]],best=null;
@@ -1092,7 +1442,8 @@ function detectPerson(img){
     return{x1:(best.x1-ox)/scale,y1:(best.y1-oy)/scale,x2:(best.x2-ox)/scale,y2:(best.y2-oy)/scale,sc:best.sc};
   });
 }
-function poseFromBox(img,box){
+function poseFromBox(img,box){return poseFromBoxSrc(img,img.naturalWidth,img.naturalHeight,box);}
+function poseFromBoxSrc(src,W0,H0,box){
   var W=192,H=256,aspect=W/H;
   var cx=(box.x1+box.x2)/2,cy=(box.y1+box.y2)/2;
   var bw=(box.x2-box.x1)*1.25,bh=(box.y2-box.y1)*1.25;
@@ -1100,7 +1451,7 @@ function poseFromBox(img,box){
   var sx=cx-bw/2,sy=cy-bh/2;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");ctx.fillStyle="rgb(114,114,114)";ctx.fillRect(0,0,W,H);
-  ctx.drawImage(img,sx,sy,bw,bh,0,0,W,H);
+  ctx.drawImage(src,sx,sy,bw,bh,0,0,W,H);
   var input={};input[sessions.pose.inputNames[0]]=canvasTensor(c,MEAN,STD);
   return sessions.pose.run(input).then(function(out){
     var simX=out[sessions.pose.outputNames[0]],simY=out[sessions.pose.outputNames[1]];
@@ -1110,7 +1461,7 @@ function poseFromBox(img,box){
       for(i=0;i<384;i++){v=simX.data[k*384+i];if(v>bv){bv=v;bx=i;}}
       for(i=0;i<512;i++){v=simY.data[k*512+i];if(v>bvy){bvy=v;by=i;}}
       var px=sx+(bx/2)/W*bw,py=sy+(by/2)/H*bh;
-      pts[k]={x:px/img.naturalWidth,y:py/img.naturalHeight,
+      pts[k]={x:px/W0,y:py/H0,
               conf:Math.min(1,Math.sqrt(Math.max(0,bv)*Math.max(0,bvy)))};
     }
     return pts;
