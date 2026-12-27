@@ -150,7 +150,8 @@ details p,details li{font-size:.93rem}
 .report-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:3px solid var(--teal);padding-bottom:12px;margin-bottom:14px}
 .report-head h2{margin:0;font-size:1.45rem;font-weight:900}
 .report-brand{color:var(--teal2);font-weight:900;font-size:.95rem;letter-spacing:.04em;margin:0 0 2px}
-.report-foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.report-foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.report-foot a,.foot a{color:var(--teal2);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 .report-head .rmeta{color:var(--muted);font-size:.88rem;text-align:right}
 .report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
 .rstat{background:var(--chip);border-radius:12px;padding:10px 12px;text-align:center}
@@ -201,7 +202,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-head{padding-bottom:6px;margin-bottom:7px}
   .report-head h2{font-size:16pt}
   .report-brand{font-size:9pt;margin-bottom:1px}
-  .report-foot{margin-top:4px;font-size:7.5pt}
+  .report-foot{margin-top:3px;font-size:7.5pt;line-height:1.35}
   .report-head .muted{font-size:7.5pt}
   .report-head .rmeta{font-size:7.5pt;line-height:1.35}
   .report-stats{margin-bottom:6px;gap:6px}.rstat{padding:4px}.rstat b{font-size:12pt}
@@ -209,7 +210,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-grid{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
   .rpanel{padding:6px}.rpanel h3{font-size:9.5pt}
   .rpanel .rnote{font-size:7pt;margin-bottom:2px}
-  .rpanel svg{height:29mm;width:auto;max-width:100%;margin:0 auto}
+  .rpanel svg{height:26mm;width:auto;max-width:100%;margin:0 auto}
   .legend{font-size:6.8pt;margin-top:3px;gap:6px;flex-wrap:nowrap;white-space:nowrap}
   table.report-table{font-size:7.9pt}
   table.report-table th,table.report-table td{padding:2.2px 4px}
@@ -440,7 +441,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <ul id="reportSummary"></ul>
       </div>
       <div class="report-disc">非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
-      <div class="report-foot">Hank運動訓練空間・運動活動度檢測報告</div>
+      <div class="report-foot">Hank運動訓練空間・運動活動度檢測報告<br>LINE 官方：<a href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener">@oos1684u・https://lin.ee/NltDFMpr</a></div>
     </div>
   </section>
 
@@ -487,7 +488,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v11・GitHub Pages 版（2026-12-27）</p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v12・GitHub Pages 版（2026-12-27）<br>LINE 官方：<a href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener">@oos1684u・https://lin.ee/NltDFMpr</a></p>
 </div>
 
 <script>
@@ -2297,7 +2298,7 @@ function buildReportCanvas(){
   /* 固定區塊高度：表頭 922＋表頭列 46＋9 列明細×44，
      再加說明標題區 26+48、總結標題與聲明間距。 */
   var impactStart=922+46+d.rows.length*44+26+48;
-  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+78;
+  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+110;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
@@ -2426,6 +2427,8 @@ function buildReportCanvas(){
   });
   ctx.fillStyle="#5b6f6b";ctx.font="700 21px "+F;ctx.textAlign="center";
   ctx.fillText("Hank運動訓練空間・運動活動度檢測報告",W/2,ty+discBoxH+40);
+  ctx.fillStyle="#0a574e";
+  ctx.fillText("LINE 官方 @oos1684u・https://lin.ee/NltDFMpr",W/2,ty+discBoxH+72);
   ctx.textAlign="left";
   return c;
 }
