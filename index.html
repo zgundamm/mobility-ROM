@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>運動活動度檢測</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f2; --card:#ffffff; --ink:#12211f; --muted:#5b6f6b; --line:#d8e2df;
+  --teal:#0b6e63; --teal2:#0a574e; --lime:#c6e265; --warn:#b45309; --warnbg:#fdf3e3;
+  --bad:#b3261e; --ok:#177245; --chip:#e3edea; --stage:#1a2422;
+  --shadow:0 2px 14px rgba(10,50,45,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1514;--card:#16201e;--ink:#e8f0ee;--muted:#9db3ae;--line:#273633;
+  --teal:#2bb39f;--teal2:#2bb39f;--chip:#1e2c2a;--warnbg:#2c2113;--warn:#f0b269;--stage:#000;
+  --shadow:0 2px 14px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:14px 14px 110px}
+h1{font-size:1.35rem;margin:4px 0 2px;font-weight:900;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;margin:0 0 10px;font-weight:700}
+.card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.85rem;margin-right:8px;vertical-align:-4px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.item{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 8px;font:inherit;cursor:pointer;text-align:left;min-height:64px}
+.item b{display:block;font-size:.98rem}
+.item span{color:var(--muted);font-size:.78rem}
+.item.on{border-color:var(--teal);background:var(--chip);box-shadow:inset 0 0 0 1px var(--teal)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:10px;border-radius:9px;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow);color:var(--teal2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+label.fl{display:block;font-size:.85rem;color:var(--muted);margin:0 0 6px;font-weight:500}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;min-height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:50px;background:var(--teal);color:#fff;text-decoration:none}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn.lime{background:var(--lime);color:#22300a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:8px 12px;min-height:40px;font-size:.9rem;border-radius:10px}
+.guide{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.guide b{color:var(--teal2)}
+.guide ul{margin:6px 0 0;padding-left:20px}
+.guide li{margin:3px 0}
+.notice{border-radius:12px;padding:11px 14px;font-size:.9rem;margin:10px 0}
+.notice.warn{background:var(--warnbg);color:var(--warn)}
+.notice.err{background:#fdecea;color:var(--bad)}
+@media(prefers-color-scheme:dark){.notice.err{background:#331714}}
+.notice.ok{background:#e6f4ec;color:var(--ok)}
+@media(prefers-color-scheme:dark){.notice.ok{background:#12301f}}
+.hidden{display:none!important}
+progress{width:100%;height:10px;accent-color:var(--teal)}
+#stage{position:relative;background:var(--stage);border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage img,#stage video{display:block;width:100%;height:auto;pointer-events:none}
+#stage video{aspect-ratio:3/4;object-fit:cover}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pt{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;cursor:grab;touch-action:none;z-index:3;background:transparent;border:0;padding:0}
+.pt i{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px;border-radius:50%;background:#ffd23f;border:2.5px solid #12211f;box-shadow:0 1px 5px rgba(0,0,0,.5);pointer-events:none}
+.pt.low i{background:#fff;border-color:var(--bad);border-style:dashed}
+.pt.sel i{background:var(--lime);width:21px;height:21px;margin:-10.5px}
+.pt em{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-style:normal;font-size:.68rem;font-weight:700;color:#fff;background:rgba(10,25,22,.75);padding:1px 6px;border-radius:99px;white-space:nowrap;pointer-events:none}
+#loupe{position:absolute;width:128px;height:128px;border-radius:50%;border:3px solid var(--lime);box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none;z-index:5;background:#000}
+.guideframe{position:absolute;inset:6% 10%;border:2px dashed rgba(198,226,101,.85);border-radius:14px;pointer-events:none;z-index:2}
+.guideframe span{position:absolute;top:6px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(10,25,22,.7);font-size:.75rem;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.bigangle{font-size:3.4rem;font-weight:900;line-height:1;color:var(--teal2)}
+.bigangle small{font-size:1.4rem}
+.refbar{position:relative;height:14px;background:var(--chip);border-radius:99px;margin:14px 0 6px}
+.refbar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--teal),var(--lime));border-radius:99px;transition:width .25s}
+.refbar .mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--warn);border-radius:2px}
+.refscale{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.ptlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ptlist button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:38px}
+.ptlist button.sel{border-color:var(--teal);background:var(--chip);font-weight:700}
+.ptlist button .cf{color:var(--muted);font-size:.75rem}
+.ptlist button.low{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:.82rem}
+.diff-pos{color:var(--warn);font-weight:700}
+.rec{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rec .grow{flex:1;min-width:0}
+.rec b{font-size:1.05rem}
+.muted{color:var(--muted);font-size:.85rem}
+.del{background:none;border:0;color:var(--bad);font:inherit;cursor:pointer;padding:10px;min-height:44px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--card)}
+summary{font-weight:700;cursor:pointer;min-height:36px}
+details p,details li{font-size:.93rem}
+.foot{color:var(--muted);font-size:.82rem;text-align:center;margin-top:18px}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:.92rem}
+.switch input{width:22px;height:22px;accent-color:var(--teal)}
+@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>運動活動度檢測</h1>
+  <p class="sub">RTMPose 自動抓關節點＋手動拖曳修正・照片只在本機運算，不上傳・完全免費</p>
+
+  <div class="tabs" role="tablist">
+    <button id="tabMeasure" class="on" onclick="showTab('measure')">量測</button>
+    <button id="tabRecords" onclick="showTab('records')">紀錄與左右差</button>
+    <button id="tabGuide" onclick="showTab('guide')">拍法與說明</button>
+  </div>
+
+  <section id="pane-measure">
+    <div class="card">
+      <h2><span class="step">1</span>選檢測項目與邊別</h2>
+      <div class="grid" id="itemGrid"></div>
+      <div style="height:12px"></div>
+      <div class="seg" id="sideSeg">
+        <button data-side="L" class="on">左側</button>
+        <button data-side="R">右側</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="guide" id="guideBox"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">2</span>拍照或上傳照片</h2>
+      <div id="modelBox">
+        <div class="row">
+          <button class="btn alt" id="loadModelBtn" onclick="loadModels(true).catch(function(){})">載入 AI 模型（首次共約 38MB，建議用 Wi-Fi，之後快取）</button>
+        </div>
+        <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，優先從本站同源下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
+        <progress id="modelProg" class="hidden" value="0" max="100"></progress>
+        <div id="modelProgText" class="muted hidden" style="margin-top:6px"></div>
+        <div class="row hidden" id="modelCancelRow" style="margin-top:10px">
+          <button class="btn alt sm" onclick="cancelLoad()">取消載入</button>
+        </div>
+        <div class="row hidden" id="modelFailRow" style="margin-top:10px">
+          <button class="btn sm" onclick="loadModels(true).catch(function(){})">重試載入</button>
+          <button class="btn alt sm" onclick="clearCacheAndRetry()">清除快取並重試</button>
+          <button class="btn alt sm" onclick="manualBlank()">先用手動標點</button>
+          <button class="btn alt sm" onclick="copyErrorInfo(this)">複製錯誤資訊</button>
+        </div>
+        <div id="modelErrDetail" class="muted hidden" style="margin-top:10px;word-break:break-all"></div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="row">
+        <label class="btn" style="flex:1 1 42%">上傳照片分析
+          <input type="file" id="fileInput" accept="image/*" class="hidden">
+        </label>
+        <label class="btn alt" style="flex:1 1 42%">手機相機拍照
+          <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
+        </label>
+        <button class="btn alt" style="flex:1 1 42%" onclick="startLive()">即時相機預覽</button>
+        <button class="btn alt" style="flex:1 1 42%" onclick="manualBlank()">手動標點（無照片）</button>
+      </div>
+      <div id="analyzeStatus"></div>
+    </div>
+
+    <div class="card hidden" id="stageCard">
+      <h2><span class="step">3</span>確認關節點（可拖曳修正）</h2>
+      <p class="muted" style="margin-top:0">直接拖曳黃色點修正位置，拖曳時會出現放大鏡；也可以先點下方點位名稱，再點照片上正確位置。紅色虛線點＝模型信心低，務必檢查。</p>
+      <div id="stage">
+        <img id="stageImg" alt="檢測照片">
+        <video id="stageVideo" class="hidden" playsinline muted></video>
+        <canvas id="lines"></canvas>
+        <canvas id="loupe" class="hidden" width="256" height="256"></canvas>
+        <div class="guideframe hidden" id="liveGuide"><span>全身入鏡・動作平面與鏡頭垂直</span></div>
+      </div>
+      <div class="row hidden" id="liveBtns" style="margin-top:12px">
+        <button class="btn lime" onclick="captureLive()">擷取這一幀並分析</button>
+        <button class="btn alt" onclick="stopLive()">關閉相機</button>
+      </div>
+      <div class="ptlist" id="ptList"></div>
+      <label class="switch"><input type="checkbox" id="showAll" onchange="renderPoints()">顯示全部 17 個關節點（預設只顯示本項目需要的點）</label>
+    </div>
+
+    <div class="card hidden" id="resultCard">
+      <h2><span class="step">4</span>量測結果</h2>
+      <div class="row" style="align-items:flex-end">
+        <div>
+          <div class="muted" id="resultTitle">—</div>
+          <div class="bigangle"><span id="angleVal">–</span><small>°</small></div>
+        </div>
+        <div style="text-align:right">
+          <div class="muted">AAOS 參考值</div>
+          <div style="font-size:1.5rem;font-weight:700"><span id="aaosVal">–</span>°</div>
+          <div class="muted" id="aaosDiff"></div>
+        </div>
+      </div>
+      <div class="refbar"><div class="fill" id="refFill" style="width:0%"></div><div class="mark" id="refMark"></div></div>
+      <div class="refscale"><span>0°</span><span>橘線＝AAOS 參考（非及格線）</span><span id="refMax">180°</span></div>
+      <div id="warnBox"></div>
+      <div style="height:10px"></div>
+      <p class="muted">紀錄只保存項目、邊別與角度。</p>
+      <div class="row">
+        <button class="btn lime" onclick="saveRecord()">儲存這筆紀錄</button>
+        <button class="btn alt" onclick="switchSide()">換另一邊量測</button>
+      </div>
+      <div id="saveStatus"></div>
+    </div>
+  </section>
+
+  <section id="pane-records" class="hidden">
+    <div class="card">
+      <h2>左右差（每項目取最新一筆）</h2>
+      <div style="overflow-x:auto"><table id="diffTable">
+        <thead><tr><th>項目</th><th>左</th><th>右</th><th>左右差</th><th>AAOS 參考</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted">左右差比絕對角度更能看出問題；差異 ≥10° 會標示提醒，仍需結合症狀與臨床判斷。</p>
+    </div>
+    <div class="card">
+      <h2>歷史紀錄</h2>
+      <div id="recList"></div>
+      <div style="height:12px"></div>
+      <div class="row">
+        <button class="btn alt sm" onclick="exportCSV()">匯出 CSV</button>
+        <button class="btn alt sm" onclick="exportBackup()">匯出備份 JSON</button>
+        <label class="btn alt sm">匯入備份<input type="file" id="importInput" accept=".json,application/json" class="hidden"></label>
+        <button class="btn alt sm" onclick="clearRecords(this)">清空全部</button>
+      </div>
+      <p class="muted">紀錄只存在這支手機的瀏覽器，換手機或清除瀏覽器資料前請先匯出備份。</p>
+    </div>
+  </section>
+
+  <section id="pane-guide" class="hidden">
+    <div class="card">
+      <h2>可行性與免費方案</h2>
+      <p>本工具以開源 RTMPose（OpenMMLab，Apache-2.0）ONNX 模型＋ONNX Runtime Web 在手機瀏覽器本機推論：RTMDet-nano 先偵測人體，RTMPose-s 再抓 17 個 COCO 關節點。照片不離開手機、沒有伺服器費用，運算引擎加模型首次下載共約 38MB，之後由瀏覽器快取。Android Chrome 可直接使用，也可「加入主畫面」當 App。</p>
+      <p><b>定位：篩檢與追蹤，不是醫療診斷。</b>單鏡頭 2D 量測在動作平面與鏡頭垂直時最準，髖、膝等平面角度誤差約 ±5°，踝與旋轉類誤差較大；同一個人、同樣拍法的前後比較與左右比較最有價值。</p>
+    </div>
+    <details open><summary>提高精準度的關鍵做法</summary>
+      <ul>
+        <li><b>固定拍法</b>：每個項目照引導的正面／側面拍，手機用腳架固定、與動作平面垂直、高度約在被測關節水平。</li>
+        <li><b>貼標記點</b>：在肩峰、肱骨外上髁、尺骨莖突、大轉子、股骨外上髁、外踝等位置貼小圓貼紙，穿緊身衣物；寬鬆衣服是最大誤差來源。</li>
+        <li><b>手動修正</b>：自動抓點後務必檢查，信心低的紅點一定要拖到正確位置再存。</li>
+        <li><b>重複三次取平均</b>：同動作拍 3 張，紀錄都存下來看平均與穩定度。</li>
+        <li><b>左右對照</b>：兩邊同拍法量測，左右差 ≥10° 值得追蹤。</li>
+        <li><b>環境</b>：光線充足、背景單純、畫面中只有一人、全身或被測肢段完整入鏡。</li>
+      </ul>
+    </details>
+    <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
+    <details><summary>AAOS 參考值說明</summary>
+      <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
+    </details>
+    <details><summary>模型載入失敗怎麼辦？</summary>
+      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都有多個來源：本站同源優先，失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
+    </details>
+    <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
+  </section>
+
+  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v6・GitHub Pages 版（2026-12-27）</p>
+</div>
+
+<script>
+"use strict";
+var PT_NAMES={0:"鼻",1:"左眼",2:"右眼",3:"左耳",4:"右耳",5:"左肩",6:"右肩",7:"左肘",8:"右肘",9:"左腕",10:"右腕",11:"左髖",12:"右髖",13:"左膝",14:"右膝",15:"左踝",16:"右踝",17:"腳跟",18:"腳尖"};
+var ITEMS=[
+ {id:"sh_flex",name:"肩屈曲",aaos:180,view:"側面",pose:"站姿側對鏡頭，被測手臂由體側往前上方舉到最高，手肘伸直、拇指朝上。",
+  cam:"手機架在被測側正側方，高度約肩高，距離能拍到髖到手全入鏡。",
+  tips:["軀幹保持直立，不要後仰或挺腰借力","另一手自然垂放，不要扶牆"],
+  pts:function(s){return [s==="L"?11:12,s==="L"?5:6,s==="L"?7:8,s==="L"?9:10];}},
+ {id:"sh_abd",name:"肩外展",aaos:180,view:"正面",pose:"站姿面對鏡頭，被測手臂由體側往側上方舉到最高，手肘伸直、掌心朝前。",
+  cam:"手機架正前方，高度約胸口，全身入鏡。",
+  tips:["軀幹不要往對側側彎借力","骨盆保持水平、雙腳平均承重"],
+  pts:function(s){return [s==="L"?11:12,s==="L"?5:6,s==="L"?7:8,s==="L"?9:10];}},
+ {id:"sh_ir",name:"肩內轉",aaos:70,view:"正面 90/90",pose:"90/90 姿勢：肩外展 90°（上臂水平）、肘彎 90°、前臂朝上為起始；前臂往前／往下倒到最大內轉。",
+  cam:"手機架正前方，高度約肩高，上臂與前臂完整入鏡。",
+  tips:["上臂全程維持水平，不要掉下來或往前移","軀幹不要跟著旋轉借力"],
+  pts:function(s){return [s==="L"?5:6,s==="L"?7:8,s==="L"?9:10];}},
+ {id:"sh_er",name:"肩外轉",aaos:90,view:"正面 90/90",pose:"90/90 姿勢：肩外展 90°（上臂水平）、肘彎 90°、前臂朝上為起始；前臂往後倒到最大外轉。",
+  cam:"手機架正前方，高度約肩高，上臂與前臂完整入鏡。",
+  tips:["上臂全程維持水平，不要往後夾或聳肩","腰不要過度後仰借力"],
+  pts:function(s){return [s==="L"?5:6,s==="L"?7:8,s==="L"?9:10];}},
+ {id:"hip_ir",name:"股骨內轉",aaos:45,view:"正面・坐姿",pose:"坐姿髖、膝各 90°，大腿固定不動，小腿往外擺（腳往外）到最大，即股骨內轉。",
+  cam:"手機架正前方，高度約膝高，雙膝與雙腳入鏡。",
+  tips:["骨盆固定，不要跟著轉或側移","大腿不要跟著內收／外展"],
+  pts:function(s){return [11,12,s==="L"?13:14,s==="L"?15:16];}},
+ {id:"hip_er",name:"股骨外轉",aaos:45,view:"正面・坐姿",pose:"坐姿髖、膝各 90°，大腿固定不動，小腿往內擺（腳往內）到最大，即股骨外轉。",
+  cam:"手機架正前方，高度約膝高，雙膝與雙腳入鏡。",
+  tips:["骨盆固定，不要跟著轉或側移","大腿不要跟著內收／外展"],
+  pts:function(s){return [11,12,s==="L"?13:14,s==="L"?15:16];}},
+ {id:"hip_flex",name:"髖屈曲",aaos:120,view:"側面・仰躺",pose:"仰躺，被測腳屈膝把大腿往胸口拉到最大（雙手可抱小腿輔助），另一腳伸直平放。",
+  cam:"手機架在被測側正側方，高度約床面／地面上方 30–50cm，軀幹到膝入鏡。",
+  tips:["骨盆不要後傾捲起、下背不要離地借力","另一腳膝蓋保持伸直貼地"],
+  pts:function(s){return [s==="L"?5:6,s==="L"?11:12,s==="L"?13:14];}},
+ {id:"knee_flex",name:"膝屈曲",aaos:135,view:"側面",pose:"俯臥或站姿扶牆，腳跟往臀部彎到最大，髖保持伸直不往前頂。",
+  cam:"手機架在被測側正側方，高度約髖高，髖到腳入鏡。",
+  tips:["大腿不要往前抬起借力","骨盆保持水平"],
+  pts:function(s){return [s==="L"?11:12,s==="L"?13:14,s==="L"?15:16];}},
+ {id:"ankle_df",name:"踝背屈",aaos:20,view:"側面・非負重",pose:"坐姿或仰躺、膝伸直，腳放鬆後主動把腳尖往小腿方向勾到最大（非負重，對照 AAOS 20°）。",
+  cam:"手機架在被測側正側方，高度約踝高，小腿到腳尖入鏡、盡量靠近拍。",
+  tips:["腳跟／腳尖點模型抓不到，請手動拖到正確位置","膝彎曲會讓背屈變大，要分開記錄、不要混比"],
+  pts:function(s){return [s==="L"?13:14,s==="L"?15:16,17,18];}}
+];
+var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt:null,manual:false,liveStream:null};
+var $=function(id){return document.getElementById(id);};
+
+function showTab(t){
+  ["measure","records","guide"].forEach(function(k){
+    $("pane-"+k).classList.toggle("hidden",k!==t);
+    $("tab"+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle("on",k===t);
+  });
+  if(t==="records")renderRecords();
+  window.scrollTo(0,0);
+}
+function buildItems(){
+  $("itemGrid").innerHTML=ITEMS.map(function(it,i){
+    return '<button class="item'+(it===state.item?" on":"")+'" onclick="pickItem('+i+')"><b>'+it.name+'</b><span>'+it.view+'・AAOS '+it.aaos+'°</span></button>';
+  }).join("");
+  $("guideAll").innerHTML=ITEMS.map(function(it){
+    return "<p><b>"+it.name+"（AAOS "+it.aaos+"°，"+it.view+"）</b><br>"+it.pose+"<br><span class='muted'>拍法："+it.cam+"</span></p>";
+  }).join("");
+  renderGuide();
+}
+function pickItem(i){state.item=ITEMS[i];buildItems();if(state.points){ensureExtraPoints();renderPoints();updateResult();}}
+function renderGuide(){
+  var it=state.item;
+  $("guideBox").innerHTML="<b>"+it.name+"・"+(state.side==="L"?"左側":"右側")+"（"+it.view+"，AAOS 參考 "+it.aaos+"°）</b><ul>"+
+    "<li><b>姿勢：</b>"+it.pose+"</li><li><b>手機：</b>"+it.cam+"</li>"+
+    it.tips.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>";
+}
+$("sideSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  state.side=b.dataset.side;
+  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===b);});
+  renderGuide();
+  if(state.points){ensureExtraPoints();renderPoints();updateResult();}
+});
+function switchSide(){
+  state.side=state.side==="L"?"R":"L";
+  Array.prototype.forEach.call($("sideSeg").children,function(c){c.classList.toggle("on",c.dataset.side===state.side);});
+  renderGuide();ensureExtraPoints();renderPoints();updateResult();
+  $("stageCard").scrollIntoView({behavior:"smooth"});
+  setStatus("saveStatus","已切換到"+(state.side==="L"?"左":"右")+"側，請重新拍照或上傳另一邊的照片（目前照片的點位僅供參考）。","warn");
+}
+function setStatus(id,msg,kind){
+  $(id).innerHTML=msg?'<div class="notice '+(kind||"ok")+'">'+msg+"</div>":"";
+}
+
+function P(i){var p=state.points[i];return p?{x:p.x*state.imgW,y:p.y*state.imgH}:null;}
+function angAt(a,b,c){
+  var v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};
+  var d=Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y);if(!d)return null;
+  return Math.acos(Math.min(1,Math.max(-1,(v1.x*v2.x+v1.y*v2.y)/d)))*180/Math.PI;
+}
+function angVec(v,w){
+  var d=Math.hypot(v.x,v.y)*Math.hypot(w.x,w.y);if(!d)return null;
+  return Math.acos(Math.min(1,Math.max(-1,(v.x*w.x+v.y*w.y)/d)))*180/Math.PI;
+}
+function sub(a,b){return{x:a.x-b.x,y:a.y-b.y};}
+function computeAngle(){
+  if(!state.points)return null;
+  var s=state.side,L=s==="L";
+  var sh=P(L?5:6),el=P(L?7:8),wr=P(L?9:10),hip=P(L?11:12),knee=P(L?13:14),ank=P(L?15:16);
+  var heel=P(17),toe=P(18);
+  switch(state.item.id){
+    case "sh_flex": case "sh_abd": return (hip&&sh&&el)?angAt(hip,sh,el):null;
+    case "sh_ir": case "sh_er": return (el&&wr)?angVec(sub(wr,el),{x:0,y:-1}):null;
+    case "hip_ir": case "hip_er": return (knee&&ank)?angVec(sub(ank,knee),{x:0,y:1}):null;
+    case "hip_flex": {var a=(sh&&hip&&knee)?angAt(sh,hip,knee):null;return a===null?null:180-a;}
+    case "knee_flex": {var b=(hip&&knee&&ank)?angAt(hip,knee,ank):null;return b===null?null:180-b;}
+    case "ankle_df": {
+      if(!knee||!ank||!heel||!toe)return null;
+      var c=angVec(sub(knee,ank),sub(toe,heel));return c===null?null:90-c;}
+  }
+  return null;
+}
+function compensations(){
+  var out=[],s=state.side,L=s==="L";
+  var sh=P(L?5:6),el=P(L?7:8),wr=P(L?9:10),hip=P(L?11:12),knee=P(L?13:14),ank=P(L?15:16);
+  var hip2=P(L?12:11);
+  var trunkTilt=(hip&&sh)?angVec(sub(sh,hip),{x:0,y:-1}):null;
+  var id=state.item.id;
+  if((id==="sh_flex"||id==="sh_abd")&&trunkTilt!==null&&trunkTilt>12)
+    out.push("軀幹傾斜約 "+Math.round(trunkTilt)+"°，可能有"+(id==="sh_flex"?"後仰":"側彎")+"代償，角度可能灌水。");
+  if((id==="sh_flex"||id==="sh_abd")&&sh&&el&&wr){var ea=angAt(sh,el,wr);
+    if(ea!==null&&ea<150)out.push("手肘未伸直（肘角約 "+Math.round(ea)+"°），請伸直再量。");}
+  if(id==="sh_ir"||id==="sh_er"){
+    if(sh&&el){var ua=angVec(sub(el,sh),{x:1,y:0});var dev=Math.min(ua,180-ua);
+      if(dev>15)out.push("上臂偏離水平約 "+Math.round(dev)+"°，90/90 未固定，旋轉角度不可靠。");}
+    if(sh&&el&&wr){var eb=angAt(sh,el,wr);
+      if(eb!==null&&Math.abs(eb-90)>20)out.push("肘角約 "+Math.round(eb)+"°（應約 90°），請調整肘彎曲角度。");}
+    if(trunkTilt!==null&&trunkTilt>12)out.push("軀幹傾斜約 "+Math.round(trunkTilt)+"°，可能有軀幹旋轉／側彎代償。");
+  }
+  if(id==="hip_ir"||id==="hip_er"){
+    if(hip&&hip2){var pt=angVec(sub(hip2,hip),{x:1,y:0});var pd=Math.min(pt,180-pt);
+      if(pd>10)out.push("骨盆傾斜約 "+Math.round(pd)+"°，骨盆可能跟著轉動，請固定骨盆重拍。");}
+  }
+  if(id==="hip_flex"&&sh&&hip){var th=angVec(sub(sh,hip),{x:1,y:0});var td=Math.min(th,180-th);
+    if(td>18)out.push("軀幹未平躺（偏離水平約 "+Math.round(td)+"°），骨盆可能後傾代償。");}
+  if(id==="ankle_df"&&hip&&knee&&ank){var ka=angAt(hip,knee,ank);
+    if(ka!==null&&ka<160)out.push("膝蓋彎曲（膝角約 "+Math.round(ka)+"°），腓腸肌放鬆會讓背屈變大；與膝伸直的紀錄分開比較。");}
+  var need=state.item.pts(state.side),low=need.filter(function(i){return state.points[i]&&state.points[i].conf!==null&&state.points[i].conf<0.35;});
+  if(low.length)out.push("低信心點位："+low.map(function(i){return PT_NAMES[i];}).join("、")+"，請拖曳修正到正確位置。");
+  return out;
+}
+
+function ensureExtraPoints(){
+  if(!state.points)state.points={};
+  var ank=state.points[state.side==="L"?15:16];
+  if(!state.points[17])state.points[17]={x:ank?Math.max(0,ank.x-0.03):0.45,y:ank?Math.min(1,ank.y+0.04):0.9,conf:null};
+  if(!state.points[18])state.points[18]={x:ank?Math.min(1,ank.x+0.09):0.58,y:ank?Math.min(1,ank.y+0.04):0.9,conf:null};
+}
+var BONES=[[5,7],[7,9],[6,8],[8,10],[5,6],[11,12],[5,11],[6,12],[11,13],[13,15],[12,14],[14,16],[15,17],[17,18]];
+function visiblePts(){
+  if($("showAll").checked)return Object.keys(state.points).map(Number);
+  return state.item.pts(state.side);
+}
+function renderPoints(){
+  var stage=$("stage");
+  Array.prototype.forEach.call(stage.querySelectorAll(".pt"),function(e){e.remove();});
+  if(!state.points)return;
+  var vis=visiblePts();
+  vis.forEach(function(i){
+    var p=state.points[i];if(!p)return;
+    var b=document.createElement("button");
+    b.className="pt"+(p.conf!==null&&p.conf<0.35?" low":"")+(state.selPt===i?" sel":"");
+    b.style.left=(p.x*100)+"%";b.style.top=(p.y*100)+"%";
+    b.dataset.pt=i;b.setAttribute("aria-label",PT_NAMES[i]);
+    b.innerHTML="<em>"+PT_NAMES[i]+"</em><i></i>";
+    stage.appendChild(b);
+  });
+  drawLines(vis);
+  $("ptList").innerHTML=vis.map(function(i){
+    var p=state.points[i];if(!p)return "";
+    var cf=p.conf===null?"手動":"信心 "+Math.round(p.conf*100)+"%";
+    return '<button class="'+(state.selPt===i?"sel":"")+(p.conf!==null&&p.conf<0.35?" low":"")+'" onclick="selectPt('+i+')">'+PT_NAMES[i]+' <span class="cf">'+cf+"</span></button>";
+  }).join("");
+}
+function drawLines(vis){
+  var c=$("lines"),stage=$("stage");
+  c.width=stage.clientWidth*2;c.height=stage.clientHeight*2;
+  var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle="rgba(198,226,101,.9)";ctx.lineWidth=4;ctx.lineCap="round";
+  BONES.forEach(function(bn){
+    if(vis.indexOf(bn[0])<0||vis.indexOf(bn[1])<0)return;
+    var a=state.points[bn[0]],b=state.points[bn[1]];if(!a||!b)return;
+    ctx.beginPath();ctx.moveTo(a.x*c.width,a.y*c.height);ctx.lineTo(b.x*c.width,b.y*c.height);ctx.stroke();
+  });
+  var id=state.item.id,ref=null;
+  if(id==="sh_ir"||id==="sh_er")ref=state.points[state.side==="L"?7:8];
+  if(id==="hip_ir"||id==="hip_er")ref=state.points[state.side==="L"?13:14];
+  if(ref){ctx.strokeStyle="rgba(255,210,63,.85)";ctx.setLineDash([10,8]);ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(ref.x*c.width,0);ctx.lineTo(ref.x*c.width,c.height);ctx.stroke();ctx.setLineDash([]);}
+}
+function selectPt(i){state.selPt=i;renderPoints();}
+function stagePos(e){
+  var r=$("stage").getBoundingClientRect();
+  return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),
+         y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)),cx:e.clientX-r.left,cy:e.clientY-r.top,r:r};
+}
+var dragging=null;
+$("stage").addEventListener("pointerdown",function(e){
+  if(state.liveStream)return;
+  var btn=e.target.closest(".pt");
+  var pos=stagePos(e);
+  if(btn){dragging=Number(btn.dataset.pt);state.selPt=dragging;}
+  else if(state.selPt!==null&&state.points){dragging=state.selPt;movePt(dragging,pos);}
+  else return;
+  this.setPointerCapture(e.pointerId);
+  showLoupe(pos);renderPoints();e.preventDefault();
+});
+$("stage").addEventListener("pointermove",function(e){
+  if(dragging===null)return;
+  var pos=stagePos(e);movePt(dragging,pos);showLoupe(pos);
+});
+function endDrag(){dragging=null;$("loupe").classList.add("hidden");if(state.points)renderPoints();}
+$("stage").addEventListener("pointerup",endDrag);
+$("stage").addEventListener("pointercancel",endDrag);
+function movePt(i,pos){
+  state.points[i]={x:pos.x,y:pos.y,conf:null};
+  var el=$("stage").querySelector('.pt[data-pt="'+i+'"]');
+  if(el){el.style.left=(pos.x*100)+"%";el.style.top=(pos.y*100)+"%";el.classList.remove("low");}
+  drawLines(visiblePts());updateResult();
+}
+function showLoupe(pos){
+  if(!state.hasImage)return;
+  var loupe=$("loupe"),ctx=loupe.getContext("2d"),img=$("stageImg");
+  var srcW=Math.min(state.imgW,state.imgW*128/pos.r.width/3*1.6);
+  ctx.fillStyle="#000";ctx.fillRect(0,0,256,256);
+  try{ctx.drawImage(img,pos.x*state.imgW-srcW/2,pos.y*state.imgH-srcW/2,srcW,srcW,0,0,256,256);}catch(err){}
+  ctx.strokeStyle="#ffd23f";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(128,88);ctx.lineTo(128,168);ctx.moveTo(88,128);ctx.lineTo(168,128);ctx.stroke();
+  var lx=Math.min(pos.r.width-136,Math.max(4,pos.cx-64));
+  var ly=pos.cy-150;if(ly<4)ly=pos.cy+36;
+  loupe.style.left=lx+"px";loupe.style.top=ly+"px";
+  loupe.classList.remove("hidden");
+}
+function updateResult(){
+  var a=computeAngle();
+  $("resultCard").classList.remove("hidden");
+  $("resultTitle").textContent=state.item.name+"・"+(state.side==="L"?"左側":"右側")+(state.manual?"（手動標點）":"");
+  $("angleVal").textContent=a===null?"–":a.toFixed(1);
+  $("aaosVal").textContent=state.item.aaos;
+  var maxRef=Math.max(180,state.item.aaos);
+  $("refMax").textContent=maxRef+"°";
+  $("refFill").style.width=(a===null?0:Math.min(100,a/maxRef*100))+"%";
+  $("refMark").style.left="calc("+(state.item.aaos/maxRef*100)+"% - 1px)";
+  $("aaosDiff").textContent=a===null?"":(a>=state.item.aaos?"已達／超過參考值":"距參考值 "+(state.item.aaos-a).toFixed(1)+"°");
+  var warns=compensations();
+  $("warnBox").innerHTML=warns.length?'<div class="notice warn"><b>代償／品質提醒</b><br>'+warns.join("<br>")+"</div>":
+    '<div class="notice ok">未偵測到明顯代償。存檔前仍請目視確認每個點位都在正確關節位置。</div>';
+}
+
+function loadImageSource(src,manual){
+  return new Promise(function(resolve,reject){
+    var img=new Image();
+    img.onload=function(){
+      state.imgW=img.naturalWidth;state.imgH=img.naturalHeight;state.hasImage=true;state.manual=!!manual;
+      var el=$("stageImg");el.src=src;el.classList.remove("hidden");
+      $("stageVideo").classList.add("hidden");$("liveBtns").classList.add("hidden");$("liveGuide").classList.add("hidden");
+      $("stageCard").classList.remove("hidden");
+      resolve(img);
+    };
+    img.onerror=reject;img.src=src;
+  });
+}
+function handleFile(file){
+  if(!file)return;
+  var url=URL.createObjectURL(file);
+  loadImageSource(url,false).then(function(img){return analyze(img);})
+    .catch(function(){setStatus("analyzeStatus","照片讀取失敗，請換一張再試。","err");});
+}
+$("fileInput").addEventListener("change",function(){handleFile(this.files[0]);this.value="";});
+$("camInput").addEventListener("change",function(){handleFile(this.files[0]);this.value="";});
+function manualBlank(){
+  stopLive();
+  var c=document.createElement("canvas");c.width=900;c.height=1200;
+  var ctx=c.getContext("2d");ctx.fillStyle="#22332f";ctx.fillRect(0,0,900,1200);
+  ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=2;
+  for(var i=1;i<6;i++){ctx.beginPath();ctx.moveTo(i*150,0);ctx.lineTo(i*150,1200);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*200);ctx.lineTo(900,i*200);ctx.stroke();}
+  ctx.fillStyle="rgba(255,255,255,.65)";ctx.font="34px sans-serif";ctx.textAlign="center";
+  ctx.fillText("手動標點區",450,80);ctx.font="26px sans-serif";
+  ctx.fillText("把各關節點拖到對應位置（或先上傳照片再手動修正）",450,125);
+  loadImageSource(c.toDataURL(),true).then(function(){
+    state.points=defaultPoints();ensureExtraPoints();state.selPt=null;
+    renderPoints();updateResult();
+    setStatus("analyzeStatus","手動標點模式：拖曳點位到正確關節位置，角度即時計算。","warn");
+    $("stageCard").scrollIntoView({behavior:"smooth"});
+  });
+}
+function defaultPoints(){
+  var d={0:[.5,.1],5:[.42,.22],6:[.58,.22],7:[.36,.4],8:[.64,.4],9:[.34,.58],10:[.66,.58],
+         11:[.45,.52],12:[.55,.52],13:[.44,.72],14:[.56,.72],15:[.44,.92],16:[.56,.92]};
+  var out={};Object.keys(d).forEach(function(k){out[k]={x:d[k][0],y:d[k][1],conf:null};});
+  return out;
+}
+
+function startLive(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    setStatus("analyzeStatus","此瀏覽器不支援即時相機，請改用「手機相機拍照」或上傳照片。","err");return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:960}},audio:false})
+  .then(function(stream){
+    state.liveStream=stream;
+    var v=$("stageVideo");v.srcObject=stream;v.classList.remove("hidden");
+    $("stageImg").classList.add("hidden");
+    $("stageCard").classList.remove("hidden");$("liveBtns").classList.remove("hidden");$("liveGuide").classList.remove("hidden");
+    Array.prototype.forEach.call($("stage").querySelectorAll(".pt"),function(e){e.remove();});
+    $("ptList").innerHTML="";setStatus("analyzeStatus","即時預覽中：擺好姿勢、動作平面與鏡頭垂直後，按「擷取這一幀並分析」。建議連拍 3 次取平均。","warn");
+    $("stageCard").scrollIntoView({behavior:"smooth"});
+    return v.play();
+  }).catch(function(err){
+    setStatus("analyzeStatus","相機開啟失敗（"+err.name+"）。請允許相機權限，或改用「手機相機拍照」上傳。","err");
+  });
+}
+function stopLive(){
+  if(state.liveStream){state.liveStream.getTracks().forEach(function(t){t.stop();});state.liveStream=null;}
+  $("stageVideo").classList.add("hidden");$("liveBtns").classList.add("hidden");$("liveGuide").classList.add("hidden");
+}
+function captureLive(){
+  var v=$("stageVideo");if(!v.videoWidth)return;
+  var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext("2d").drawImage(v,0,0);
+  stopLive();
+  loadImageSource(c.toDataURL("image/jpeg",0.92),false).then(function(img){return analyze(img);});
+}
+
+/* ===== AI 模型載入：外部 CDN 多來源自動切換（GitHub Pages 版）=====
+   本版為單檔 index.html，儲存庫不放二進位模型檔；每個檔案依序嘗試
+   jsDelivr 多節點、unpkg、cdnjs、Statically、HuggingFace 與其鏡像入口，
+   單一來源失敗（Failed to fetch、HTTP 錯誤、大小不符）自動換下一個。
+   所有嘗試都記錄在 loadLog，失敗時顯示並可複製回報。 */
+var ORT_CDNS=[
+  {label:"jsDelivr",base:"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/"},
+  {label:"jsDelivr（Fastly 節點）",base:"https://fastly.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/"},
+  {label:"jsDelivr（Gcore 節點）",base:"https://gcore.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/"},
+  {label:"unpkg",base:"https://unpkg.com/onnxruntime-web@1.20.1/dist/"},
+  {label:"cdnjs",base:"https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.20.1/"},
+  {label:"Statically",base:"https://cdn.statically.io/npm/onnxruntime-web@1.20.1/dist/"}
+];
+function ortSources(file){
+  var list=[];
+  ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,url:c.base+file});});
+  return list;
+}
+var FILE_ORT_JS={key:"ort-js",name:"運算引擎程式 ort.min.js",file:"ort.min.js",size:446284,
+  sources:function(){return ortSources("ort.min.js");}};
+/* 膠水程式用 CDN 官方 .mjs 檔名與正確 MIME。 */
+var FILE_GLUE={key:"ort-glue",name:"運算引擎膠水程式 ort-wasm-simd-threaded.mjs",file:"ort-wasm-simd-threaded.mjs",size:24618,
+  sources:function(){
+    var list=[];
+    ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,
+      url:c.base+"ort-wasm-simd-threaded.mjs",
+      mjsUrl:c.base+"ort-wasm-simd-threaded.mjs"});});
+    return list;
+  }};
+var FILE_WASM={key:"ort-wasm",name:"運算引擎 ort-wasm-simd-threaded.wasm",file:"ort-wasm-simd-threaded.wasm",size:11246032,
+  magic:[0,97,115,109],cache:true,
+  sources:function(){
+    var list=[];
+    ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,
+      url:c.base+"ort-wasm-simd-threaded.wasm"});});
+    return list;
+  }};
+var FILE_DET={key:"rtmdet",name:"人體偵測模型 RTMDet-nano（rtmdet_nano_person.onnx）",file:"rtmdet_nano_person.onnx",size:4012393,cache:true,
+  sources:function(){return [
+    {label:"HuggingFace（michele-xilo）",url:"https://huggingface.co/michele-xilo/rtmpose-onnx/resolve/main/rtmdet_nano_person.onnx"},
+    {label:"HuggingFace 鏡像入口",url:"https://hf-mirror.com/michele-xilo/rtmpose-onnx/resolve/main/rtmdet_nano_person.onnx"},
+    {label:"HuggingFace 備援庫（bukuroo）",url:"https://huggingface.co/bukuroo/RTMDet-ONNX/resolve/main/rtmdet-n-person.onnx",size:4033639}
+  ];}};
+var FILE_POSE={key:"rtmpose",name:"姿態模型 RTMPose-s（rtmpose-s_working.onnx）",file:"rtmpose-s_working.onnx",size:21889761,cache:true,
+  sources:function(){return [
+    {label:"HuggingFace（pzoltowski）",url:"https://huggingface.co/pzoltowski/rtmpose-s-onnx/resolve/main/rtmpose-s_working.onnx"},
+    {label:"HuggingFace 鏡像入口",url:"https://hf-mirror.com/pzoltowski/rtmpose-s-onnx/resolve/main/rtmpose-s_working.onnx"},
+    {label:"HuggingFace 備援庫（thieunv-asilla）",url:"https://huggingface.co/thieunv-asilla/rtmpose/resolve/main/rtmpose_s_256x192.onnx",size:21890172}
+  ];}};
+var sessions=null,loadingModels=null,loadAbort=null,loadTick=null;
+var loadAttemptCount=0,loadWatchdogFired=false;
+var SIZE_TOTAL=FILE_ORT_JS.size+FILE_GLUE.size+FILE_WASM.size+FILE_DET.size+FILE_POSE.size;
+var loadState=null,loadLog=[],loadRecovered=[];
+function mb(n){return (n/1048576).toFixed(1);}
+function logAttempt(fileName,sourceLabel,ok,detail){
+  loadLog.push({time:new Date().toISOString(),file:fileName,source:sourceLabel,
+    result:ok?"成功":"失敗",detail:String(detail||"")});
+  if(loadState)loadState.lastProgressAt=Date.now();
+}
+function errText(err){
+  if(!err)return "未知錯誤";
+  var m=err.message?err.message:String(err);
+  if(/failed to fetch/i.test(m))m+="（瀏覽器無法連到該來源：可能是該站被網路擋下、CORS 或連線中斷）";
+  return m;
+}
+function renderLoadProgress(){
+  if(!loadState)return;
+  var ls=loadState,elapsed=Math.round((Date.now()-ls.start)/1000);
+  var stageElapsed=Math.max(1,(Date.now()-ls.stageStart)/1000);
+  var txt=ls.label;
+  if(ls.stageSize>0){
+    var pct=Math.min(100,Math.round(ls.stageGot/ls.stageSize*100));
+    txt+="："+mb(ls.stageGot)+" / "+mb(ls.stageSize)+" MB（"+pct+"%）";
+    if(ls.stageGot>0&&ls.stageGot<ls.stageSize)
+      txt+="・約 "+mb(ls.stageGot/stageElapsed)+" MB/s";
+    var overall=Math.min(100,Math.round((ls.base+ls.stageGot)/SIZE_TOTAL*100));
+    $("modelProg").value=overall;
+    txt+="・總進度 "+overall+"%";
+  }else{
+    $("modelProg").removeAttribute("value");
+  }
+  txt+="・已等待 "+elapsed+" 秒";
+  if(ls.note)txt+="・"+ls.note;
+  $("modelProgText").textContent=txt;
+}
+function setLoadStage(label,base,stageSize,note){
+  loadState.label=label;loadState.base=base;loadState.stageSize=stageSize||0;
+  loadState.stageGot=0;loadState.stageStart=Date.now();loadState.note=note||"";
+  loadState.lastProgressAt=Date.now();
+  renderLoadProgress();
+}
+function withTimeout(promise,ms,label){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var t=setTimeout(function(){if(!done){done=true;
+      reject(new Error(label+"逾時（超過 "+Math.round(ms/1000)+" 秒）"));}},ms);
+    promise.then(function(v){if(!done){done=true;clearTimeout(t);resolve(v);}},
+                 function(e){if(!done){done=true;clearTimeout(t);reject(e);}});
+  });
+}
+function download(url,onBytes,signal){
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  if(signal&&ctrl){
+    if(signal.aborted)ctrl.abort();
+    else signal.addEventListener("abort",function(){ctrl.abort();});
+  }
+  var fetchPromise=fetch(url,{signal:ctrl?ctrl.signal:signal,credentials:"omit"});
+  var timed=withTimeout(fetchPromise,30000,"連線").catch(function(err){
+    if(err&&/逾時/.test(err.message)){
+      if(ctrl)try{ctrl.abort();}catch(e){}
+      throw new Error("連線逾時：30 秒沒有收到伺服器回應");
+    }
+    throw err;
+  });
+  return timed.then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status+" "+(res.statusText||""));
+    var total=Number(res.headers.get("content-length"))||0,got=0,chunks=[];
+    if(!res.body||!res.body.getReader){
+      return res.arrayBuffer().then(function(buf){
+        if(onBytes)onBytes(buf.byteLength,total||buf.byteLength);
+        return buf;
+      });
+    }
+    var reader=res.body.getReader(),dlStart=Date.now();
+    function step(){
+      var stall=new Promise(function(_,reject){
+        setTimeout(function(){reject(new Error("stall"));},25000);
+      });
+      return Promise.race([reader.read(),stall]).then(function(r){
+        if(r.done){
+          var buf=new Uint8Array(got),off=0;
+          chunks.forEach(function(ch){buf.set(ch,off);off+=ch.length;});
+          return buf.buffer;
+        }
+        chunks.push(r.value);
+        got+=r.value.length;
+        if(onBytes)onBytes(got,total);
+        /* 來源太慢就換下一個：30 秒後平均不到 25KB/s，22MB 要下
+           十幾分鐘，看起來就像卡住；直接放棄改用備援來源。 */
+        var dlElapsed=(Date.now()-dlStart)/1000;
+        if(dlElapsed>30&&got/dlElapsed<25600&&(!total||total-got>1048576)){
+          try{reader.cancel();}catch(e){}
+          throw new Error("來源速度太慢（約 "+Math.round(got/dlElapsed/1024)+" KB/s），改用備援來源");
+        }
+        return step();
+      },function(err){
+        if(err&&err.message==="stall"){
+          try{reader.cancel();}catch(e){}
+          throw new Error("網路停滯：25 秒沒有收到資料");
+        }
+        throw err;
+      });
+    }
+    return step();
+  });
+}
+function downloadSource(src,onBytes,signal){
+  if(!src.parts)return download(src.url,onBytes,signal);
+  var chunks=[],doneBytes=0;
+  function next(idx){
+    if(idx>=src.parts.length){
+      var buf=new Uint8Array(doneBytes),off=0;
+      chunks.forEach(function(ch){buf.set(new Uint8Array(ch),off);off+=ch.byteLength;});
+      return Promise.resolve(buf.buffer);
+    }
+    return download(src.parts[idx],function(got,total){
+      if(onBytes)onBytes(doneBytes+got,0);
+    },signal).then(function(part){
+      chunks.push(part);doneBytes+=part.byteLength;
+      if(onBytes)onBytes(doneBytes,0);
+      return next(idx+1);
+    }).catch(function(err){
+      if(err&&err.name!=="AbortError")
+        throw new Error("分段 "+(idx+1)+"/"+src.parts.length+" 下載失敗："+errText(err));
+      throw err;
+    });
+  }
+  return next(0);
+}
+function validateBuf(spec,src,buf){
+  var expect=src.size||spec.size;
+  if(expect&&buf.byteLength!==expect)
+    throw new Error("檔案大小不符（收到 "+buf.byteLength+" bytes，預期 "+expect+" bytes，可能下載不完整或來源回傳錯誤頁面）");
+  if(spec.magic){
+    var head=new Uint8Array(buf.slice(0,spec.magic.length));
+    for(var i=0;i<spec.magic.length;i++)
+      if(head[i]!==spec.magic[i])throw new Error("檔案內容格式不正確（非 WASM）");
+  }
+}
+var CACHE_NAME="rom-models-v3";
+/* Cache API 只接受 http/https 的 request URL；舊版用 "rom-file:key"
+   這種自訂 scheme 會被瀏覽器直接拒絕，快取永遠存不進去、每次都要
+   重下 38MB。改用同源的假路徑 URL 當 key（不會真的去抓這個路徑）。 */
+function cacheKeyUrl(spec){
+  try{return new URL("__rom_cache_"+spec.key,document.baseURI).href;}
+  catch(e){return null;}
+}
+function cacheGet(spec){
+  if(!spec.cache||!window.caches)return Promise.resolve(null);
+  var keyUrl=cacheKeyUrl(spec);
+  if(!keyUrl)return Promise.resolve(null);
+  var accepted=[spec.size];
+  spec.sources().forEach(function(s){if(s.size)accepted.push(s.size);});
+  return withTimeout(caches.open(CACHE_NAME).then(function(cache){
+    return cache.match(keyUrl);
+  }),3000,"讀取快取").then(function(hit){
+    if(!hit)return null;
+    return hit.arrayBuffer().then(function(buf){
+      if(accepted.indexOf(buf.byteLength)>=0)return buf;
+      return caches.open(CACHE_NAME).then(function(c){return c.delete(keyUrl);})
+        .then(function(){return null;},function(){return null;});
+    });
+  }).catch(function(){return null;});
+}
+function cachePut(spec,buf){
+  if(!spec.cache||!window.caches)return;
+  var keyUrl=cacheKeyUrl(spec);
+  if(!keyUrl)return;
+  caches.open(CACHE_NAME).then(function(cache){
+    return cache.put(keyUrl,new Response(buf.slice(0)));
+  }).then(function(){
+    logAttempt(spec.name,"寫入瀏覽器快取",true,"下次開啟免重下");
+  }).catch(function(err){
+    logAttempt(spec.name,"寫入瀏覽器快取",false,errText(err));
+  });
+}
+function clearCacheAndRetry(){
+  var done=function(){loadModels(true).catch(function(){});};
+  if(!window.caches){done();return;}
+  Promise.all(["rom-models-v2",CACHE_NAME].map(function(n){
+    return caches.delete(n).catch(function(){});
+  })).then(done,done);
+}
+/* 依序嘗試 spec 的每個來源；回傳 {buf,source}。全部失敗才 reject，
+   錯誤訊息列出每個來源的失敗原因。使用者取消則立即停止。 */
+function fetchFromSources(spec,onBytes,signal){
+  return cacheGet(spec).then(function(cached){
+    if(cached){
+      logAttempt(spec.name,"瀏覽器快取",true,mb(cached.byteLength)+" MB");
+      if(onBytes)onBytes(cached.byteLength,spec.size);
+      return{buf:cached,source:{label:"瀏覽器快取"}};
+    }
+    var sources=spec.sources(),failures=[];
+    function attempt(i){
+      if(signal&&signal.aborted){
+        var e=new Error("使用者取消");e.name="AbortError";throw e;
+      }
+      if(i>=sources.length){
+        throw new Error(spec.name+" 所有來源都下載失敗："+failures.join("；"));
+      }
+      var src=sources[i];
+      if(loadState&&i>0)loadState.note="來源「"+sources[i-1].label+"」失敗，自動改用「"+src.label+"」";
+      if(onBytes)onBytes(0,spec.size);
+      return downloadSource(src,onBytes,signal).then(function(buf){
+        validateBuf(spec,src,buf);
+        logAttempt(spec.name,src.label,true,mb(buf.byteLength)+" MB");
+        if(i>0)loadRecovered.push(spec.file+"："+sources[0].label+" 失敗，已改用 "+src.label);
+        cachePut(spec,buf);
+        return{buf:buf,source:src};
+      }).catch(function(err){
+        if((signal&&signal.aborted)||(err&&err.name==="AbortError"))throw err;
+        logAttempt(spec.name,src.label,false,errText(err));
+        failures.push(src.label+"："+errText(err));
+        return attempt(i+1);
+      });
+    }
+    return attempt(0);
+  });
+}
+function ensureOrt(signal){
+  if(typeof ort!=="undefined")return Promise.resolve();
+  var sources=FILE_ORT_JS.sources(),failures=[];
+  function attempt(i){
+    if(signal&&signal.aborted){
+      var e=new Error("使用者取消");e.name="AbortError";throw e;
+    }
+    if(i>=sources.length)
+      throw new Error(FILE_ORT_JS.name+" 所有來源都載入失敗："+failures.join("；"));
+    var src=sources[i];
+    if(loadState&&i>0)loadState.note="來源「"+sources[i-1].label+"」失敗，自動改用「"+src.label+"」";
+    return withTimeout(new Promise(function(resolve,reject){
+      var sc=document.createElement("script");
+      sc.src=src.url;
+      sc.onload=function(){
+        if(typeof ort!=="undefined")resolve();
+        else{sc.remove();reject(new Error("程式載入後仍無法使用（內容可能不是正確的 JS）"));}
+      };
+      sc.onerror=function(){sc.remove();reject(new Error("Failed to fetch（script 載入失敗）"));};
+      document.head.appendChild(sc);
+    }),30000,"運算引擎程式下載").then(function(){
+      logAttempt(FILE_ORT_JS.name,src.label,true,"");
+      if(i>0)loadRecovered.push(FILE_ORT_JS.file+"："+sources[0].label+" 失敗，已改用 "+src.label);
+    }).catch(function(err){
+      if((signal&&signal.aborted)||(err&&err.name==="AbortError"))throw err;
+      logAttempt(FILE_ORT_JS.name,src.label,false,errText(err));
+      failures.push(src.label+"："+errText(err));
+      return attempt(i+1);
+    });
+  }
+  return attempt(0);
+}
+function cancelLoad(){
+  if(loadAbort)loadAbort.abort();
+}
+function errorReportText(){
+  var lines=["運動活動度檢測・AI 模型載入錯誤資訊",
+    "時間："+new Date().toISOString(),
+    "瀏覽器："+navigator.userAgent,
+    "網路狀態："+(navigator.onLine?"online":"offline")];
+  if(navigator.connection)
+    lines.push("連線類型："+(navigator.connection.effectiveType||"未知"));
+  lines.push("各檔案下載嘗試：");
+  if(!loadLog.length)lines.push("（尚無紀錄）");
+  loadLog.forEach(function(e){
+    lines.push("- "+e.file+"｜來源："+e.source+"｜"+e.result+(e.detail?"｜"+e.detail:""));
+  });
+  return lines.join("\n");
+}
+function copyErrorInfo(btn){
+  var text=errorReportText();
+  function done(){if(btn){var old=btn.textContent;btn.textContent="已複製 ✓";
+    setTimeout(function(){btn.textContent=old;},2000);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){}
+    ta.remove();
+  }
+}
+function renderErrDetail(){
+  var box=$("modelErrDetail");if(!box)return;
+  if(!loadLog.length){box.innerHTML="";box.classList.add("hidden");return;}
+  box.innerHTML="<b>下載嘗試紀錄</b><br>"+loadLog.map(function(e){
+    return (e.result==="成功"?"✓ ":"✗ ")+esc(e.file)+"｜"+esc(e.source)+
+      (e.detail?"｜"+esc(e.detail):"");
+  }).join("<br>");
+  box.classList.remove("hidden");
+}
+function loadModels(manual){
+  if(sessions)return Promise.resolve(sessions);
+  if(loadingModels){
+    /* 已在載入中又按重試：把進度捲到眼前，不要看起來沒反應。 */
+    var mb2=$("modelBox");
+    if(mb2&&mb2.scrollIntoView)mb2.scrollIntoView({behavior:"smooth",block:"center"});
+    return loadingModels;
+  }
+  loadAttemptCount++;loadWatchdogFired=false;
+  var btn=$("loadModelBtn"),prog=$("modelProg"),st=$("modelStatus");
+  if(manual){
+    var mb3=$("modelBox");
+    if(mb3&&mb3.scrollIntoView)mb3.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  btn.disabled=true;btn.textContent="AI 模型載入中…（可先選項目或手動標點）";
+  prog.classList.remove("hidden");prog.value=0;
+  $("modelProgText").classList.remove("hidden");
+  $("modelCancelRow").classList.remove("hidden");
+  $("modelFailRow").classList.add("hidden");
+  $("modelErrDetail").classList.add("hidden");
+  st.textContent="第 "+loadAttemptCount+" 次嘗試載入（"+new Date().toLocaleTimeString()+"）：共需約 38MB（運算引擎 11MB＋偵測模型 4MB＋姿態模型 22MB），從免費 CDN 下載，失敗會自動換備援來源；已快取的檔案不會重下。建議 Wi-Fi，進度如下，可隨時取消。";
+  loadAbort=(typeof AbortController!=="undefined")?new AbortController():null;
+  var signal=loadAbort?loadAbort.signal:undefined;
+  loadLog=[];loadRecovered=[];
+  loadState={label:"準備中",base:0,stageSize:0,stageGot:0,start:Date.now(),stageStart:Date.now(),note:"",lastProgressAt:Date.now()};
+  if(loadTick)clearInterval(loadTick);
+  loadTick=setInterval(function(){
+    renderLoadProgress();
+    /* 看門狗：75 秒完全沒有新進度就主動停止並顯示失敗，
+       讓「重試載入」能真的重新開始，而不是無限卡住。 */
+    if(loadState&&Date.now()-loadState.lastProgressAt>75000&&loadAbort){
+      loadWatchdogFired=true;
+      loadAbort.abort();
+    }
+  },500);
+  renderLoadProgress();
+  function onBytesFor(base){
+    return function(got,total){
+      if(got!==loadState.stageGot)loadState.lastProgressAt=Date.now();
+      loadState.stageGot=got;
+      if(total)loadState.stageSize=total;
+      renderLoadProgress();
+    };
+  }
+  var base1=FILE_ORT_JS.size,base2=base1+FILE_GLUE.size,
+      base3=base2+FILE_WASM.size,base4=base3+FILE_DET.size;
+  var detBuf=null,poseBuf=null,glueBase=null,glueMjsUrl=null,wasmUrl=null;
+  var glueBuf=null,wasmBuf=null;
+  loadingModels=Promise.resolve()
+  .then(function(){
+    setLoadStage("階段 1/6・載入運算引擎程式 ort.min.js",0,FILE_ORT_JS.size);
+    return ensureOrt(signal);
+  })
+  .then(function(){
+    setLoadStage("階段 2/6・確認運算引擎膠水程式",base1,FILE_GLUE.size);
+    return fetchFromSources(FILE_GLUE,onBytesFor(base1),signal);
+  })
+  .then(function(r){
+    glueBase=(r.source&&r.source.base)||ORT_CDNS[0].base;
+    glueMjsUrl=(r.source&&(r.source.mjsUrl||r.source.url))||(ORT_CDNS[0].base+"ort-wasm-simd-threaded.mjs");
+    glueBuf=r.buf;
+    /* 注意：膠水程式不能用 Blob URL——ORT/Emscripten 會用
+       import.meta.url 組相對 URL，blob: 會讓初始化直接失敗
+       （實測 Invalid URL），且失敗後同頁重試也救不回來。 */
+    setLoadStage("階段 3/6・下載運算引擎（WASM）",base2,FILE_WASM.size);
+    return fetchFromSources(FILE_WASM,onBytesFor(base2),signal);
+  })
+  .then(function(r){
+    wasmUrl=(r.source&&r.source.url)||
+      "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm";
+    wasmBuf=r.buf;
+    ort.env.wasm.wasmPaths={mjs:glueMjsUrl,wasm:wasmUrl};
+    ort.env.wasm.wasmBinary=wasmBuf.slice(0);
+    ort.env.wasm.numThreads=1;
+    ort.env.wasm.proxy=false;
+    setLoadStage("階段 4/6・下載人體偵測模型 RTMDet-nano",base3,FILE_DET.size);
+    return fetchFromSources(FILE_DET,onBytesFor(base3),signal);
+  })
+  .then(function(r){
+    detBuf=r.buf;
+    setLoadStage("階段 5/6・下載姿態模型 RTMPose-s",base4,FILE_POSE.size);
+    return fetchFromSources(FILE_POSE,onBytesFor(base4),signal);
+  })
+  .then(function(r){
+    poseBuf=r.buf;
+    $("modelCancelRow").classList.add("hidden");
+    setLoadStage("階段 6/6・初始化運算（WASM 相容模式）",SIZE_TOTAL,0,
+      "手機首次約 5–30 秒，超過 60 秒會自動停止");
+    prog.value=100;
+    var opts={executionProviders:["wasm"],graphOptimizationLevel:"basic"};
+    function initOnce(){
+      return withTimeout(ort.InferenceSession.create(detBuf.slice(0),opts),60000,"偵測模型初始化")
+        .then(function(det){
+          logAttempt("偵測模型初始化","本機 WASM",true,"");
+          return withTimeout(ort.InferenceSession.create(poseBuf.slice(0),opts),60000,"姿態模型初始化")
+            .then(function(pose){
+              logAttempt("姿態模型初始化","本機 WASM",true,"");
+              return{det:det,pose:pose};
+            });
+        });
+    }
+    return initOnce().catch(function(err){
+      logAttempt("模型初始化（WASM）","膠水程式："+glueMjsUrl,false,errText(err));
+      throw new Error("模型初始化失敗（下載已完成，是手機運算初始化出問題）："+errText(err));
+    });
+  })
+  .then(function(s){
+    sessions=s;loadingModels=null;
+    if(loadTick){clearInterval(loadTick);loadTick=null;}
+    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelCancelRow").classList.add("hidden");$("modelFailRow").classList.add("hidden");
+    btn.textContent="AI 模型已載入 ✓";btn.disabled=true;
+    st.textContent="模型就緒：上傳照片即自動抓點。照片只在本機運算。"+
+      (loadRecovered.length?"（部分來源失敗已自動切換："+loadRecovered.join("；")+"）":"");
+    renderErrDetail();
+    return s;
+  })
+  .catch(function(err){
+    loadingModels=null;
+    if(loadTick){clearInterval(loadTick);loadTick=null;}
+    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelCancelRow").classList.add("hidden");
+    $("modelFailRow").classList.remove("hidden");
+    btn.disabled=false;btn.textContent="重新載入 AI 模型（首次共約 38MB，建議用 Wi-Fi）";
+    var cancelled=err&&err.name==="AbortError";
+    var msg=loadWatchdogFired?"載入卡住已自動停止（75 秒沒有進度）。":
+      cancelled?"已取消載入。":("載入失敗："+errText(err));
+    msg="（第 "+loadAttemptCount+" 次嘗試）"+msg;
+    st.textContent=msg+" 可按「重試載入」，或先用手動標點（上傳照片後拖曳點位，一樣能算角度）。若重試仍失敗，按「複製錯誤資訊」把紀錄傳給管理者。";
+    renderErrDetail();
+    if(!cancelled)setStatus("analyzeStatus","AI 模型載入失敗（詳見上方下載嘗試紀錄）。已切換為手動標點可用狀態。","err");
+    throw err;
+  });
+  /* 保險：不論成功/失敗/取消/看門狗中止，Promise 結束後一定
+     清除 loadingModels，下一次按「重試載入」必定重新發起載入，
+     不會回傳已結束的舊 Promise。 */
+  var thisLoad=loadingModels;
+  var clearThis=function(){if(loadingModels===thisLoad)loadingModels=null;};
+  thisLoad.then(clearThis,clearThis);
+  return loadingModels;
+}
+function canvasTensor(canvas,mean,std){
+  var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  var d=ctx.getImageData(0,0,w,h).data,out=new Float32Array(3*w*h);
+  for(var i=0;i<w*h;i++)for(var ch=0;ch<3;ch++)
+    out[ch*w*h+i]=(d[i*4+ch]-mean[ch])/std[ch];
+  return new ort.Tensor("float32",out,[1,3,h,w]);
+}
+var MEAN=[123.675,116.28,103.53],STD=[58.395,57.12,57.375];
+function detectPerson(img){
+  var S=320,scale=Math.min(S/img.naturalWidth,S/img.naturalHeight);
+  var dw=Math.round(img.naturalWidth*scale),dh=Math.round(img.naturalHeight*scale);
+  var ox=(S-dw)/2,oy=(S-dh)/2;
+  var c=document.createElement("canvas");c.width=S;c.height=S;
+  var ctx=c.getContext("2d");ctx.fillStyle="rgb(114,114,114)";ctx.fillRect(0,0,S,S);
+  ctx.drawImage(img,ox,oy,dw,dh);
+  var input={};input[sessions.det.inputNames[0]]=canvasTensor(c,MEAN,STD);
+  return sessions.det.run(input).then(function(out){
+    var dets=out[sessions.det.outputNames[0]],best=null;
+    if(!dets||!dets.dims||dets.dims.length<2||dets.data.length<dets.dims[1]*5)return null;
+    var n=dets.dims[1];
+    for(var i=0;i<n;i++){
+      var x1=dets.data[i*5],y1=dets.data[i*5+1],x2=dets.data[i*5+2],y2=dets.data[i*5+3],sc=dets.data[i*5+4];
+      if(sc>0.3&&(!best||sc>best.sc))best={x1:x1,y1:y1,x2:x2,y2:y2,sc:sc};
+    }
+    if(!best)return null;
+    return{x1:(best.x1-ox)/scale,y1:(best.y1-oy)/scale,x2:(best.x2-ox)/scale,y2:(best.y2-oy)/scale,sc:best.sc};
+  });
+}
+function poseFromBox(img,box){
+  var W=192,H=256,aspect=W/H;
+  var cx=(box.x1+box.x2)/2,cy=(box.y1+box.y2)/2;
+  var bw=(box.x2-box.x1)*1.25,bh=(box.y2-box.y1)*1.25;
+  if(bw/bh>aspect)bh=bw/aspect;else bw=bh*aspect;
+  var sx=cx-bw/2,sy=cy-bh/2;
+  var c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d");ctx.fillStyle="rgb(114,114,114)";ctx.fillRect(0,0,W,H);
+  ctx.drawImage(img,sx,sy,bw,bh,0,0,W,H);
+  var input={};input[sessions.pose.inputNames[0]]=canvasTensor(c,MEAN,STD);
+  return sessions.pose.run(input).then(function(out){
+    var simX=out[sessions.pose.outputNames[0]],simY=out[sessions.pose.outputNames[1]];
+    var pts={};
+    for(var k=0;k<17;k++){
+      var bx=0,bv=-1e9,by=0,bvy=-1e9,i,v;
+      for(i=0;i<384;i++){v=simX.data[k*384+i];if(v>bv){bv=v;bx=i;}}
+      for(i=0;i<512;i++){v=simY.data[k*512+i];if(v>bvy){bvy=v;by=i;}}
+      var px=sx+(bx/2)/W*bw,py=sy+(by/2)/H*bh;
+      pts[k]={x:px/img.naturalWidth,y:py/img.naturalHeight,
+              conf:Math.min(1,Math.sqrt(Math.max(0,bv)*Math.max(0,bvy)))};
+    }
+    return pts;
+  });
+}
+function analyze(img){
+  setStatus("analyzeStatus","分析中…（首次需先下載模型約 38MB，進度看上方「載入 AI 模型」區，可取消；等待期間也可先用手動標點）","warn");
+  return loadModels(false).then(function(){
+    return detectPerson(img).then(function(box){
+      var note="";
+      if(!box){box={x1:0,y1:0,x2:img.naturalWidth,y2:img.naturalHeight};
+        note="未偵測到明確人體，已用整張照片估計，點位可能不準，請手動修正或重拍（全身入鏡、背景單純）。";}
+      return poseFromBox(img,box).then(function(pts){
+        state.points=pts;state.manual=false;ensureExtraPoints();state.selPt=null;
+        renderPoints();updateResult();
+        var low=state.item.pts(state.side).filter(function(i){return pts[i]&&pts[i].conf<0.35;});
+        setStatus("analyzeStatus",note||("自動抓點完成。請檢查每個點位"+(low.length?"，紅色虛線點信心低務必拖曳修正":"")+"，確認後儲存紀錄。"),note?"warn":"ok");
+        $("stageCard").scrollIntoView({behavior:"smooth"});
+      });
+    });
+  }).catch(function(){
+    state.points=defaultPoints();state.manual=true;ensureExtraPoints();state.selPt=null;
+    renderPoints();updateResult();
+    setStatus("analyzeStatus","AI 模型無法載入，已切換手動標點：把點位拖到照片上正確的關節位置即可量測。","err");
+    $("stageCard").scrollIntoView({behavior:"smooth"});
+  });
+}
+
+var LS_KEY="rom_records_v1";
+function sanitizeRecord(r){
+  if(!r||typeof r!=="object")return null;
+  var id=Number(r.id),angle=Number(r.angle);
+  if(!isFinite(id)||id<=0||!isFinite(angle)||Math.abs(angle)>360)return null;
+  var it=null;ITEMS.forEach(function(x){if(x.id===r.item)it=x;});
+  if(!it||(r.side!=="L"&&r.side!=="R"))return null;
+  var aaos=Number(r.aaos);
+  /* 舊版紀錄的多餘欄位讀取時直接捨棄，不顯示、不匯出。 */
+  return{id:id,ts:String(r.ts==null?"":r.ts).slice(0,64),
+    item:it.id,itemName:it.name,
+    side:r.side,angle:angle,aaos:isFinite(aaos)?aaos:it.aaos,
+    manual:!!r.manual,
+    warnings:Array.isArray(r.warnings)?r.warnings.map(function(w){return String(w).slice(0,500);}):[]};
+}
+function loadRecords(){try{var a=JSON.parse(localStorage.getItem(LS_KEY));if(!Array.isArray(a))return[];
+  return a.map(sanitizeRecord).filter(function(r){return r!==null;});}catch(e){return[];}}
+function storeRecords(r){localStorage.setItem(LS_KEY,JSON.stringify(r));}
+function saveRecord(){
+  var a=computeAngle();
+  if(a===null){setStatus("saveStatus","目前無法計算角度，請先確認點位。","err");return;}
+  var recs=loadRecords();
+  recs.unshift({id:Date.now(),ts:new Date().toISOString(),
+    item:state.item.id,itemName:state.item.name,
+    side:state.side,angle:Math.round(a*10)/10,aaos:state.item.aaos,
+    manual:state.manual,
+    warnings:compensations()});
+  storeRecords(recs);
+  setStatus("saveStatus","已儲存："+state.item.name+"（"+(state.side==="L"?"左":"右")+"）"+a.toFixed(1)+"°。可在「紀錄與左右差」查看。","ok");
+}
+function fmtDate(iso){var d=new Date(iso);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+
+  String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderRecords(){
+  var list=loadRecords();
+  $("diffTable").querySelector("tbody").innerHTML=ITEMS.map(function(it){
+    var L=list.filter(function(r){return r.item===it.id&&r.side==="L";})[0];
+    var R=list.filter(function(r){return r.item===it.id&&r.side==="R";})[0];
+    var diff=(L&&R)?Math.abs(L.angle-R.angle):null;
+    return "<tr><td><b>"+it.name+"</b></td><td>"+(L?esc(L.angle)+"°":"—")+"</td><td>"+(R?esc(R.angle)+"°":"—")+
+      '</td><td class="'+(diff!==null&&diff>=10?"diff-pos":"")+'">'+(diff===null?"—":diff.toFixed(1)+"°"+(diff>=10?" ⚠":""))+
+      "</td><td>"+it.aaos+"°</td></tr>";
+  }).join("");
+  $("recList").innerHTML=list.length?list.map(function(r){
+    return '<div class="rec"><div class="grow"><b>'+esc(r.itemName)+"・"+(r.side==="L"?"左":"右")+" "+esc(r.angle)+"°</b>"+
+      '<div class="muted">'+fmtDate(r.ts)+(r.manual?"・手動標點":"")+"</div>"+
+      (r.warnings&&r.warnings.length?'<div class="muted" style="color:var(--warn)">⚠ '+esc(r.warnings.join("；"))+"</div>":"")+
+      '</div><button class="del" data-del-id="'+esc(r.id)+'">刪除</button></div>';
+  }).join(""):'<p class="muted">尚無紀錄。完成一次量測後按「儲存這筆紀錄」。</p>';
+}
+function deleteRecord(id){storeRecords(loadRecords().filter(function(r){return r.id!==id;}));renderRecords();}
+$("recList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-del-id]");if(!b)return;
+  var id=Number(b.dataset.delId);if(isFinite(id))deleteRecord(id);
+});
+var clearArmed=false;
+function clearRecords(btn){
+  if(!loadRecords().length)return;
+  if(!clearArmed){clearArmed=true;if(btn)btn.textContent="再按一次確定清空（無法復原）";
+    setTimeout(function(){clearArmed=false;if(btn)btn.textContent="清空全部";},4000);return;}
+  clearArmed=false;storeRecords([]);renderRecords();
+}
+function downloadFile(name,content,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function exportCSV(){
+  var recs=loadRecords();if(!recs.length){return;}
+  var rows=[["日期時間","項目","邊別","角度","AAOS參考","手動標點","代償提醒"]];
+  recs.slice().reverse().forEach(function(r){
+    rows.push([fmtDate(r.ts),r.itemName,r.side==="L"?"左":"右",r.angle,r.aaos,r.manual?"是":"否",(r.warnings||[]).join("；")]);
+  });
+  var csv="\ufeff"+rows.map(function(r){return r.map(function(c){
+    var s=String(c==null?"":c);
+    if(typeof c==="string"&&/^[=+\-@\t\r]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  downloadFile("活動度紀錄.csv",csv,"text/csv");
+}
+function exportBackup(){
+  downloadFile("活動度紀錄備份.json",JSON.stringify(loadRecords(),null,2),"application/json");
+}
+$("importInput").addEventListener("change",function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  f.text().then(function(t){
+    var data=JSON.parse(t);
+    if(!Array.isArray(data))throw new Error("格式錯誤");
+    var cur=loadRecords(),ids={};cur.forEach(function(r){ids[r.id]=1;});
+    var added=0;data.forEach(function(raw){var r=sanitizeRecord(raw);
+      if(r&&!ids[r.id]){ids[r.id]=1;cur.push(r);added++;}});
+    cur.sort(function(a,b){return b.id-a.id;});storeRecords(cur);renderRecords();
+    showTab("records");
+  }).catch(function(){$("recList").innerHTML='<div class="notice err">匯入失敗：檔案格式不正確。</div>'+$("recList").innerHTML;});
+});
+window.addEventListener("resize",function(){if(state.points)drawLines(visiblePts());});
+buildItems();
+</script>
+</body>
+</html>
