@@ -155,6 +155,13 @@ details p,details li{font-size:.93rem}
 .report-brand{color:var(--teal2);font-weight:900;font-size:.95rem;letter-spacing:.04em;margin:0 0 2px}
 .report-foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.04em;line-height:1.7}
 .report-foot a,.foot a{color:var(--teal2);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.line-qr-wrap{display:inline-flex;align-items:center;gap:14px;text-align:left;color:inherit;text-decoration:none;border-radius:12px;margin-top:8px}
+.line-qr-wrap b{color:var(--teal2)}
+.line-qr{width:88px;height:auto;flex:none;background:#fff;padding:4px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+.foot .line-qr{width:80px}
+.line-qr-hint{color:var(--muted);font-weight:500}
+.line-qr-wrap:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.report-foot a.line-qr-wrap,.foot a.line-qr-wrap{text-decoration:none}
 .report-head .rmeta{color:var(--muted);font-size:.88rem;text-align:right}
 .report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
 .rstat{background:var(--chip);border-radius:12px;padding:10px 12px;text-align:center}
@@ -202,12 +209,14 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     --warnbg:#fdf3e3;--warn:#92400e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* 含九項訓練影響說明的最長內容也要一頁 A4：圖縮小、說明三欄、總結兩欄 */
   .report-sheet{line-height:1.4}
-  .report-head{padding-bottom:6px;margin-bottom:7px}
+  .report-head{padding-bottom:4px;margin-bottom:5px}
   .report-head h2{font-size:16pt}
   .report-logo{width:13mm;height:13mm}
   .report-title{gap:8px}
   .report-brand{font-size:9pt;margin-bottom:1px}
   .report-foot{margin-top:3px;font-size:7.5pt;line-height:1.35}
+  .report-foot .line-qr-wrap{margin-top:2px;gap:8px}
+  .report-foot .line-qr{width:15mm;padding:1mm;border-radius:2mm}
   .report-head .muted{font-size:7.5pt}
   .report-head .rmeta{font-size:7.5pt;line-height:1.35}
   .report-stats{margin-bottom:6px;gap:6px}.rstat{padding:4px}.rstat b{font-size:12pt}
@@ -215,7 +224,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-grid{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
   .rpanel{padding:6px}.rpanel h3{font-size:9.5pt}
   .rpanel .rnote{font-size:7pt;margin-bottom:2px}
-  .rpanel svg{height:26mm;width:auto;max-width:100%;margin:0 auto}
+  .rpanel svg{height:23mm;width:auto;max-width:100%;margin:0 auto}
   .legend{font-size:6.8pt;margin-top:3px;gap:6px;flex-wrap:nowrap;white-space:nowrap}
   table.report-table{font-size:7.9pt}
   table.report-table th,table.report-table td{padding:2.2px 4px}
@@ -449,7 +458,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <ul id="reportSummary"></ul>
       </div>
       <div class="report-disc">非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
-      <div class="report-foot">Hank運動訓練空間・運動活動度檢測報告<br>LINE 官方：<a href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener">@oos1684u・https://lin.ee/NltDFMpr</a></div>
+      <div class="report-foot"><a class="line-qr-wrap" href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener" aria-label="LINE 官方 @oos1684u，掃描 QR Code 或點按加入"><img class="line-qr" id="lineQrReport" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>Hank運動訓練空間・運動活動度檢測報告</b><br>LINE 官方 @oos1684u<br><span class="line-qr-hint">掃描 QR Code 加入</span></span></a></div>
     </div>
   </section>
 
@@ -496,7 +505,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v13・GitHub Pages 版（2026-12-27）<br>LINE 官方：<a href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener">@oos1684u・https://lin.ee/NltDFMpr</a></p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v14・GitHub Pages 版（2026-12-27）<br><a class="line-qr-wrap" href="https://lin.ee/NltDFMpr" target="_blank" rel="noopener" aria-label="LINE 官方 @oos1684u，掃描 QR Code 或點按加入"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></a></p>
 </div>
 
 <script>
@@ -2306,7 +2315,7 @@ function buildReportCanvas(){
   /* 固定區塊高度：表頭 922＋表頭列 46＋9 列明細×44，
      再加說明標題區 26+48、總結標題與聲明間距。 */
   var impactStart=922+46+d.rows.length*44+26+48;
-  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+110;
+  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+202;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
@@ -2440,11 +2449,20 @@ function buildReportCanvas(){
   discLines.forEach(function(l,li){
     ctx.fillText(l,78,ty+34+li*26);
   });
-  ctx.fillStyle="#5b6f6b";ctx.font="700 21px "+F;ctx.textAlign="center";
-  ctx.fillText("Hank運動訓練空間・運動活動度檢測報告",W/2,ty+discBoxH+40);
-  ctx.fillStyle="#0a574e";
-  ctx.fillText("LINE 官方 @oos1684u・https://lin.ee/NltDFMpr",W/2,ty+discBoxH+72);
+  var footY=ty+discBoxH+22,qrSize=132,qrX=W/2-252;
+  var qrImg=document.getElementById("lineQrReport");
+  if(qrImg&&qrImg.complete&&qrImg.naturalWidth){
+    ctx.fillStyle="#ffffff";rr(ctx,qrX,footY,qrSize,qrSize,12);ctx.fill();
+    ctx.strokeStyle="#d8e2df";ctx.lineWidth=2;rr(ctx,qrX,footY,qrSize,qrSize,12);ctx.stroke();
+    ctx.drawImage(qrImg,qrX+7,footY+7,qrSize-14,(qrSize-14)*524/544);
+  }
   ctx.textAlign="left";
+  ctx.fillStyle="#5b6f6b";ctx.font="700 23px "+F;
+  ctx.fillText("Hank運動訓練空間・運動活動度檢測報告",qrX+qrSize+28,footY+42);
+  ctx.fillStyle="#0a574e";ctx.font="900 27px "+F;
+  ctx.fillText("LINE 官方 @oos1684u",qrX+qrSize+28,footY+84);
+  ctx.fillStyle="#5b6f6b";ctx.font="21px "+F;
+  ctx.fillText("掃描 QR Code 加入",qrX+qrSize+28,footY+118);
   return c;
 }
 function reportFileName(){
