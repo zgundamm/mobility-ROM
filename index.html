@@ -181,7 +181,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
 .impact{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .impact h4{margin:0 0 4px;font-size:.95rem}
 .impact p{margin:3px 0;font-size:.88rem}
-@page{size:A4 portrait;margin:9mm}
+@page{size:A4 portrait;margin:7mm}
 @media print{
   html,body{background:#fff!important}
   .wrap{max-width:none;padding:0}
@@ -191,16 +191,32 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-sheet{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;color:#12211f;
     --card:#fff;--ink:#12211f;--muted:#5b6f6b;--line:#c9d6d2;--chip:#eef3f1;--teal:#0b6e63;--teal2:#0a574e;
     --warnbg:#fdf3e3;--warn:#92400e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .report-head h2{font-size:19pt}
-  .report-stats{margin-bottom:8px}.rstat{padding:6px}.rstat b{font-size:15pt}
-  .report-grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-  .rpanel{padding:7px}.rpanel svg{max-height:54mm}
-  table.report-table{font-size:8.4pt}
-  table.report-table th,table.report-table td{padding:3px 4px}
-  .impact-grid{grid-template-columns:1fr 1fr;gap:5px}
-  .impact{padding:5px 8px}.impact h4{font-size:8.8pt}.impact p{font-size:8.2pt;margin:1px 0}
-  .report-summary{margin-top:7px}.report-summary li{font-size:9pt;margin:1.5px 0}
-  .report-disc{margin-top:8px;font-size:8.2pt;padding:7px 10px}
+  /* 含九項訓練影響說明的最長內容也要一頁 A4：圖縮小、說明三欄、總結兩欄 */
+  .report-sheet{line-height:1.4}
+  .report-head{padding-bottom:6px;margin-bottom:7px}
+  .report-head h2{font-size:16pt}
+  .report-head .muted{font-size:7.5pt}
+  .report-head .rmeta{font-size:7.5pt;line-height:1.35}
+  .report-stats{margin-bottom:6px;gap:6px}.rstat{padding:4px}.rstat b{font-size:12pt}
+  .rstat span{font-size:7pt}
+  .report-grid{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+  .rpanel{padding:6px}.rpanel h3{font-size:9.5pt}
+  .rpanel .rnote{font-size:7pt;margin-bottom:2px}
+  .rpanel svg{height:33mm;width:auto;max-width:100%;margin:0 auto}
+  .legend{font-size:6.8pt;margin-top:3px;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+  table.report-table{font-size:7.9pt}
+  table.report-table th,table.report-table td{padding:2.2px 4px}
+  table.report-table .dt{display:none}
+  .pill{font-size:7.2pt;padding:1px 6px}
+  .report-summary{margin-top:6px}
+  .report-summary h3{font-size:9.5pt;margin-bottom:3px}
+  .report-summary .muted{font-size:7pt}
+  .impact-grid{grid-template-columns:1fr 1fr 1fr;gap:4px}
+  .impact{padding:4px 6px}.impact h4{font-size:8.2pt;margin-bottom:2px}
+  .impact p{font-size:7.3pt;line-height:1.35;margin:1px 0}
+  .report-summary ul{columns:2;column-gap:20px;padding-left:16px}
+  .report-summary li{font-size:7.8pt;line-height:1.4;margin:2px 0;break-inside:avoid}
+  .report-disc{margin-top:6px;font-size:7.2pt;line-height:1.4;padding:5px 8px}
 }
 </style>
 </head>
@@ -367,7 +383,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <button class="btn alt" style="flex:1 1 42%" onclick="renderReport()">重新整理報告</button>
       </div>
       <div id="reportStatus"></div>
-      <p class="muted">列印時只會輸出下方報告（一頁 A4）：手機 Chrome 用「⋮→分享→列印」並選「另存為 PDF」，電腦用 Ctrl／Cmd+P。PNG 與分享都在本機產生，免費、不上傳。</p>
+      <p class="muted">按「列印／存 PDF」會直接開啟列印視窗，只輸出下方報告（一頁 A4），印表機選「另存為 PDF」即可存檔。PNG 與分享都在本機產生，免費、不上傳。</p>
     </div>
     <div class="report-sheet" id="reportSheet">
       <div class="report-head">
@@ -448,7 +464,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <li><b>兩者都看</b>：人物圖（正面）標示肩／髖／膝／踝左右位置並依達成率上色，一眼看出哪側哪關節受限；雷達圖把 9 項目左右兩條線畫在同一張圖（軸為 AAOS 百分比），看整體輪廓與左右不對稱。</li>
         <li>報告用每項目、每邊<b>最新一筆</b>紀錄組成，沒測的顯示「未檢測」，雷達圖不畫點、不以 0 計算；明細表列左、右、AAOS、左右差、達成率與狀態，總結列完成度、最受限前三項與左右不對稱（≥10°）提醒。</li>
         <li>達成率＝角度÷AAOS 參考值；≥90% 綠（接近參考）、75–89% 黃（輕度受限）、&lt;75% 紅（明顯受限），僅供前後追蹤，不是診斷分級。</li>
-        <li><b>輸出</b>：「列印／存 PDF」說明如何用瀏覽器選單只印報告一頁 A4 並另存 PDF；「下載 PNG」產生報告圖片；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
+        <li><b>輸出</b>：「列印／存 PDF」直接開啟列印視窗、只印報告一頁 A4，印表機選「另存為 PDF」即可存檔；「下載 PNG」產生完整報告圖片（九項訓練影響說明依實際換行完整顯示、不截斷）；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
       </ul>
     </details>
     <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
@@ -461,7 +477,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v9・GitHub Pages 版（2026-12-27）</p>
+  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v10・GitHub Pages 版（2026-12-27）</p>
 </div>
 
 <script>
@@ -2100,8 +2116,10 @@ function renderReport(){
 }
 function printReport(){
   renderReport();
-  $("reportSheet").scrollIntoView({behavior:"smooth"});
-  setStatus("reportStatus","報告已整理為一頁 A4 版面。請用瀏覽器選單列印：手機 Chrome 按右上「⋮」→「分享」→「列印」，印表機選「另存為 PDF」即可存檔；電腦按 Ctrl／Cmd+P。列印時只會輸出下方報告，不會印其他頁面。","ok");
+  setStatus("reportStatus","正在開啟列印視窗：只會列印下方報告（A4 一頁），印表機選「另存為 PDF」即可存檔。若列印視窗沒有出現，請用瀏覽器選單「列印」（電腦 Ctrl／Cmd+P；手機 Chrome「⋮」→「分享」→「列印」）。","ok");
+  /* GitHub Pages／一般瀏覽器直接開啟列印；部分內嵌瀏覽器會擋下，
+     上方狀態訊息已提供瀏覽器選單的備援路徑。 */
+  setTimeout(function(){window.print();},60);
 }
 /* ---- PNG 報告：canvas 本機繪製（人物圖＋雷達圖＋明細＋說明＋總結）---- */
 function rr(ctx,x,y,w,h,r){
@@ -2240,10 +2258,38 @@ function drawRadarCanvas(ctx,d,cx,cy,R){
 }
 function buildReportCanvas(){
   var d=renderReport();
-  var W=1240,H=3100;
+  var W=1240;
+  var F="'Noto Sans TC',sans-serif";
+  /* 先依實際換行量測每項說明、總結與聲明的行數，動態計算
+     每列高度與畫布總高，九項完整說明都不截斷。 */
+  var mctx=document.createElement("canvas").getContext("2d");
+  var colW=(W-108-24)/2;
+  mctx.font="19.5px "+F;
+  var impactBlocks=d.rows.map(function(r){
+    var text=impactLines(r).map(function(l){
+      return l.tag+"："+l.text;}).join(" ");
+    return{name:r.it.name,lines:wrapLines(mctx,text,colW-32)};
+  });
+  var impactRowH=[];
+  for(var ri=0;ri<impactBlocks.length;ri+=2){
+    var maxLines=Math.max(impactBlocks[ri].lines.length,
+      impactBlocks[ri+1]?impactBlocks[ri+1].lines.length:0);
+    impactRowH.push(44+maxLines*25+12); /* 框高＋列間距 */
+  }
+  var impactH=impactRowH.reduce(function(s,h){return s+h;},0);
+  mctx.font="22px "+F;
+  var summaryH=summaryLines(d).reduce(function(s,l){
+    return s+28+wrapLines(mctx,"・"+l,W-108).length*29;},0);
+  mctx.font="19.5px "+F;
+  var discText="非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%／115%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。";
+  var discLines=wrapLines(mctx,discText,W-156);
+  var discBoxH=discLines.length*26+14;
+  /* 固定區塊高度：表頭 922＋表頭列 46＋9 列明細×44，
+     再加說明標題區 26+48、總結標題與聲明間距。 */
+  var impactStart=922+46+d.rows.length*44+26+48;
+  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+36;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");
-  var F="'Noto Sans TC',sans-serif";
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#0b6e63";ctx.fillRect(0,0,W,148);
   ctx.fillStyle="#ffffff";ctx.font="900 46px "+F;ctx.textAlign="left";
@@ -2337,36 +2383,36 @@ function buildReportCanvas(){
   ctx.fillStyle="#5b6f6b";ctx.font="19px "+F;
   ctx.fillText("依不足／接近參考／過大只顯示相關說明；「可能、常見」為訓練觀察，非醫療診斷",54,ty+30);
   ty+=48;
-  var colW=(W-108-24)/2,rowH=104;
-  d.rows.forEach(function(r,i){
-    var x=54+(i%2)*(colW+24),y=ty+Math.floor(i/2)*rowH;
+  var rowY=ty;
+  impactBlocks.forEach(function(blk,i){
+    var row=Math.floor(i/2),rowH=impactRowH[row];
+    var x=54+(i%2)*(colW+24);
+    var y=rowY+impactRowH.slice(0,row).reduce(function(s,h){return s+h;},0);
     ctx.strokeStyle="#d8e2df";ctx.lineWidth=1.6;
     rr(ctx,x,y,colW,rowH-12,12);ctx.stroke();
     ctx.fillStyle="#12211f";ctx.font="700 22px "+F;
-    ctx.fillText(r.it.name,x+16,y+30);
+    ctx.fillText(blk.name,x+16,y+30);
     ctx.font="19.5px "+F;ctx.fillStyle="#33413d";
-    var text=impactLines(r).map(function(l){
-      return l.tag+"："+l.text;}).join(" ");
-    drawWrapped(ctx,text,x+16,y+58,colW-32,25,2);
+    blk.lines.forEach(function(l,li){
+      ctx.fillText(l,x+16,y+58+li*25);
+    });
   });
-  ty+=Math.ceil(d.rows.length/2)*rowH+16;
+  ty+=impactH+16;
   /* 總結 */
   ctx.fillStyle="#12211f";ctx.font="900 29px "+F;
   ctx.fillText("總結與追蹤建議",54,ty);ty+=14;
   ctx.font="22px "+F;ctx.fillStyle="#22332f";
   summaryLines(d).forEach(function(l){
-    ty=drawWrapped(ctx,"・"+l,54,ty+28,W-108,29,3);
+    ty=drawWrapped(ctx,"・"+l,54,ty+28,W-108,29);
   });
   /* 聲明 */
   ty+=20;
-  ctx.fillStyle="#fdf3e3";rr(ctx,54,ty,W-108,92,14);ctx.fill();
+  ctx.fillStyle="#fdf3e3";rr(ctx,54,ty,W-108,discBoxH,14);ctx.fill();
   ctx.fillStyle="#92400e";ctx.font="19.5px "+F;
-  drawWrapped(ctx,"非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%／115%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。",
-    78,ty+34,W-156,26,3);
-  var finalH=Math.min(H,ty+92+36);
-  var out=document.createElement("canvas");out.width=W;out.height=finalH;
-  out.getContext("2d").drawImage(c,0,0);
-  return out;
+  discLines.forEach(function(l,li){
+    ctx.fillText(l,78,ty+34+li*26);
+  });
+  return c;
 }
 function reportFileName(){
   var n=new Date();
