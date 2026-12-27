@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>運動活動度檢測</title>
+<title>Hank運動訓練空間｜運動活動度檢測</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,9 @@
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
 .wrap{max-width:880px;margin:0 auto;padding:14px 14px 110px}
 h1{font-size:1.35rem;margin:4px 0 2px;font-weight:900;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:9px;margin:2px 0 6px;color:var(--teal2);font-weight:900;font-size:1.02rem;letter-spacing:.04em}
+.brand::before{content:"";width:10px;height:22px;border-radius:3px;background:linear-gradient(var(--teal),var(--lime));flex:none}
+.brand small{color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:0}
 .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
 .card h2{font-size:1.02rem;margin:0 0 10px;font-weight:700}
@@ -146,6 +149,8 @@ details p,details li{font-size:.93rem}
 .report-sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px;box-shadow:var(--shadow)}
 .report-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:3px solid var(--teal);padding-bottom:12px;margin-bottom:14px}
 .report-head h2{margin:0;font-size:1.45rem;font-weight:900}
+.report-brand{color:var(--teal2);font-weight:900;font-size:.95rem;letter-spacing:.04em;margin:0 0 2px}
+.report-foot{margin-top:10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.04em}
 .report-head .rmeta{color:var(--muted);font-size:.88rem;text-align:right}
 .report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
 .rstat{background:var(--chip);border-radius:12px;padding:10px 12px;text-align:center}
@@ -195,6 +200,8 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-sheet{line-height:1.4}
   .report-head{padding-bottom:6px;margin-bottom:7px}
   .report-head h2{font-size:16pt}
+  .report-brand{font-size:9pt;margin-bottom:1px}
+  .report-foot{margin-top:4px;font-size:7.5pt}
   .report-head .muted{font-size:7.5pt}
   .report-head .rmeta{font-size:7.5pt;line-height:1.35}
   .report-stats{margin-bottom:6px;gap:6px}.rstat{padding:4px}.rstat b{font-size:12pt}
@@ -202,7 +209,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
   .report-grid{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
   .rpanel{padding:6px}.rpanel h3{font-size:9.5pt}
   .rpanel .rnote{font-size:7pt;margin-bottom:2px}
-  .rpanel svg{height:33mm;width:auto;max-width:100%;margin:0 auto}
+  .rpanel svg{height:29mm;width:auto;max-width:100%;margin:0 auto}
   .legend{font-size:6.8pt;margin-top:3px;gap:6px;flex-wrap:nowrap;white-space:nowrap}
   table.report-table{font-size:7.9pt}
   table.report-table th,table.report-table td{padding:2.2px 4px}
@@ -222,6 +229,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
 </head>
 <body>
 <div class="wrap">
+  <p class="brand">Hank運動訓練空間</p>
   <h1>運動活動度檢測</h1>
   <p class="sub">RTMPose 自動抓關節點＋手動拖曳修正・照片只在本機運算，不上傳・完全免費</p>
 
@@ -388,6 +396,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="report-sheet" id="reportSheet">
       <div class="report-head">
         <div>
+          <p class="report-brand">Hank運動訓練空間</p>
           <h2>運動活動度檢測報告</h2>
           <div class="muted">人物圖看受限位置・雷達圖看整體與左右差・AAOS 為參考值（非及格線）</div>
         </div>
@@ -431,6 +440,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <ul id="reportSummary"></ul>
       </div>
       <div class="report-disc">非醫療診斷聲明：本報告為運動活動度篩檢與訓練追蹤用途，達成率分級（90%／75%）僅供前後比較，AAOS 為族群參考值而非及格線。量測受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估；如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
+      <div class="report-foot">Hank運動訓練空間・運動活動度檢測報告</div>
     </div>
   </section>
 
@@ -477,7 +487,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v10・GitHub Pages 版（2026-12-27）</p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v11・GitHub Pages 版（2026-12-27）</p>
 </div>
 
 <script>
@@ -2287,20 +2297,22 @@ function buildReportCanvas(){
   /* 固定區塊高度：表頭 922＋表頭列 46＋9 列明細×44，
      再加說明標題區 26+48、總結標題與聲明間距。 */
   var impactStart=922+46+d.rows.length*44+26+48;
-  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+36;
+  var H=impactStart+impactH+16+14+summaryH+20+discBoxH+78;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var ctx=c.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#0b6e63";ctx.fillRect(0,0,W,148);
-  ctx.fillStyle="#ffffff";ctx.font="900 46px "+F;ctx.textAlign="left";
-  ctx.fillText("運動活動度檢測報告",54,66);
-  ctx.font="23px "+F;
-  ctx.fillText("人物圖看受限位置・雷達圖看整體與左右差・AAOS 為參考值（非及格線）",54,112);
+  ctx.fillStyle="#c6e265";ctx.font="900 25px "+F;ctx.textAlign="left";
+  ctx.fillText("Hank運動訓練空間",54,40);
+  ctx.fillStyle="#ffffff";ctx.font="900 44px "+F;
+  ctx.fillText("運動活動度檢測報告",54,88);
+  ctx.font="22px "+F;
+  ctx.fillText("人物圖看受限位置・雷達圖看整體與左右差・AAOS 為參考值（非及格線）",54,126);
   ctx.textAlign="right";ctx.font="700 25px "+F;
   var gen=d.generatedAt;
-  ctx.fillText(gen.getFullYear()+"/"+(gen.getMonth()+1)+"/"+gen.getDate(),W-54,66);
+  ctx.fillText(gen.getFullYear()+"/"+(gen.getMonth()+1)+"/"+gen.getDate(),W-54,88);
   ctx.font="21px "+F;
-  ctx.fillText("完成度 "+d.present+"/"+d.total,W-54,112);
+  ctx.fillText("完成度 "+d.present+"/"+d.total,W-54,126);
   ctx.textAlign="left";
   /* 統計 */
   var bothSides=d.rows.filter(function(r){return r.diff!==null;}).length;
@@ -2412,11 +2424,14 @@ function buildReportCanvas(){
   discLines.forEach(function(l,li){
     ctx.fillText(l,78,ty+34+li*26);
   });
+  ctx.fillStyle="#5b6f6b";ctx.font="700 21px "+F;ctx.textAlign="center";
+  ctx.fillText("Hank運動訓練空間・運動活動度檢測報告",W/2,ty+discBoxH+40);
+  ctx.textAlign="left";
   return c;
 }
 function reportFileName(){
   var n=new Date();
-  return "活動度檢測報告_"+n.getFullYear()+
+  return "Hank運動訓練空間_活動度檢測報告_"+n.getFullYear()+
     String(n.getMonth()+1).padStart(2,"0")+
     String(n.getDate()).padStart(2,"0")+".png";
 }
@@ -2445,13 +2460,13 @@ function shareReport(){
     var file=null;
     try{file=new File([blob],reportFileName(),{type:"image/png"});}catch(e){}
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-      return navigator.share({files:[file],title:"運動活動度檢測報告",
-        text:"運動活動度檢測報告（人物圖＋雷達圖）"});
+      return navigator.share({files:[file],title:"Hank運動訓練空間｜運動活動度檢測報告",
+        text:"Hank運動訓練空間・運動活動度檢測報告（人物圖＋雷達圖）"});
     }
     if(navigator.share){
       downloadBlob(blob,reportFileName());
       setStatus("reportStatus","此裝置不支援直接分享圖片，已下載 PNG，請從相簿／檔案分享。","warn");
-      return navigator.share({title:"運動活動度檢測報告",
+      return navigator.share({title:"Hank運動訓練空間｜運動活動度檢測報告",
         text:summaryLines(reportData()).join("\n")});
     }
     downloadBlob(blob,reportFileName());
