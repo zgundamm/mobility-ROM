@@ -107,62 +107,67 @@ details p,details li{font-size:.93rem}
 #stage video.mirror{transform:scaleX(-1)}
 .livehud{display:none}
 #liveWrap.live-full .livehud{display:flex}
-#liveTop{position:absolute;top:0;left:0;right:0;z-index:6;align-items:flex-start;justify-content:space-between;gap:10px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;pointer-events:none}
-#liveTop .grp{display:flex;gap:8px;align-items:center;pointer-events:auto;flex-wrap:wrap}
-#liveItemSel{width:auto;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
-  background:rgba(7,32,54,.72);color:#fff;font:inherit;font-weight:700}
-.liveSideBtn{min-height:44px;min-width:52px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
-  background:rgba(7,32,54,.72);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.liveSideBtn.on{background:var(--lime);color:#07365c;border-color:var(--lime)}
-#liveStats{pointer-events:none;background:rgba(7,32,54,.72);color:#fff;border-radius:10px;padding:8px 12px;
-  font-size:.82rem;font-weight:700;max-width:48vw;text-align:right;line-height:1.45}
-#liveState{position:absolute;top:calc(72px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:6;
-  justify-content:center;pointer-events:none}
-#liveState span{border-radius:10px;padding:8px 14px;font-size:.92rem;font-weight:700;text-align:center;
-  background:rgba(7,32,54,.8);color:#fff}
-#liveState.ok span{background:rgba(11,94,63,.88)}
-#liveState.warn span{background:rgba(146,64,14,.92)}
-#liveWarn{position:absolute;top:calc(122px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:6;
-  justify-content:center;pointer-events:none}
-#liveWarn span{background:rgba(120,53,4,.88);color:#fff;border-radius:10px;padding:8px 14px;font-size:.9rem;font-weight:700;text-align:center}
-#liveStatus{position:absolute;top:42%;left:16px;right:16px;z-index:6;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
-#liveStatus span{background:rgba(7,32,54,.8);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;text-align:center}
+#liveTop{position:absolute;top:0;left:0;right:0;z-index:6;align-items:center;gap:8px;flex-wrap:nowrap;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;pointer-events:none}
+#liveTop .grp{display:flex;gap:6px;align-items:center;pointer-events:auto;flex:1;min-width:0;flex-wrap:nowrap}
+#liveItemSel{flex:1;min-width:0;width:auto;min-height:42px;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(7,32,54,.42);color:#fff;font:inherit;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.liveSideBtn{flex:none;min-height:42px;min-width:48px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(7,32,54,.42);color:#fff;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.liveSideBtn.on{background:rgba(168,220,247,.88);color:#07365c;border-color:rgba(168,220,247,.88)}
+/* 說明欄合併：狀態＋數據同一欄、代償提醒接在下方依序排列，不重疊 */
+#liveInfo{position:absolute;top:calc(58px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:6;
+  flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#liveState{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:100%;
+  border-radius:10px;padding:5px 12px;background:rgba(7,32,54,.42);color:#fff;text-align:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#liveState.ok{background:rgba(11,94,63,.5)}
+#liveState.warn{background:rgba(146,64,14,.55)}
+#liveStateText{font-size:.88rem;font-weight:700;line-height:1.35}
+#liveStats{font-size:.7rem;font-weight:500;color:rgba(255,255,255,.85);line-height:1.3;white-space:nowrap}
+#liveWarn{display:flex;justify-content:center;max-width:100%}
+#liveWarn span{background:rgba(120,53,4,.5);color:#fff;border-radius:10px;padding:5px 12px;font-size:.85rem;font-weight:700;text-align:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#liveStatus{position:absolute;top:42%;left:16px;right:16px;z-index:6;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#liveStatus span{background:rgba(7,32,54,.5);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-align:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #liveStatus button{pointer-events:auto}
-#liveAngleBox{position:absolute;left:14px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  z-index:6;flex-direction:column;pointer-events:none;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-#liveAngleBox .lab{font-size:.95rem;font-weight:700;background:rgba(7,32,54,.55);border-radius:8px;padding:2px 10px;align-self:flex-start}
-#liveAngle{font-size:4.6rem;font-weight:900;line-height:1.05}
-#liveAngle small{font-size:1.8rem}
-#liveAngleSub{font-size:.92rem;font-weight:700;background:rgba(7,32,54,.55);border-radius:8px;padding:2px 10px;align-self:flex-start}
+/* 底部資訊列：角度（左）與三下面板（右）同一列並排，永遠不互相遮擋 */
+#liveBottomInfo{position:absolute;left:10px;right:10px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:6;align-items:flex-end;gap:10px;pointer-events:none}
+#liveAngleBox{flex:none;min-width:0;display:flex;flex-direction:column;gap:2px;pointer-events:none;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+#liveAngleBox .lab{font-size:.85rem;font-weight:700;background:rgba(7,32,54,.35);border-radius:8px;padding:1px 8px;align-self:flex-start}
+#liveAngle{font-size:3.4rem;font-weight:900;line-height:1.05}
+#liveAngle small{font-size:1.4rem}
+#liveAngleSub{font-size:.82rem;font-weight:700;background:rgba(7,32,54,.35);border-radius:8px;padding:1px 8px;align-self:flex-start}
 #liveWrap.live-full #liveBtns{position:absolute;left:0;right:0;bottom:0;z-index:7;margin:0!important;
-  padding:12px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:linear-gradient(transparent,rgba(0,0,0,.72) 38%)}
-#liveWrap.live-full #liveBtns .btn{min-height:58px;font-size:1.02rem}
-#liveWrap.live-full #liveBtns .btn.alt{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
-#liveWrap.live-full .guideframe{inset:9% 7% 15%}
-@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}#liveAngle{font-size:3.9rem}
+  padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(transparent,rgba(0,0,0,.45) 38%)}
+#liveWrap.live-full #liveBtns .btn{min-height:52px;font-size:1rem}
+#liveWrap.live-full #liveBtns .btn.alt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+#liveWrap.live-full .guideframe{inset:14% 7% 20%}
+#liveWrap.live-full .guideframe span{display:none}
+@media(max-width:560px){.bigangle{font-size:2.7rem}.row>.btn{flex:1 1 42%}#liveAngle{font-size:2.6rem}
 .tabs button{padding:11px 3px;font-size:.92rem}}
-/* 語音三下取最大值面板（即時全螢幕右下） */
-#liveRepBox{position:absolute;right:14px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  z-index:6;flex-direction:column;gap:6px;width:min(300px,52vw);background:rgba(7,32,54,.8);color:#fff;
-  border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px;pointer-events:auto}
-.repTitle{font-weight:900;font-size:.98rem;line-height:1.35}
-.repTitle span{display:block;font-weight:500;font-size:.72rem;color:rgba(255,255,255,.78)}
-#liveRepStatus{font-size:.92rem;font-weight:700;line-height:1.4}
-.repChips{display:flex;gap:6px}
-.repChips span{flex:1;text-align:center;background:rgba(255,255,255,.14);border-radius:9px;
-  padding:6px 2px;font-size:.82rem;font-weight:700;white-space:nowrap}
+/* 語音三下取最大值面板（即時全螢幕右下，與角度同一列） */
+#liveRepBox{flex:1 1 auto;min-width:0;max-width:320px;margin-left:auto;display:flex;flex-direction:column;gap:5px;
+  background:rgba(7,32,54,.45);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 10px;pointer-events:auto;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.repTitle{display:flex;align-items:baseline;gap:6px;font-weight:900;font-size:.9rem;line-height:1.3;white-space:nowrap}
+.repTitle span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:.68rem;color:rgba(255,255,255,.75)}
+#liveRepStatus{font-size:.85rem;font-weight:700;line-height:1.35}
+.repChips{display:flex;gap:5px}
+.repChips span{flex:1;text-align:center;background:rgba(255,255,255,.12);border-radius:9px;
+  padding:4px 2px;font-size:.78rem;font-weight:700;white-space:nowrap}
 .repChips span.cur{outline:2px solid var(--lime)}
-.repChips span.done{background:var(--lime);color:#07365c}
-#liveRepMax{font-size:.95rem;font-weight:900;color:var(--lime);min-height:1.25em}
-.repBtns{display:flex;gap:6px;flex-wrap:wrap}
-.repBtns button{flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.4);
-  background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:8px 6px}
-.repBtns button.primary{background:var(--lime);color:#07365c;border-color:var(--lime)}
+.repChips span.done{background:rgba(168,220,247,.88);color:#07365c}
+#liveRepMax{display:none}
+.repBtns{display:flex;gap:5px;flex-wrap:nowrap}
+.repBtns button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;padding:6px 4px;white-space:nowrap}
+.repBtns button.primary{background:rgba(168,220,247,.9);color:#07365c;border-color:rgba(168,220,247,.9)}
 .repBtns button:disabled{opacity:.55;cursor:default}
-@media(max-width:560px){#liveRepBox{width:50vw;padding:10px;right:10px}#liveAngle{font-size:3.1rem}
-.repChips span{font-size:.76rem}}
+@media(max-width:560px){.repChips span{font-size:.72rem}.repBtns button{font-size:.82rem}}
 
 /* ===== 檢測報告 ===== */
 .report-sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px;box-shadow:var(--shadow)}
@@ -341,22 +346,24 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
             <button class="liveSideBtn on" id="liveSideL" onclick="setSide('L')">左側</button>
             <button class="liveSideBtn" id="liveSideR" onclick="setSide('R')">右側</button>
           </div>
-          <div id="liveStats">準備中…</div>
         </div>
-        <div class="livehud hidden" id="liveState"><span id="liveStateText">偵測中…</span></div>
-        <div class="livehud hidden" id="liveWarn"><span id="liveWarnText"></span></div>
+        <div class="livehud" id="liveInfo">
+          <div class="hidden" id="liveState"><span id="liveStateText">偵測中…</span><small id="liveStats">準備中…</small></div>
+          <div class="hidden" id="liveWarn"><span id="liveWarnText"></span></div>
+        </div>
         <div class="livehud hidden" id="liveStatus">
           <span id="liveStatusText"></span>
           <button class="btn lime hidden" id="liveRetryBtn" onclick="retryLiveModel()">重試載入 AI 模型</button>
         </div>
-        <div class="livehud" id="liveAngleBox">
+        <div class="livehud" id="liveBottomInfo">
+        <div id="liveAngleBox">
           <span class="lab" id="liveAngleLab">即時角度</span>
           <div id="liveAngle">–<small>°</small></div>
           <span id="liveAngleSub"></span>
         </div>
-        <div class="livehud" id="liveRepBox">
-          <div class="repTitle">語音三下・取最大值<span id="liveVoiceName">語音：台灣中文 zh-TW</span></div>
-          <div id="liveRepStatus">就定位，偵測穩定後語音提示開始</div>
+        <div id="liveRepBox">
+          <div class="repTitle">三下・取最大值<span id="liveVoiceName">台灣中文 zh-TW</span></div>
+          <div id="liveRepStatus">就定位，穩定後語音提示開始</div>
           <div class="repChips"><span id="repChip0">第1下 —</span><span id="repChip1">第2下 —</span><span id="repChip2">第3下 —</span></div>
           <div id="liveRepMax"></div>
           <div class="repBtns">
@@ -364,6 +371,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
             <button id="liveRepSaveBtn" class="primary hidden" onclick="saveLiveMax()">儲存最大值</button>
             <button id="liveVoiceBtn" onclick="toggleLiveVoice()">語音：開</button>
           </div>
+        </div>
         </div>
         <div class="row hidden" id="liveBtns" style="margin-top:12px">
           <button class="btn lime" style="flex:2" onclick="freezeLive()">凍結這一幀・人工修正</button>
@@ -514,9 +522,9 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <details><summary>即時相機動態分析怎麼用</summary>
       <ul>
         <li>按「即時相機動態分析（全螢幕）」開啟相機，畫面直接全螢幕，骨架與目前項目的角度即時顯示，方便邊做動作邊觀察。</li>
-        <li>全螢幕上方可以切換檢測項目與左／右側；上方狀態列會顯示「偵測中／已偵測到人・追蹤中／未偵測到人」，右上角顯示實際 FPS、每幀推論毫秒與點位信心，方便回報順暢度。偵測到人後以追蹤模式只跑姿態模型（每 18 幀或遺失時才重跑人體偵測），推論在背景執行緒進行，預覽畫面保持流暢；偵測不到人時會自動用全畫面估計並畫出骨架點位，同時提示退後讓全身入鏡。偵測到代償（軀幹傾斜、上臂未固定等）會即時提醒。</li>
+        <li>全螢幕上方可以切換檢測項目與左／右側；上方說明欄合併顯示偵測狀態、FPS、推論毫秒與點位信心，代償提醒接在下方，半透明不擋畫面。偵測到人後以追蹤模式只跑姿態模型（每 18 幀或遺失時才重跑人體偵測），推論在背景執行緒進行，預覽畫面保持流暢；偵測不到人時會自動用全畫面估計並畫出骨架點位，同時提示退後讓全身入鏡。偵測到代償（軀幹傾斜、上臂未固定等）會即時提醒。</li>
         <li>做到最大角度、姿勢穩定時按「凍結這一幀・人工修正」，即時抓到的關節點會帶入照片，拖曳修正後再儲存紀錄。</li>
-        <li><b>語音三下取最大值</b>：開啟即時相機、就定位且偵測穩定後，語音（台灣中文 zh-TW）會說「請開始」；依序做 3 下，每下到最大角度停一下再放下，系統自動偵測每下峰值並語音報「第一下／第二下／第三下＋角度」，三下完成取最大值，可按右下「儲存最大值」直接存成紀錄。右下也可「開始三下／重新開始」重測、開關語音；切換檢測項目或左／右側會重新開始三下流程。偵測中斷或幅度太小的一下不計，會在畫面提示重做。</li>
+        <li><b>語音三下取最大值</b>：開啟即時相機、就定位且偵測穩定後，語音（台灣中文 zh-TW）會說「請開始」；依序做 3 下，每下到最大角度停一下再放下，系統自動偵測每下峰值並語音報「第一下／第二下／第三下＋角度」，三下完成取最大值，可按底部面板「儲存最大值」直接存成紀錄，也可「開始三下／重新開始」重測、開關語音；切換檢測項目或左／右側會重新開始三下流程。偵測中斷或幅度太小的一下不計，會在畫面提示重做。</li>
         <li>「切換鏡頭」可換前／後鏡頭（前鏡頭預覽會鏡像，左右側標示仍以本人為準）；「關閉相機」回到一般畫面。</li>
         <li>即時角度有平滑處理避免跳動，適合觀察趨勢；正式紀錄請以凍結後人工確認的點位為準。踝背屈的腳跟／腳尖即時模式為估計值，凍結後務必手動拖到正確位置。</li>
       </ul>
@@ -539,7 +547,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v18・GitHub Pages 版（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v19・GitHub Pages 版（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAiAAAAIMCAAAAADpjEiNAAARV0lEQVR42u2d3bakqg5GjaPe/5VzLk7vMXa7y4KQBILO76ptDb9TwCKLiB4I3eukCRCAIABBAIIABAEIAhAEIAhAEAIQBCAIQBCAIABBAIIABAEIAhCEAAQBCAIQBCAIQBCAIABBAIIABKF/9IlIRCIS4Y+Es5rW1bKiFeAAkuym1UWASHSjaH+W2nVbcuG7JN/Krb804S072AAuQCSjybU7T+24LanDk1zK3cqtuzQpLTvUAo5FquTU4neyYus9SW90S0Fl6Zs3luxZa/hY0JMF1x5SKOWzYi++mxAplfhZsg8FPqokf9bsQYGPIhmcRftP4KNGFmfV3nv7SrWKzrJ990pCpFwmD9+s05t/v5kPWzZn3VdbWj1ugCOfP+3IfcetpoGf2mXF688Es6hpz8K1YJ1aQJ8CLzwgtNohvGn7Jw7zFCM5s0FSsg8AJKdpu1MNGUE0IgmJbuWvHhpiLHSv90mnd8qSpnW17FmDj7BU5PJPuX2RxJac9ORmNG8XKKRRVB3T+lmlZ3Pmk6s/iPjMj6nmJabY01Hn6Eooy9ekptV5gKAN+fAkdRaqBU7tBcUI8oYBxJEYgKCNAGGOeRwgdCmAPGUe193MASSXCLXfDs7tCfoczyXkW7+pKzXr/QdQw1cMWjGCiPvdRDVa9rOmEgEHk4DH7TNaGxDpfUxjc9MI88v1/WkSXf4hVvOopg0k5FzFxxGzVyu+5O7dR1rnN4z4hzgLu+T4CBapvQ29wh9kuNulLiByrKgGymra8xnVoM+zdNLliDXICwcQARDECIIApLT4tRdAuuHQw3z4hI6bA0h8N2qAuV7utK5vkxsyr6jP0170gHHCch1rzgiCAAQ9Svu7HErs6H1NTn6n3npcdv8c+jyFjxj/kn+d16A9qV/uXx+PLRxTjKtHV6QsKwoGIDXxW+8PAiAIQBCAIABBAIIQgCAAcYnjH5603b8gZV1RsLnaf7s/dC9GL5sr2thM0ZvHO80BZL8x5PUOIKxBEICgF08x1wgbvQE7NCN1q7k7PAgjSHcX/DmvoTtgx1D4j2BzY3IA4uHD/LjzbxcHzJ3BSADkaTiySEUAghCA7ChNfRxAUA1AdAnmaJ8phj4vMcdoWUBqwfSocCC6omXPhb2uAannBeSIOE0iuNt0wZtnPbVZeooiw7WQvJqWlwy0T37LpmzW9USLZ60yNoY8ItoDvb/zuq3QIhXV13b+IMaAHFcPjEb4j+joIsbCF9TGI0hXQA65u+y7Hi9SRjgQABmkou9x9u5XAEKrA0jd8QExxSAAQROGU1kGiFRtEsQIwhCSn5QVEE2shnTkBiH7jSAyszkcnpkKaYumGFlTiUZAjpZHhvZcjxdJzbe//JeENO23VLprZ47iLREv9rRk93/PdXGy9jDvEjP4Jyf5qIlAFyYZB0iC3rZqkIIte9Jr6Jcq+4O0/F1HXC5Km6usbNmwrxgtwkdrlJbtzCuKX1LLj5lrsznLVoO1TomWPav2ndJ3G08xCh/71lsnAJJej/fOL1osg7NkPd68/tBayZ8V6/Hu9amWSvwsWI+3f7+oFkr5LFeP38k6z8jYxFzrvHniK4vMr4Tz6O3S5mtbNgOQ4Irw41gaIqNNK1qlKsCRBomnaYV+Qb/0ecxbpp23Yx9//himz8DjrhOvt2Mff4HO5/AR/Dh/5vcIQAy9LNPNAQQBCAIQhAAEAQgCEAQgoQqM5wEg2xMQ+7gCy3E8YbNOfnfgXXB07UtOXs4Hu7mIRSoCEJSlCH+Qu4gbeoxctx435t67JulcZBh9UoNzc66IRswl9HQxPdouFXL7eJe5Mfcfz3/L3VDZEXcS8eXm9E4ZMk+dYuTLtfjMHbkPJOEwv9ZVfLnL1MLPXIPIUvNHfMCzSEV8xSAAQQCCAAQhAEF1AAn0yNhuX/EJdT8jW6HHhUJ95vNyPzrMjY9qHG/TzNnuR6xBEIAgAEErNOAP0gh50R8SQ23J9eV2e622x8fMg5vS2XS+3AJGEGn8p3SYS3dyXbndX0tP7k7z8fYbcWVwmmcBMnf/Pvj8BplqHqxn+oMgFqkIQBCAIAQgCEAQgKDKgMzd/l3rUrG1N0qBEUQb/6kdt9XXBcbkWo+vLXxsXZ25/RH+IIg1CAIQBCBohVz+IH0OH7bb/eYp3xWX3J11bT1udPBwmk8aQaT/vthvG8yPVD66cnI+3rqONWeKSeWFcCAIAQgCEAQgCEAQgCAA2V3sZOb6g+hS82A4dCpvCU03bQTR38Vo3E42D+tCtRW2rzSX5O4dPDTDfEj4gyDWIAhAUJIiw4Ho72vtfPwmefWVRmMKb83d2XTO3IyFT1qD3EfY6AqJYYywYSuMIzxIRPwOZ9M5swtxnTkj+ei55YjxkXAIhoTltiD3KQ4IU8OBSE47z8l9O3+QmMKzSEUAggAEAQgCEAQgCED+UuABDGtzf1swkjBA1HbL4Wah8WzpFDSTcp+CbMR2P3sx98k5m86ZW429GMQaBAEIQt8U6Q/SGc+jN8KGdplvLWcoFGvHjCQXsN3fHbBDvl23AnC0rp/Bx1AolP7kHU13zm4Qh/+HHK89hCHCU6JoOBBZav42KOKTYpGKAAQBCAIQBCAIQBCA/CUCcuzddKH+ICNODNp165mQ6NR6Df5cz3Y/+qXPkyrT+8eo357rP0L+P949we8si9SKTBmOkD96+WCRuv9AM3Q/LCOmmN+tppM7vhKaKeFAnjaCSP1+TEvXGc8jL/zHckC2GHaFUrFIffzqAUAQgDCEAAiEAMhbCeGXVPR0Pp61FxM8hOjLWGAE2XwZoq8ARN/w2nXWvXXdSGlKU37e8R7kTzJDdTeepqMLmpIphm9dAIEQAEF11iD3ITM0wnyGk0P4MiRotSJ3TbOuLT4ePq7XPc3UMpfwVp9DSMR6vFrdmWKSlyFrY5kACAKQJVK+ZAAEQgAkjhAAQZmLTQBhkgEQCHnpRHfOLvYuXji6Ng2t0hanp+xDXgkNc33xSvFa9wpt8fHTrbHmVbhQmTNWFG8L1iB86wIImjvF3P1MMBgYyxiGKyLOVsIkM1Z4Z3i2PUKSNbwWWk4NTneSm29R7Uviv6FU/rKVX3NPb3Y/Cm/0/zB64oS4k5yRfDjNJT+3tcsQ6a+7+Mw3WoOUcGp4pWJa/vOC1nGMB73LkKDs+IpZC83Ae6RzswOQ7eT6AgCQB0w8CEAqfckACIQAyMuaV/cvdpFwIBNaWp9EmtrquWSvN+IvuObuxdw/Lp1d1P9T+/eU1Zbdr8Ib92KcWzerANnoI2UQkKbJc+fXdy1SdW63ccrhIz9VeiOhvePrZmSKkbuxViPMW6n/zE36IJBf/9eKOKXm7NJaNrLp4gC5uBlY3SIa5vc+D3XOzJiwhuqp65SmOz21yFlI3j4qx3t+LBdfq4s/iU3WIG/ePZEKSbFIRQCCAAQBCAIQBCAIQCIV49Swp5x1X+UP8sMrQWPN37sBYm7KnoM4xppO+Bt2xBoEAQgCELRArnAg2nVtTM6Zu1O3yesRUBlr4cXX0hLQVKe7NaVx3d2kI1va0Ucg3FdGjOYRhb/PPcI8C5C1G/CyLDfxF1R8uc81Zw2CAAQBCAIQBCAIQBCAIAB5l9Z6o+zvD6I918bknLnH9YnGm1sLr6F1H6sb/iCIKQYBCAIQtEIuf5CQ+B5O8+DcGgE6jCcoWA9cqOUbMziCSP99cfVYsjvJV/NGcsnOBs66p4QHYYrpfRlkujlrEAQgCEAQgCAAQQhAEICEip3MgOMf8tpXS8Gh9hI5PDLKNF3EUdy2287Ug7Nr/all8LHjuXWXhFcLfxDEGgQBCErSSGj2zkBY18BZvXG0bpIz5jYa1atR+MG20sGm89XV2/KDa5D+IBUzXCruo4v0PN4ydwYfGY/voQnJ1QsHEuxSYUyu53EJqeeippO03GeuQQJdKuZra3+QmNxZpCIAQQCCAAQBCAIQBCB/KfAMg/nSpXU/KuQ+3R9EY7tLfY8bzHUqbxpfoonhQMZ2R9iLecleDGINghCAoB55/EHW+GU2vESD/TKdPqq9hc3xiA1pgHB/kOTH7x04uvxBnHVt5O40D3alWTTFBDt0GB+XKQW9S25eQA7x577JGmTXczEKFL5E07FIRQCCAAQBCAIQBCAIQP7SWp+ItYUvEc9jOiC6pHvu/i85PIgxd6e52uo+RWz3I9YgCEAQgKAV+uxWYGvIi14PjJZDx3XDXUdKlxu7JLrpdh9BxPbQ14gZrQgaYsu9P5qIBNR9PDl5LiBOj4zDZ7719n/R80EQi1QEIAhAEAIQBCAIQBCABOkJHhlrS3Du2+M60KhW9xG15d7v0BFxNM24N4ohd/xBEGsQNK6A3dywDQoGs4LyTjHB21cw8ixAEnY3tT/LLg+Nhvn9/aEDGGLNrYX3PR6/BpGM3e9Goj9CYkgA0f0OHQXNqy1Ss8ordU6MIBzIOCCZ3bj1mSJ85k7oQwjZHZDsHoSQvQHJ7z8I2RmQGb0HIXuvQRCALH65Kwwhj/lhd+oPZbN6ThK6zBGQQ+3m6jN31j2G7nPfd2HoPBD9/fj1dus619x63/f4zWuqVQeQg607FqmovD41XnYJGt7QckAylo7HoYaZyxgkLDaimTN3cTaYL7kpIckka63QmXBadBGjw8ZQ7k4PjWRfmLQ1SMxEoDqKUQyV0pHTkgMYekooabmfVfjIweEJHhl7fcVIIh8sSZ/4mRvZqxDyQEAQgCAAQSgHkNhlA4sQRpC5Wnt+gz6A/Y2Pf1iQky4tvPqSG8vd+lO75HZYR/LWDYXYvRhn7s69GOvGkbPwewKCpirrMH9hNQogw3gch8DIiwHp25cS5zz8D2FiG5XuzDW26jpU+FbdnOZFvmIk+Lk7q/+HxBBberfmIX+M3ipMo/BX88a11bwIIJLw5BFR1QBzZ04ybi5285i6nuv44M8r5zWP1AEEPUvnUuoZQl4HCAIQBCAIAQgCkL1VIpbJ7v4g4yExRswNyasv9xHz4Mr8+dAM3u4XX3+z3c8UgwAEAQh6iT67Ffh65EHrCATpvN1nbjxwoWWeXPiXjyAXH4jv62PpvW01H/E+mVz4VwIi448HxPOQpeasQRCLVAQgCEAQgCAEIAhAEID80FqXihIOHS8DJNgHomWutseN5sbcrYUPEf4giDUIAhAEIGiFtvcHsd53Jj+8Yvsav6NxbQ3/YYxt8sgRpN+Fwnu6hOQXvnU9t+5MMStpjvBGmWsOIAhAEIAgAEEPAkQTn0aMIOjxgGjSsy+UVkjqXFgtza2pLu+eq0OHo/AD5jF8nevAV2fqOnDbmbo3ucu1Xq9/P26te0hlUsKByDAf+INUU8pmnRIOBEBYfwJITbXCct1c94YkM+be+XxS7i1z8b+t24Uku/eROLR9u5lcf/kiHjd6nxgr93Z/kNZ6WAaSi33ckJzE1j1OD/8lde0RG0/I/Qx+oyulhhhBEIAgAEEPBiRy2cASZH9ANLFX4YMpxo2jIwFdWvxdcw8ARILe/KE9YPXRpZOBvU1OY+seOO1rRDdqEh4/fp9W27U2MlZbOdVWr7TcG+bi7x0zIDcvuqaMHuwJL1fUbm7KAhM+WKSi4rJPMfO+Rn0RN/Touv6dmjf36N76XZmM3HcfQeQSMuMaQaN1fQu/ROSexcef3Gbkfma92OtXINcAHMaAHBLVmQl8TMz9PKoSwgqVRSp6KCAzXm4GkJ1HEIUPAFnaf/Cx+xpE4eMd+oz3oYAHI8iKftSktOBu9meuZjS5Dh9i1RNhQ43JxeYe/OZMyV1y9umZXZ4i8XeJQAeAINYgCAEIAhAEIAhAEIAgAEEAggAEAQhCAIIABAEIAhAEIAhAEIAgAEEAghCAIABBAIIABAEIAhAEIAhAEIDQBAhAEIAgAEEAggAEAQgCEAQgCAEIAhDk0f8AOvjYUNHKSWcAAAAASUVORK5CYII=" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
 </div>
 
 <script>
@@ -1022,12 +1030,12 @@ function startLive(){
   Array.prototype.forEach.call($("stage").querySelectorAll(".pt"),function(e){e.remove();});
   $("ptList").innerHTML="";
   $("liveStats").textContent="開啟相機中…";
-  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左側":"右側")+"即時角度";
+  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左":"右");
   $("liveAngle").innerHTML="–<small>°</small>";
-  $("liveAngleSub").textContent="AAOS 參考 "+state.item.aaos+"°";
+  $("liveAngleSub").textContent="AAOS "+state.item.aaos+"°";
   $("liveWarn").classList.add("hidden");
   resetRepSession();primeLiveVoice();
-  setLiveState(sessions?"偵測中…請退後讓全身入鏡":"AI 模型載入中，載入完成後自動開始偵測…","");
+  setLiveState(sessions?"偵測中…全身入鏡":"AI 載入中…","");
   liveStatus(sessions?"動態分析啟動中…":"AI 模型載入中（首次約 38MB，建議 Wi-Fi），相機先開啟方便擺位…");
   enterLiveFullscreen(); /* 在點擊手勢內同步呼叫，直接全螢幕 */
   if(navigator.wakeLock&&navigator.wakeLock.request){
@@ -1131,28 +1139,26 @@ function smoothLivePoints(raw){
 function setLiveState(text,kind){
   var box=$("liveState");
   $("liveStateText").textContent=text;
-  box.className="livehud"+(kind?" "+kind:"");
+  box.className=kind||"";
 }
 function updateLiveHud(angle){
-  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左側":"右側")+"即時角度";
+  $("liveAngleLab").textContent=state.item.name+"・"+(state.side==="L"?"左":"右");
   $("liveAngle").innerHTML=(angle===null?"–":angle.toFixed(1))+"<small>°</small>";
-  var sub="AAOS 參考 "+state.item.aaos+"°";
-  if(angle!==null)sub+=angle>=state.item.aaos?"・已達／超過":"・距參考 "+(state.item.aaos-angle).toFixed(1)+"°";
-  if(state.item.id==="ankle_df")sub+="・腳跟/腳尖為估計，凍結後請手動修正";
-  if(state.item.id==="thoracic_rot")sub+="・正面投影估算，骨盆固定不轉";
+  var sub="AAOS "+state.item.aaos+"°";
+  if(angle!==null)sub+=angle>=state.item.aaos?"・已達":"・差 "+(state.item.aaos-angle).toFixed(1)+"°";
+  if(state.item.id==="ankle_df")sub+="・估計值，凍結後修正";
+  if(state.item.id==="thoracic_rot")sub+="・投影估算";
   $("liveAngleSub").textContent=sub;
   $("liveStats").textContent=
-    (state.liveFps?state.liveFps.toFixed(1)+" FPS":"— FPS")+
-    "・推論 "+(state.livePoseMs?Math.round(state.livePoseMs)+"ms":"—")+
-    (state.liveDetMs?"（偵測 "+Math.round(state.liveDetMs)+"ms）":"")+
-    "・信心 "+(state.liveConf===null?"—":Math.round(state.liveConf*100)+"%")+
-    (state.liveDetScore!==null?"・人體分數 "+Math.round(state.liveDetScore*100)+"%":"");
+    (state.liveFps?state.liveFps.toFixed(1):"—")+" FPS・"+
+    (state.livePoseMs?Math.round(state.livePoseMs)+"ms":"—")+
+    "・信心 "+(state.liveConf===null?"—":Math.round(state.liveConf*100)+"%");
   var now=Date.now();
   if(now-state.liveLastWarnAt>350){
     state.liveLastWarnAt=now;
     var warns=state.points?compensations():[];
     if(warns.length){
-      $("liveWarnText").textContent="⚠ "+warns.slice(0,2).join("；");
+      $("liveWarnText").textContent="⚠ "+warns[0];
       $("liveWarn").classList.remove("hidden");
     }else $("liveWarn").classList.add("hidden");
   }
@@ -1232,18 +1238,18 @@ function renderLiveRep(){
   var R=liveRep,n=R.reps.length;
   var vn=$("liveVoiceName");
   if(vn){
-    if(!("speechSynthesis" in window))vn.textContent="語音：此瀏覽器不支援，將以畫面計次";
+    if(!("speechSynthesis" in window))vn.textContent="語音不支援・畫面計次";
     else{var v=pickTwVoice();
-      vn.textContent="語音："+(v?v.name:"系統 zh-TW（台灣中文）");}
+      vn.textContent=v?v.name:"台灣中文 zh-TW";}
   }
   var st="";
-  if(R.saved)st="已儲存最大值 "+liveRepMax().toFixed(1)+"°，可在「紀錄與左右差」查看";
+  if(R.saved)st="已儲存最大值 "+liveRepMax().toFixed(1)+"°";
   else if(R.note)st=R.note;
-  else if(R.phase==="wait")st="就定位，偵測穩定後語音提示開始";
-  else if(R.phase==="armed")st="請開始・等待第"+(n+1)+"下（到最大停一下再放下）";
-  else if(R.phase==="moving")st="第"+(n+1)+"下進行中・目前峰值 "+(R.peak===null?"—":R.peak.toFixed(1)+"°");
-  else if(R.phase==="done")st="完成・三下最大值 "+liveRepMax().toFixed(1)+"°，可儲存";
-  else st="開啟即時相機後自動開始三下流程";
+  else if(R.phase==="wait")st="就定位，穩定後語音提示開始";
+  else if(R.phase==="armed")st="請開始・第"+(n+1)+"下（最大停一下再放下）";
+  else if(R.phase==="moving")st="第"+(n+1)+"下・峰值 "+(R.peak===null?"—":R.peak.toFixed(1)+"°");
+  else if(R.phase==="done")st="完成・最大值 "+liveRepMax().toFixed(1)+"°";
+  else st="開啟相機後自動開始";
   $("liveRepStatus").textContent=st;
   for(var i=0;i<3;i++){
     var chip=$("repChip"+i);
@@ -1278,7 +1284,7 @@ function startRepSession(){
     liveRep.baseline=a;liveRep.lastAngle=a;liveRep.phase="armed";
     renderLiveRep();speakTw("請開始");
   }else{
-    liveRep.note="就定位，偵測到人且穩定後語音提示開始";
+    liveRep.note="就定位，穩定後語音提示開始";
     renderLiveRep();
   }
 }
@@ -1490,9 +1496,9 @@ async function liveLoop(gen){
       lastEnd=now;state.liveFrame++;state.liveSinceDetect++;
       liveStatus(null);
       if(state.livePerson)
-        setLiveState("✓ 已偵測到人・追蹤中（虛線框＝人體範圍）","ok");
+        setLiveState("✓ 追蹤中","ok");
       else
-        setLiveState("⚠ 未偵測到人，請退後讓全身入鏡・光線充足・背景單純（全畫面估計中，點位僅供參考）","warn");
+        setLiveState("⚠ 未偵測到人・退後全身入鏡","warn");
       renderPoints();
       updateLiveHud(state.liveAngleSmooth);
       feedLiveRep(state.liveAngleSmooth,state.livePerson,state.liveConf);
