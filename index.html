@@ -101,7 +101,7 @@ details p,details li{font-size:.93rem}
 .switch input{width:22px;height:22px;accent-color:var(--teal)}
 /* 即時相機：全螢幕（Fullscreen API）或全視窗固定版面
    省空間分區（上下 flex、互不覆蓋）：上按鍵列／信心度（左）與關節角度（右）同一高度／
-   代償提醒／中間量測區／下面橫式三下條（下載／關閉按鍵列上方）／最下面按鍵列（下載左、關閉右） */
+   代償提醒／中間量測區／下面橫式三下條（下載影片／關閉按鍵列上方）／最下面按鍵列（下載影片左、關閉右） */
 #liveWrap{position:relative}
 #liveWrap.live-full{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column}
 #liveWrap.live-full #stage{position:absolute;inset:0;border-radius:0}
@@ -143,7 +143,7 @@ details p,details li{font-size:.93rem}
 #liveStatus span{background:rgba(7,32,54,.5);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-align:center;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #liveStatus button{pointer-events:auto}
-/* 三下取最大值：橫式一條放下面（下載／關閉按鍵列上方），只留三下數字與按鍵，無說明字；
+/* 三下取最大值：橫式一條放下面（下載影片／關閉按鍵列上方），只留三下數字與按鍵，無說明字；
    只有重做提醒／最大值／已儲存才在條上方多一行短訊息 */
 #liveRepBox{position:relative;z-index:6;flex:none;margin:6px 10px 0;flex-wrap:wrap;align-items:center;gap:4px 6px;
   background:rgba(7,32,54,.42);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px;pointer-events:none;
@@ -162,13 +162,16 @@ details p,details li{font-size:.93rem}
   background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;padding:5px 10px;white-space:nowrap}
 .repBtns button.primary{background:rgba(168,220,247,.9);color:#07365c;border-color:rgba(168,220,247,.9)}
 .repBtns button:disabled{opacity:.55;cursor:default}
-/* 最下面按鍵列：下載畫面在左、關閉相機在右、切換鏡頭居中小按鍵，左右分開不擠說明欄 */
+/* 最下面按鍵列：下載影片在左、關閉相機在右、切換鏡頭居中小按鍵，左右分開不擠說明欄 */
 #liveWrap.live-full #liveBtns{position:relative;z-index:7;flex:none;flex-wrap:nowrap;gap:8px;margin:6px 0 0!important;
   padding:6px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:linear-gradient(transparent,rgba(0,0,0,.45) 38%)}
 #liveWrap.live-full #liveBtns .btn{min-height:50px;font-size:.98rem;min-width:0;padding:10px 8px;white-space:nowrap}
 #liveWrap.live-full #liveBtns .btn.alt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #liveWrap.live-full #liveBtns .btn.switch{flex:0 0 76px;font-size:.86rem}
+/* 下載影片按鍵狀態：錄製中紅底顯示時間，錄好後白框提示可下載 */
+#liveWrap.live-full #liveBtns .btn.recording{background:#b91c1c;color:#fff;border:1px solid #fca5a5}
+#liveWrap.live-full #liveBtns .btn.videoready{box-shadow:inset 0 0 0 2px #fff}
 /* 引導框避開上方資訊與下方按鍵，只框中間身體區域 */
 #liveWrap.live-full .guideframe{inset:calc(132px + env(safe-area-inset-top,0px)) 6% calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #liveWrap.live-full .guideframe span{display:none}
@@ -319,7 +322,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <div class="row">
           <button class="btn alt" id="loadModelBtn" onclick="loadModels(true).catch(function(){})">載入 AI 模型（首次共約 38MB，建議用 Wi-Fi，之後快取）</button>
         </div>
-        <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，從免費 CDN 下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
+        <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，優先從本站同源下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
         <progress id="modelProg" class="hidden" value="0" max="100"></progress>
         <div id="modelProgText" class="muted hidden" style="margin-top:6px"></div>
         <div class="row hidden" id="modelCancelRow" style="margin-top:10px">
@@ -391,7 +394,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
           </div>
         </div>
         <div class="row hidden" id="liveBtns" style="margin-top:12px">
-          <button class="btn lime" style="flex:1.5" id="liveDownloadBtn" onclick="downloadLiveShot()">下載畫面</button>
+          <button class="btn lime" style="flex:1.5" id="liveDownloadBtn" aria-label="下載影片（就定位開始三下後自動錄製）" onclick="onLiveVideoBtn()">下載影片</button>
           <button class="btn alt switch" onclick="switchCamera()">切換鏡頭</button>
           <button class="btn alt" style="flex:1" onclick="stopLive()">關閉相機</button>
         </div>
@@ -540,7 +543,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
       <ul>
         <li>按「即時相機動態分析（全螢幕）」開啟相機，畫面直接全螢幕，骨架與目前項目的角度即時顯示，方便邊做動作邊觀察。</li>
         <li>全螢幕上方可以切換檢測項目與左／右側；上方同一高度左右分放：左邊顯示偵測狀態、FPS、推論毫秒與追蹤信心度，右邊顯示關節角度，代償提醒接在下方，半透明不擋畫面。偵測到人後以追蹤模式只跑姿態模型（每 18 幀或遺失時才重跑人體偵測），推論在背景執行緒進行，預覽畫面保持流暢；偵測不到人時會自動用全畫面估計並畫出骨架點位，同時提示退後讓全身入鏡。偵測到代償（軀幹傾斜、上臂未固定等）會即時提醒。</li>
-        <li>做到最大角度、姿勢穩定時按最下面左邊的「下載畫面」，會把當下實際檢測畫面（相機畫面＋骨架＋角度面板）存成 PNG 圖片。</li>
+        <li><b>檢測過程影片</b>：就定位語音「請開始」（或按三下條的「開始」）時，系統自動開始錄製實際檢測畫面（相機畫面＋骨架＋角度面板＋三下進度），第三下完成自動停止錄製；最下面左邊按鍵錄製中會顯示「● 錄製中」時間，錄好後按「下載影片」存檔（MP4 或 WebM，依瀏覽器支援，Android Chrome 兩者皆可）。錄製中按該按鍵可提前停止並下載已錄部分；未下載就關閉相機、切換項目／左右側或重測，影片會捨棄。影片只在本機產生、不上傳，最長錄 2 分鐘自動停止。</li>
         <li><b>語音三下取最大值</b>：開啟即時相機、就定位且偵測穩定後，語音（台灣中文 zh-TW）會說「請開始」；依序做 3 下，每下到最大角度停一下再放下，系統自動偵測每下峰值並語音報「第一下／第二下／第三下＋角度」，三下完成取最大值，可按下面橫式三下條的「儲存」直接存成紀錄，也可按「開始／重測」重測、開關語音；切換檢測項目或左／右側會重新開始三下流程。偵測中斷或幅度太小的一下不計，會在畫面提示重做。</li>
         <li>最下面中間「切換鏡頭」可換前／後鏡頭（前鏡頭預覽會鏡像，左右側標示仍以本人為準）；最下面右邊「關閉相機」回到一般畫面。</li>
         <li>即時角度有平滑處理避免跳動，適合觀察趨勢；需要人工修正點位時，改用上傳照片分析再拖曳修正。踝背屈的腳跟／腳尖即時模式為估計值。</li>
@@ -559,12 +562,12 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
       <p>AAOS（美國骨科醫學會）關節活動度參考：肩屈曲 180°、肩外展 180°、肩內轉 70°、肩外轉 90°、髖（股骨）內轉 45°、外轉 45°、髖屈曲 120°、膝屈曲 135°、踝背屈 20°（非負重）、胸椎旋轉（坐姿）35°（胸腰椎旋轉參考值，本工具以正面投影估算）。這些是族群參考值，不是及格線；年齡、量法、熱身狀態都會影響，不要用單一數字判定正常／異常。</p>
     </details>
     <details><summary>模型載入失敗怎麼辦？</summary>
-      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都都有多個免費 CDN 來源：失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
+      <p>先確認網路（首次下載約 38MB，建議 Wi-Fi），看進度條的 MB 數有沒有在增加。每個檔案（運算引擎、偵測模型、姿態模型）都有多個來源：本站同源優先，失敗自動換 jsDelivr、unpkg、cdnjs、Statically 或 HuggingFace 備援庫；全部來源都失敗時，畫面會列出是哪個檔案、哪個來源失敗，可按「複製錯誤資訊」回報。按「重試載入」會顯示第幾次嘗試並重新下載未快取的檔案；若一直失敗，先按「清除快取並重試」。載入成功過一次後，模型會存在瀏覽器快取，之後開啟不用重下。本工具使用 WASM 相容模式（單執行緒），不依賴 WebGPU 或跨來源隔離，Android Chrome 可直接跑。模型完全載不起來時，仍可用「手動標點」模式：上傳照片後自己拖曳各關節點到正確位置，角度一樣即時計算。</p>
     </details>
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v23・GitHub Pages 版（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v24（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
 </div>
 
 <script>
@@ -984,7 +987,8 @@ function defaultPoints(){
    開啟即全螢幕（Fullscreen API，失敗或不支援則全視窗固定版面），
    連續推論 RTMDet（每 6 幀重偵測人體框）＋RTMPose（每幀抓點），
    骨架疊加、目前項目角度大字即時顯示，點位與角度皆平滑處理。
-   「下載畫面」把當下相機畫面＋骨架＋角度面板合成 PNG 下載。 */
+   三下流程開始（就定位「請開始」）自動錄製檢測過程影片到第三下完成，
+   「下載影片」把相機畫面＋骨架＋角度＋三下進度合成影片下載（見下方錄製區）。 */
 function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function liveStatus(msg,showRetry){
   var box=$("liveStatus");
@@ -1097,6 +1101,7 @@ function switchCamera(){
 }
 function stopLive(){
   cancelLiveVoice();if(liveRep)liveRep.phase="idle";
+  clearLiveVideo(); /* 未下載的檢測影片隨關閉相機捨棄 */
   var wasRunning=state.liveRunning;
   state.liveRunning=false;state.liveGen++;
   if(state.liveStream){state.liveStream.getTracks().forEach(function(t){t.stop();});state.liveStream=null;}
@@ -1119,65 +1124,271 @@ function stopLive(){
     state.livePrevPoints=null;
   }
 }
-function downloadLiveShot(){
-  var v=$("stageVideo"),stage=$("stage");
-  if(!v.videoWidth||!stage.clientWidth){liveStatus("相機畫面尚未就緒，請稍候再下載。");return;}
-  if(state.points)renderPoints(); /* 確保骨架 canvas 與目前畫面同步 */
-  var sw=stage.clientWidth,sh=stage.clientHeight;
-  var k=Math.max(1,Math.min(2.5,1600/Math.max(sw,sh))); /* 長邊約 1600px，畫面比例與實際檢測畫面相同 */
-  var W=Math.round(sw*k),H=Math.round(sh*k);
-  var c=document.createElement("canvas");c.width=W;c.height=H;
-  var ctx=c.getContext("2d");
+/* ===== 檢測過程影片錄製 =====
+   就定位語音「請開始」（或按「開始」進入三下流程）時自動開始錄製實際檢測畫面：
+   相機畫面＋骨架＋角度面板＋三下進度條合成到 canvas，再用 captureStream＋
+   MediaRecorder 錄成影片（MP4 優先，不支援才 WebM，依瀏覽器）；第三下完成
+   自動停止，最下面左邊按鍵變「下載影片」供存檔。錄製中按該按鍵可提前停止
+   並下載已錄部分。影片只在本機產生、不上傳；未完成三下就關閉相機／切換
+   項目或左右側／重測，未下載的影片會捨棄。最長錄 2 分鐘自動停止。 */
+var liveRec={recorder:null,chunks:[],canvas:null,stream:null,mime:"",blob:null,url:null,
+  ready:false,finishing:false,pending:false,suppress:false,startedAt:0,gen:0,raf:0,
+  lastDraw:0,lastSec:-1,panel:null,stopReason:"",maxTimer:0,finishTimer:0,stopTimer:0};
+function liveRecElapsed(){
+  var s=Math.max(0,Math.floor((Date.now()-liveRec.startedAt)/1000));
+  return Math.floor(s/60)+":"+((s%60)<10?"0":"")+(s%60);
+}
+function updateLiveVideoBtn(){
+  var btn=$("liveDownloadBtn");if(!btn)return;
+  btn.classList.toggle("recording",!!liveRec.recorder&&!liveRec.finishing);
+  btn.classList.toggle("videoready",!!liveRec.ready);
+  if(liveRec.finishing){
+    btn.textContent="產生影片中…";btn.disabled=true;
+    btn.setAttribute("aria-label","影片產生中");
+  }else if(liveRec.recorder){
+    btn.textContent="● 錄製中 "+liveRecElapsed();btn.disabled=false;
+    btn.setAttribute("aria-label","錄製中，按下提前停止並下載已錄影片");
+  }else{
+    btn.textContent="下載影片";btn.disabled=false;
+    btn.setAttribute("aria-label",liveRec.ready?"下載檢測過程影片":"下載影片（就定位開始三下後自動錄製）");
+  }
+}
+function clearLiveVideo(){
+  liveRec.gen++;
+  if(liveRec.raf)cancelAnimationFrame(liveRec.raf);
+  clearTimeout(liveRec.maxTimer);clearTimeout(liveRec.finishTimer);clearTimeout(liveRec.stopTimer);
+  if(liveRec.recorder&&liveRec.recorder.state!=="inactive"){
+    try{liveRec.recorder.stop();}catch(e){}
+  }
+  if(liveRec.stream){liveRec.stream.getTracks().forEach(function(t){t.stop();});}
+  if(liveRec.url)URL.revokeObjectURL(liveRec.url);
+  liveRec.recorder=null;liveRec.chunks=[];liveRec.stream=null;liveRec.blob=null;liveRec.url=null;
+  liveRec.ready=false;liveRec.finishing=false;liveRec.pending=false;liveRec.suppress=false;
+  liveRec.raf=0;liveRec.maxTimer=0;liveRec.finishTimer=0;liveRec.stopTimer=0;liveRec.stopReason="";
+  updateLiveVideoBtn();
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function fitLiveFont(ctx,text,maxW,weight,size){
+  ctx.font=weight+" "+Math.round(size)+"px 'Noto Sans TC',sans-serif";
+  var w=ctx.measureText(text).width;
+  if(w>maxW&&w>0)ctx.font=weight+" "+Math.max(8,Math.round(size*maxW/w))+"px 'Noto Sans TC',sans-serif";
+}
+/* 合成一幀實際檢測畫面：相機（cover 裁切、前鏡頭鏡像）＋骨架＋角度面板＋三下條 */
+function drawLiveComposite(ctx,W,H){
+  var v=$("stageVideo");
   ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-  /* 相機畫面：與預覽相同 object-fit:cover 裁切，前鏡頭同步鏡像 */
-  var scale=Math.max(W/v.videoWidth,H/v.videoHeight);
-  var dw=v.videoWidth*scale,dh=v.videoHeight*scale,dx=(W-dw)/2,dy=(H-dh)/2;
-  ctx.save();
-  if(state.liveFacing==="user"){ctx.translate(W,0);ctx.scale(-1,1);}
-  ctx.drawImage(v,dx,dy,dw,dh);
-  ctx.restore();
-  /* 骨架：直接合成目前疊加 canvas（人體框、骨架線、關節點與標籤） */
+  if(v.videoWidth){
+    var scale=Math.max(W/v.videoWidth,H/v.videoHeight);
+    var dw=v.videoWidth*scale,dh=v.videoHeight*scale,dx=(W-dw)/2,dy=(H-dh)/2;
+    ctx.save();
+    if(state.liveFacing==="user"){ctx.translate(W,0);ctx.scale(-1,1);}
+    ctx.drawImage(v,dx,dy,dw,dh);
+    ctx.restore();
+  }
   var lines=$("lines");
   if(lines.width&&lines.height)ctx.drawImage(lines,0,0,W,H);
-  /* 角度面板：照實際畫面位置與內容重繪（半透明深底、白字靠右） */
-  var box=$("liveAngleBox"),sr=stage.getBoundingClientRect(),br=box.getBoundingClientRect();
-  var px=(br.left-sr.left)*k,py=(br.top-sr.top)*k,pw=br.width*k,ph=br.height*k;
-  if(!(pw>40&&ph>30)){pw=142*k;ph=84*k;px=W-pw-10*k;py=54*k;}
-  var r=Math.min(12*k,ph/3);
-  ctx.beginPath();
-  ctx.moveTo(px+r,py);
-  ctx.arcTo(px+pw,py,px+pw,py+ph,r);ctx.arcTo(px+pw,py+ph,px,py+ph,r);
-  ctx.arcTo(px,py+ph,px,py,r);ctx.arcTo(px,py,px+pw,py,r);
-  ctx.closePath();
+  var u=Math.min(W,H)/400; /* 字級單位，依畫面短邊縮放 */
+  /* 角度面板：照實際畫面位置與內容（錄製開始時量測，半透明深底、白字靠右） */
+  var p=liveRec.panel;
+  if(!p||!(p.w>40&&p.h>30))p={x:W-152*u,y:54*u,w:142*u,h:84*u};
+  roundRectPath(ctx,p.x,p.y,p.w,p.h,Math.min(12*u,p.h/3));
   ctx.fillStyle="rgba(7,32,54,.55)";ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=Math.max(1,k);ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=Math.max(1,u);ctx.stroke();
   ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="alphabetic";
-  var tx=px+pw-10*k;
-  ctx.font="700 "+Math.round(ph*0.16)+"px 'Noto Sans TC',sans-serif";
-  ctx.fillText($("liveAngleLab").textContent,tx,py+ph*0.25);
-  ctx.font="900 "+Math.round(ph*0.46)+"px 'Noto Sans TC',sans-serif";
-  ctx.fillText($("liveAngle").textContent,tx,py+ph*0.71);
-  ctx.font="700 "+Math.round(ph*0.16)+"px 'Noto Sans TC',sans-serif";
-  ctx.fillText($("liveAngleSub").textContent,tx,py+ph*0.93);
-  var now=new Date(),pad=function(n){return (n<10?"0":"")+n;};
-  var name="活動度檢測_"+state.item.name+"_"+(state.side==="L"?"左側":"右側")+"_"+
-    now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+
-    pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+".png";
-  var btn=$("liveDownloadBtn"),old=btn?btn.textContent:"";
-  var done=function(){
-    if(btn){btn.textContent="已下載 ✓";setTimeout(function(){btn.textContent=old;},1600);}
+  var tx=p.x+p.w-10*u;
+  fitLiveFont(ctx,$("liveAngleLab").textContent,p.w-20*u,"700",p.h*0.16);
+  ctx.fillText($("liveAngleLab").textContent,tx,p.y+p.h*0.25);
+  fitLiveFont(ctx,$("liveAngle").textContent,p.w-20*u,"900",p.h*0.46);
+  ctx.fillText($("liveAngle").textContent,tx,p.y+p.h*0.71);
+  fitLiveFont(ctx,$("liveAngleSub").textContent,p.w-20*u,"700",p.h*0.16);
+  ctx.fillText($("liveAngleSub").textContent,tx,p.y+p.h*0.93);
+  /* 錄製指示：左上角紅點＋時間 */
+  if(liveRec.recorder&&!liveRec.finishing){
+    var label="● "+liveRecElapsed();
+    ctx.font="700 "+Math.round(15*u)+"px 'Noto Sans TC',sans-serif";
+    var tw=ctx.measureText(label).width;
+    roundRectPath(ctx,10*u,10*u,tw+20*u,30*u,9*u);
+    ctx.fillStyle="rgba(0,0,0,.5)";ctx.fill();
+    ctx.fillStyle="#ff5252";ctx.textAlign="left";
+    ctx.fillText(label,20*u,10*u+21*u);
+  }
+  /* 三下進度條：下面橫式，1／2／3 下＋最大值 */
+  var R=(typeof liveRep!=="undefined")?liveRep:null;
+  var stripH=Math.max(40*u,H*0.052),stripY=H-stripH-12*u;
+  var stripX=10*u,stripW=W-20*u,gap=5*u,chipW=(stripW-gap*3)/4;
+  ctx.textAlign="center";
+  for(var i=0;i<4;i++){
+    var cx=stripX+i*(chipW+gap),txt,done=false,cur=false;
+    if(i<3){
+      var rep=R?R.reps[i]:null;
+      txt=(i+1)+"下 "+(rep?rep.angle.toFixed(1)+"°":"—");
+      done=!!rep;
+      cur=!done&&R&&(R.phase==="armed"||R.phase==="moving")&&i===R.reps.length;
+    }else{
+      var mx=R?liveRepMax():null;
+      txt="最大值 "+(mx===null?"—":mx.toFixed(1)+"°");
+      done=!!(R&&R.phase==="done");
+    }
+    roundRectPath(ctx,cx,stripY,chipW,stripH,9*u);
+    ctx.fillStyle=done?"rgba(168,220,247,.9)":"rgba(7,32,54,.55)";ctx.fill();
+    if(cur){ctx.strokeStyle="#c6e86c";ctx.lineWidth=Math.max(2,2*u);ctx.stroke();}
+    ctx.fillStyle=done?"#07365c":"#fff";
+    fitLiveFont(ctx,txt,chipW-8*u,"700",16*u);
+    ctx.fillText(txt,cx+chipW/2,stripY+stripH*0.65);
+  }
+  /* 品牌小字：三下條上方靠右 */
+  ctx.fillStyle="rgba(255,255,255,.75)";ctx.textAlign="right";
+  ctx.font="700 "+Math.round(12*u)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText("Hank運動訓練空間",W-12*u,stripY-8*u);
+}
+function pickLiveVideoMimes(){
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return [];
+  var list=["video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1","video/mp4",
+    "video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],out=[];
+  for(var i=0;i<list.length;i++){
+    try{if(MediaRecorder.isTypeSupported(list[i]))out.push(list[i]);}catch(e){}
+  }
+  return out;
+}
+function startLiveVideoRecording(){
+  if(liveRec.recorder||liveRec.finishing||liveRec.ready||liveRec.suppress)return;
+  if(!state.liveRunning)return;
+  var v=$("stageVideo"),stage=$("stage");
+  if(!v.videoWidth||!stage.clientWidth){liveRec.pending=true;return;}
+  liveRec.pending=false;
+  var mimes=pickLiveVideoMimes();
+  if(!mimes.length||!document.createElement("canvas").captureStream){
+    liveRec.suppress=true;
+    if(typeof liveRep!=="undefined"){liveRep.note="此瀏覽器不支援錄製影片，請用 Android Chrome";renderLiveRep();}
+    updateLiveVideoBtn();return;
+  }
+  /* 錄製尺寸：與實際檢測畫面同比例，長邊約 960px，寬高取偶數（MP4 編碼需要） */
+  var sw=stage.clientWidth,sh=stage.clientHeight;
+  var k=Math.min(2,960/Math.max(sw,sh));
+  var W=Math.max(2,Math.round(sw*k/2)*2),H=Math.max(2,Math.round(sh*k/2)*2);
+  if(!liveRec.canvas)liveRec.canvas=document.createElement("canvas");
+  var c=liveRec.canvas;c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  /* 角度面板在合成畫面中的位置（照實際畫面量測） */
+  var box=$("liveAngleBox"),sr=stage.getBoundingClientRect(),br=box.getBoundingClientRect();
+  liveRec.panel=(br.width>40&&br.height>30)?
+    {x:(br.left-sr.left)/sw*W,y:(br.top-sr.top)/sh*H,w:br.width/sw*W,h:br.height/sh*H}:null;
+  var gen=++liveRec.gen;
+  drawLiveComposite(ctx,W,H); /* 錄製前先畫一幀，第一格不是黑畫面 */
+  try{
+    liveRec.stream=c.captureStream(30);
+    liveRec.chunks=[];liveRec.blob=null;liveRec.ready=false;
+    liveRec.stopReason="";liveRec.startedAt=Date.now();liveRec.lastSec=-1;liveRec.lastDraw=0;
+    var rec=null,lastErr=null;
+    for(var mi=0;mi<mimes.length&&!rec;mi++){
+      try{
+        var cand=new MediaRecorder(liveRec.stream,{
+          mimeType:mimes[mi],videoBitsPerSecond:(W*H>500000?3500000:2500000)});
+        cand.start(1000); /* 先啟動確認編碼可用，失敗就換下一個格式 */
+        rec=cand;liveRec.mime=mimes[mi];
+      }catch(e){lastErr=e;}
+    }
+    if(!rec)throw lastErr||new Error("MediaRecorder 無法啟動");
+    liveRec.recorder=rec;
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)liveRec.chunks.push(e.data);};
+    rec.onerror=function(){
+      if(gen!==liveRec.gen)return;
+      liveRec.suppress=true;liveRec.finishing=false;liveRec.recorder=null;
+      if(liveRec.raf)cancelAnimationFrame(liveRec.raf);liveRec.raf=0;
+      clearTimeout(liveRec.maxTimer);
+      if(typeof liveRep!=="undefined"){liveRep.note="錄製發生錯誤，影片未保存，請重測";renderLiveRep();}
+      updateLiveVideoBtn();
+    };
+    rec.onstop=function(){
+      if(gen!==liveRec.gen)return; /* 已被重測／關閉捨棄 */
+      if(liveRec.stream){liveRec.stream.getTracks().forEach(function(t){t.stop();});liveRec.stream=null;}
+      liveRec.recorder=null;liveRec.finishing=false;
+      var blob=new Blob(liveRec.chunks,{type:liveRec.mime});
+      liveRec.chunks=[];
+      if(blob.size>0){
+        liveRec.blob=blob;liveRec.ready=true;
+        if(typeof liveRep!=="undefined"&&liveRep.phase!=="done"){
+          liveRep.note=liveRec.stopReason==="max"?
+            "錄製已達 2 分鐘自動停止，按「下載影片」存檔":
+            "影片已錄好，按「下載影片」存檔";
+        }
+      }else if(typeof liveRep!=="undefined"){
+        liveRep.note="影片產生失敗，請重測";
+      }
+      if(typeof liveRep!=="undefined")renderLiveRep();
+      updateLiveVideoBtn();
+    };
+    drawLiveComposite(ctx,W,H); /* 先畫一幀，第一格不是黑畫面 */
+  }catch(err){
+    liveRec.recorder=null;liveRec.suppress=true;
+    if(typeof liveRep!=="undefined"){liveRep.note="錄製啟動失敗（"+errText(err)+"），請重測";renderLiveRep();}
+    updateLiveVideoBtn();return;
+  }
+  updateLiveVideoBtn();
+  var frame=function(){
+    if(gen!==liveRec.gen||!liveRec.recorder||liveRec.finishing)return;
+    var now=performance.now();
+    if(now-liveRec.lastDraw>=33){ /* 約 30fps 合成，骨架本身約 12fps 更新 */
+      liveRec.lastDraw=now;
+      drawLiveComposite(ctx,W,H);
+      var sec=Math.floor((Date.now()-liveRec.startedAt)/1000);
+      if(sec!==liveRec.lastSec){liveRec.lastSec=sec;updateLiveVideoBtn();}
+    }
+    liveRec.raf=requestAnimationFrame(frame);
   };
-  if(c.toBlob){
-    c.toBlob(function(blob){
-      if(!blob){liveStatus("畫面產生失敗，請再按一次「下載畫面」。");return;}
-      var url=URL.createObjectURL(blob),a=document.createElement("a");
-      a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url);},4000);done();
-    },"image/png");
-  }else{
-    var a=document.createElement("a");
-    a.href=c.toDataURL("image/png");a.download=name;
-    document.body.appendChild(a);a.click();a.remove();done();
+  liveRec.raf=requestAnimationFrame(frame);
+  liveRec.maxTimer=setTimeout(function(){finishLiveVideo("max");},120000);
+}
+function finishLiveVideo(reason){
+  if(!liveRec.recorder||liveRec.finishing)return;
+  liveRec.finishing=true;liveRec.stopReason=reason||"";
+  if(reason==="manual"||reason==="max")liveRec.suppress=true;
+  liveRec.pending=false;
+  clearTimeout(liveRec.maxTimer);clearTimeout(liveRec.finishTimer);
+  if(liveRec.raf)cancelAnimationFrame(liveRec.raf);liveRec.raf=0;
+  /* 畫最後一幀（第三下／最大值已顯示），稍等串流收到再停 */
+  var c=liveRec.canvas;
+  if(c)drawLiveComposite(c.getContext("2d"),c.width,c.height);
+  updateLiveVideoBtn();
+  var gen=liveRec.gen;
+  liveRec.stopTimer=setTimeout(function(){
+    if(gen!==liveRec.gen||!liveRec.recorder)return;
+    try{liveRec.recorder.stop();}catch(e){}
+  },180);
+}
+function downloadLiveVideo(){
+  if(!liveRec.ready||!liveRec.blob)return;
+  var ext=liveRec.mime.indexOf("mp4")>=0?"mp4":"webm";
+  var now=new Date(),pad=function(n){return (n<10?"0":"")+n;};
+  var mx=(typeof liveRep!=="undefined")?liveRepMax():null;
+  var name="活動度檢測_"+state.item.name.replace(/[\\\/:*?"<>|]/g,"")+"_"+
+    (state.side==="L"?"左側":"右側")+"_"+
+    (mx===null?"檢測過程":"三下最大值"+mx.toFixed(1)+"度")+"_"+
+    now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+
+    pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+"."+ext;
+  if(liveRec.url)URL.revokeObjectURL(liveRec.url);
+  liveRec.url=URL.createObjectURL(liveRec.blob);
+  var a=document.createElement("a");
+  a.href=liveRec.url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  var btn=$("liveDownloadBtn");
+  if(btn){btn.textContent="已下載 ✓";
+    setTimeout(function(){updateLiveVideoBtn();},1600);}
+}
+function onLiveVideoBtn(){
+  if(liveRec.finishing)return;
+  if(liveRec.recorder){finishLiveVideo("manual");return;} /* 提前停止，下載已錄部分 */
+  if(liveRec.ready){downloadLiveVideo();return;}
+  if(typeof liveRep!=="undefined"){
+    liveRep.note="就定位「請開始」後自動錄製，第三下完成再按「下載影片」";
+    renderLiveRep();
   }
 }
 function smoothLivePoints(raw){
@@ -1295,8 +1506,14 @@ function renderLiveRep(){
      只有重做提醒、完成最大值、已儲存才顯示一行短訊息 */
   var st="";
   if(R.saved)st="已儲存 "+liveRepMax().toFixed(1)+"°";
+  else if(R.phase==="done"){
+    st="最大值 "+liveRepMax().toFixed(1)+"°";
+    if(liveRec.ready)st+="・影片已錄好，按「下載影片」存檔";
+    else if(liveRec.finishing)st+="・影片產生中…";
+    else if(liveRec.recorder)st+="・錄製收尾中…";
+    else if(R.note)st+="・"+R.note;
+  }
   else if(R.note)st=R.note;
-  else if(R.phase==="done")st="最大值 "+liveRepMax().toFixed(1)+"°";
   $("liveRepStatus").textContent=st;
   for(var i=0;i<3;i++){
     var chip=$("repChip"+i);
@@ -1316,6 +1533,7 @@ function renderLiveRep(){
 }
 function resetRepSession(){
   if(!liveRep)return;
+  clearLiveVideo(); /* 重測／切換項目或左右側：捨棄上一段未下載影片 */
   var on=liveRep.voiceOn;
   liveRep={phase:state.liveRunning?"wait":"idle",reps:[],baseline:null,peak:null,
     peakWarn:[],moveStart:0,dropSince:0,stableBuf:[],invalidSince:0,lastAngle:null,
@@ -1329,8 +1547,9 @@ function startRepSession(){
   var a=state.liveAngleSmooth;
   if(a!==null&&isFinite(a)&&state.livePerson){
     liveRep.baseline=a;liveRep.lastAngle=a;liveRep.phase="armed";
-    renderLiveRep();speakTw("請開始");
+    renderLiveRep();startLiveVideoRecording();speakTw("請開始");
   }else{
+    liveRec.pending=true; /* 就定位進入三下流程時開始錄製 */
     liveRep.note=""; /* 就定位等語音提示，面板不顯示說明字 */
     renderLiveRep();
   }
@@ -1352,6 +1571,11 @@ function countLiveRep(now,angle){
   if(n>=3){
     R.phase="done";
     speakTw("第三下，"+fmtSpeakAngle(peak)+"度。完成，最大值"+fmtSpeakAngle(liveRepMax())+"度");
+    /* 第三下完成：留 0.7 秒尾巴拍到完成畫面，自動停止錄製供下載 */
+    if(liveRec.recorder&&!liveRec.finishing){
+      clearTimeout(liveRec.finishTimer);
+      liveRec.finishTimer=setTimeout(function(){finishLiveVideo("done");},700);
+    }
   }else{
     R.phase="armed";R.baseline=angle;
     speakTw("第"+["一","二","三"][n-1]+"下，"+fmtSpeakAngle(peak)+"度");
@@ -1385,7 +1609,7 @@ function feedLiveRep(angle,person,conf,now){
       if(vals[vals.length-1]-vals[0]<=th.stable){
         R.baseline=vals[Math.floor(vals.length/2)];
         R.phase="armed";R.note="";R.stableBuf=[];
-        renderLiveRep();speakTw("請開始");
+        renderLiveRep();startLiveVideoRecording();speakTw("請開始");
       }
     }
     return;
@@ -1549,6 +1773,8 @@ async function liveLoop(gen){
       renderPoints();
       updateLiveHud(state.liveAngleSmooth);
       feedLiveRep(state.liveAngleSmooth,state.livePerson,state.liveConf);
+      if(liveRec.pending&&(liveRep.phase==="armed"||liveRep.phase==="moving"))
+        startLiveVideoRecording(); /* 相機剛就緒時補啟動錄製 */
       /* 上限約 12 FPS 推論，避免手機過熱；預覽本身不受推論影響 */
       var spent=performance.now()-t0;
       if(spent<83)await sleepMs(83-spent);
@@ -1562,10 +1788,10 @@ async function liveLoop(gen){
   }
 }
 
-/* ===== AI 模型載入：外部 CDN 多來源自動切換（GitHub Pages 版）=====
-   本版為單檔 index.html，儲存庫不放二進位模型檔；每個檔案依序嘗試
-   jsDelivr 多節點、unpkg、cdnjs、Statically、HuggingFace 與其鏡像入口，
-   單一來源失敗（Failed to fetch、HTTP 錯誤、大小不符）自動換下一個。
+/* ===== AI 模型載入：同源優先＋多來源自動切換 =====
+   每個檔案依序嘗試多個來源（本站同源 assets/、jsDelivr 多節點、unpkg、
+   cdnjs、Statically、HuggingFace 與其鏡像入口），單一來源失敗（例如
+   Failed to fetch、HTTP 錯誤、檔案大小不符）自動換下一個，不會整體失敗。
    所有嘗試都記錄在 loadLog，失敗時顯示並可複製回報。 */
 var ORT_CDNS=[
   {label:"jsDelivr",base:"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/"},
@@ -1575,17 +1801,28 @@ var ORT_CDNS=[
   {label:"cdnjs",base:"https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.20.1/"},
   {label:"Statically",base:"https://cdn.statically.io/npm/onnxruntime-web@1.20.1/dist/"}
 ];
+function assetBase(){try{return new URL("assets/",document.baseURI).href;}catch(e){return "assets/";}}
 function ortSources(file){
-  var list=[];
+  var list=[{label:"本站同源",base:assetBase(),url:assetBase()+file}];
   ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,url:c.base+file});});
   return list;
 }
+/* 大檔案同源分段：單一回應可能有大小上限（實測 21.9MB 同源檔案
+   Failed to fetch），故 WASM 與姿態模型切成 4MB 分段依序下載再拼接。 */
+function partUrls(file,count){
+  var urls=[];
+  for(var i=0;i<count;i++)urls.push(assetBase()+file+".part"+(i<10?"0":"")+i);
+  return urls;
+}
 var FILE_ORT_JS={key:"ort-js",name:"運算引擎程式 ort.min.js",file:"ort.min.js",size:446284,
   sources:function(){return ortSources("ort.min.js");}};
-/* 膠水程式用 CDN 官方 .mjs 檔名與正確 MIME。 */
+/* 膠水程式同源檔名用 .js：.mjs 在本站伺服器被回傳 application/octet-stream，
+   模組 script 嚴格 MIME 檢查會擋下（實測）。CDN 上維持官方 .mjs 檔名。 */
 var FILE_GLUE={key:"ort-glue",name:"運算引擎膠水程式 ort-wasm-simd-threaded.mjs",file:"ort-wasm-simd-threaded.mjs",size:24618,
   sources:function(){
-    var list=[];
+    var list=[{label:"本站同源",base:assetBase(),
+      url:assetBase()+"ort-wasm-simd-threaded.js",
+      mjsUrl:assetBase()+"ort-wasm-simd-threaded.js"}];
     ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,
       url:c.base+"ort-wasm-simd-threaded.mjs",
       mjsUrl:c.base+"ort-wasm-simd-threaded.mjs"});});
@@ -1594,19 +1831,22 @@ var FILE_GLUE={key:"ort-glue",name:"運算引擎膠水程式 ort-wasm-simd-threa
 var FILE_WASM={key:"ort-wasm",name:"運算引擎 ort-wasm-simd-threaded.wasm",file:"ort-wasm-simd-threaded.wasm",size:11246032,
   magic:[0,97,115,109],cache:true,
   sources:function(){
-    var list=[];
+    var list=[{label:"本站同源（分段）",base:assetBase(),
+      parts:partUrls("ort-wasm-simd-threaded.wasm",3)}];
     ORT_CDNS.forEach(function(c){list.push({label:c.label,base:c.base,
       url:c.base+"ort-wasm-simd-threaded.wasm"});});
     return list;
   }};
 var FILE_DET={key:"rtmdet",name:"人體偵測模型 RTMDet-nano（rtmdet_nano_person.onnx）",file:"rtmdet_nano_person.onnx",size:4012393,cache:true,
   sources:function(){return [
+    {label:"本站同源",url:assetBase()+"rtmdet_nano_person.onnx"},
     {label:"HuggingFace（michele-xilo）",url:"https://huggingface.co/michele-xilo/rtmpose-onnx/resolve/main/rtmdet_nano_person.onnx"},
     {label:"HuggingFace 鏡像入口",url:"https://hf-mirror.com/michele-xilo/rtmpose-onnx/resolve/main/rtmdet_nano_person.onnx"},
     {label:"HuggingFace 備援庫（bukuroo）",url:"https://huggingface.co/bukuroo/RTMDet-ONNX/resolve/main/rtmdet-n-person.onnx",size:4033639}
   ];}};
 var FILE_POSE={key:"rtmpose",name:"姿態模型 RTMPose-s（rtmpose-s_working.onnx）",file:"rtmpose-s_working.onnx",size:21889761,cache:true,
   sources:function(){return [
+    {label:"本站同源（分段）",parts:partUrls("rtmpose-s_working.onnx",6)},
     {label:"HuggingFace（pzoltowski）",url:"https://huggingface.co/pzoltowski/rtmpose-s-onnx/resolve/main/rtmpose-s_working.onnx"},
     {label:"HuggingFace 鏡像入口",url:"https://hf-mirror.com/pzoltowski/rtmpose-s-onnx/resolve/main/rtmpose-s_working.onnx"},
     {label:"HuggingFace 備援庫（thieunv-asilla）",url:"https://huggingface.co/thieunv-asilla/rtmpose/resolve/main/rtmpose_s_256x192.onnx",size:21890172}
@@ -1756,7 +1996,7 @@ var CACHE_NAME="rom-models-v3";
    這種自訂 scheme 會被瀏覽器直接拒絕，快取永遠存不進去、每次都要
    重下 38MB。改用同源的假路徑 URL 當 key（不會真的去抓這個路徑）。 */
 function cacheKeyUrl(spec){
-  try{return new URL("__rom_cache_"+spec.key,document.baseURI).href;}
+  try{return new URL("assets/__rom_cache_"+spec.key,document.baseURI).href;}
   catch(e){return null;}
 }
 function cacheGet(spec){
@@ -1924,7 +2164,7 @@ function loadModels(manual){
   $("modelCancelRow").classList.remove("hidden");
   $("modelFailRow").classList.add("hidden");
   $("modelErrDetail").classList.add("hidden");
-  st.textContent="第 "+loadAttemptCount+" 次嘗試載入（"+new Date().toLocaleTimeString()+"）：共需約 38MB（運算引擎 11MB＋偵測模型 4MB＋姿態模型 22MB），從免費 CDN 下載，失敗會自動換備援來源；已快取的檔案不會重下。建議 Wi-Fi，進度如下，可隨時取消。";
+  st.textContent="第 "+loadAttemptCount+" 次嘗試載入（"+new Date().toLocaleTimeString()+"）：共需約 38MB（運算引擎 11MB＋偵測模型 4MB＋姿態模型 22MB），優先從本站同源下載，失敗會自動換備援來源；已快取的檔案不會重下。建議 Wi-Fi，進度如下，可隨時取消。";
   loadAbort=(typeof AbortController!=="undefined")?new AbortController():null;
   var signal=loadAbort?loadAbort.signal:undefined;
   loadLog=[];loadRecovered=[];
@@ -1962,8 +2202,8 @@ function loadModels(manual){
     return fetchFromSources(FILE_GLUE,onBytesFor(base1),signal);
   })
   .then(function(r){
-    glueBase=(r.source&&r.source.base)||ORT_CDNS[0].base;
-    glueMjsUrl=(r.source&&(r.source.mjsUrl||r.source.url))||(ORT_CDNS[0].base+"ort-wasm-simd-threaded.mjs");
+    glueBase=(r.source&&r.source.base)||assetBase();
+    glueMjsUrl=(r.source&&(r.source.mjsUrl||r.source.url))||(assetBase()+"ort-wasm-simd-threaded.js");
     glueBuf=r.buf;
     /* 注意：膠水程式不能用 Blob URL——ORT/Emscripten 會用
        import.meta.url 組相對 URL，blob: 會讓初始化直接失敗
