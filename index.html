@@ -101,7 +101,7 @@ details p,details li{font-size:.93rem}
 .switch input{width:22px;height:22px;accent-color:var(--teal)}
 /* 即時相機：全螢幕（Fullscreen API）或全視窗固定版面
    省空間分區（上下 flex、互不覆蓋）：上按鍵列／信心度（左）與關節角度（右）同一高度／
-   代償提醒／中間量測區／下面橫式三下條（凍結／關閉按鍵列上方）／最下面按鍵列（凍結左、關閉右） */
+   代償提醒／中間量測區／下面橫式三下條（下載／關閉按鍵列上方）／最下面按鍵列（下載左、關閉右） */
 #liveWrap{position:relative}
 #liveWrap.live-full{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column}
 #liveWrap.live-full #stage{position:absolute;inset:0;border-radius:0}
@@ -143,7 +143,7 @@ details p,details li{font-size:.93rem}
 #liveStatus span{background:rgba(7,32,54,.5);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-align:center;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #liveStatus button{pointer-events:auto}
-/* 三下取最大值：橫式一條放下面（凍結／關閉按鍵列上方），只留三下數字與按鍵，無說明字；
+/* 三下取最大值：橫式一條放下面（下載／關閉按鍵列上方），只留三下數字與按鍵，無說明字；
    只有重做提醒／最大值／已儲存才在條上方多一行短訊息 */
 #liveRepBox{position:relative;z-index:6;flex:none;margin:6px 10px 0;flex-wrap:wrap;align-items:center;gap:4px 6px;
   background:rgba(7,32,54,.42);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px;pointer-events:none;
@@ -162,7 +162,7 @@ details p,details li{font-size:.93rem}
   background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;padding:5px 10px;white-space:nowrap}
 .repBtns button.primary{background:rgba(168,220,247,.9);color:#07365c;border-color:rgba(168,220,247,.9)}
 .repBtns button:disabled{opacity:.55;cursor:default}
-/* 最下面按鍵列：凍結・人工修正在左、關閉相機在右、切換鏡頭居中小按鍵，左右分開不擠說明欄 */
+/* 最下面按鍵列：下載畫面在左、關閉相機在右、切換鏡頭居中小按鍵，左右分開不擠說明欄 */
 #liveWrap.live-full #liveBtns{position:relative;z-index:7;flex:none;flex-wrap:nowrap;gap:8px;margin:6px 0 0!important;
   padding:6px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:linear-gradient(transparent,rgba(0,0,0,.45) 38%)}
@@ -391,7 +391,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
           </div>
         </div>
         <div class="row hidden" id="liveBtns" style="margin-top:12px">
-          <button class="btn lime" style="flex:1.5" onclick="freezeLive()">凍結・人工修正</button>
+          <button class="btn lime" style="flex:1.5" id="liveDownloadBtn" onclick="downloadLiveShot()">下載畫面</button>
           <button class="btn alt switch" onclick="switchCamera()">切換鏡頭</button>
           <button class="btn alt" style="flex:1" onclick="stopLive()">關閉相機</button>
         </div>
@@ -540,10 +540,10 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
       <ul>
         <li>按「即時相機動態分析（全螢幕）」開啟相機，畫面直接全螢幕，骨架與目前項目的角度即時顯示，方便邊做動作邊觀察。</li>
         <li>全螢幕上方可以切換檢測項目與左／右側；上方同一高度左右分放：左邊顯示偵測狀態、FPS、推論毫秒與追蹤信心度，右邊顯示關節角度，代償提醒接在下方，半透明不擋畫面。偵測到人後以追蹤模式只跑姿態模型（每 18 幀或遺失時才重跑人體偵測），推論在背景執行緒進行，預覽畫面保持流暢；偵測不到人時會自動用全畫面估計並畫出骨架點位，同時提示退後讓全身入鏡。偵測到代償（軀幹傾斜、上臂未固定等）會即時提醒。</li>
-        <li>做到最大角度、姿勢穩定時按最下面左邊的「凍結・人工修正」，即時抓到的關節點會帶入照片，拖曳修正後再儲存紀錄。</li>
+        <li>做到最大角度、姿勢穩定時按最下面左邊的「下載畫面」，會把當下實際檢測畫面（相機畫面＋骨架＋角度面板）存成 PNG 圖片。</li>
         <li><b>語音三下取最大值</b>：開啟即時相機、就定位且偵測穩定後，語音（台灣中文 zh-TW）會說「請開始」；依序做 3 下，每下到最大角度停一下再放下，系統自動偵測每下峰值並語音報「第一下／第二下／第三下＋角度」，三下完成取最大值，可按下面橫式三下條的「儲存」直接存成紀錄，也可按「開始／重測」重測、開關語音；切換檢測項目或左／右側會重新開始三下流程。偵測中斷或幅度太小的一下不計，會在畫面提示重做。</li>
         <li>最下面中間「切換鏡頭」可換前／後鏡頭（前鏡頭預覽會鏡像，左右側標示仍以本人為準）；最下面右邊「關閉相機」回到一般畫面。</li>
-        <li>即時角度有平滑處理避免跳動，適合觀察趨勢；正式紀錄請以凍結後人工確認的點位為準。踝背屈的腳跟／腳尖即時模式為估計值，凍結後務必手動拖到正確位置。</li>
+        <li>即時角度有平滑處理避免跳動，適合觀察趨勢；需要人工修正點位時，改用上傳照片分析再拖曳修正。踝背屈的腳跟／腳尖即時模式為估計值。</li>
       </ul>
     </details>
     <details><summary>檢測報告怎麼看、怎麼輸出</summary>
@@ -564,7 +564,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
     <div class="notice warn">免責聲明：本工具為運動活動度篩檢與訓練追蹤用途，量測結果受拍攝角度、衣物與標點位置影響，不能取代醫療診斷或物理治療評估。如有疼痛、受傷或術後復健需求，請諮詢醫師或物理治療師。</div>
   </section>
 
-  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v22・GitHub Pages 版（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
+  <p class="foot">Hank運動訓練空間・RTMPose／RTMDet © OpenMMLab（Apache-2.0）・ONNX Runtime Web（MIT）・AAOS 參考值僅供對照・載入器 v23・GitHub Pages 版（2026-12-28）<br><span class="line-qr-wrap"><img class="line-qr" src="data:image/png;base64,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" alt="LINE 官方 @oos1684u QR Code"><span><b>LINE 官方 @oos1684u</b><br><span class="line-qr-hint">掃描 QR Code 加入</span></span></span></p>
 </div>
 
 <script>
@@ -612,7 +612,7 @@ var ITEMS=[
   cam:"手機架正前方，高度約胸口，頭到骨盆完整入鏡，鏡頭正對身體正面。",
   tips:["正面投影估算：以左右肩連線相對骨盆（左右髖）連線的投影長度估算旋轉角，不是直接量脊椎角度；左右比較與同拍法前後追蹤較可靠",
         "骨盆跟著轉會高估角度，軀幹側彎也會灌水；骨盆與雙膝全程朝前，可請人輕扶骨盆確認",
-        "不要甩頭或用手臂借力，轉到最大停 1 秒再拍／凍結；手動標點時把左右肩、左右髖點放到照片實際位置"],
+        "不要甩頭或用手臂借力，轉到最大停 1 秒再拍；手動標點時把左右肩、左右髖點放到照片實際位置"],
   pts:function(){return [5,6,11,12];}}
 ];
 var state={item:ITEMS[0],side:"L",points:null,imgW:0,imgH:0,hasImage:false,selPt:null,manual:false,liveStream:null,
@@ -984,7 +984,7 @@ function defaultPoints(){
    開啟即全螢幕（Fullscreen API，失敗或不支援則全視窗固定版面），
    連續推論 RTMDet（每 6 幀重偵測人體框）＋RTMPose（每幀抓點），
    骨架疊加、目前項目角度大字即時顯示，點位與角度皆平滑處理。
-   凍結後把該幀與即時抓點帶入照片，進入既有人工拖曳修正流程。 */
+   「下載畫面」把當下相機畫面＋骨架＋角度面板合成 PNG 下載。 */
 function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function liveStatus(msg,showRetry){
   var box=$("liveStatus");
@@ -1061,7 +1061,7 @@ function startLive(){
   loadModels(false).then(function(){
     if(state.liveRunning)liveStatus(null);
   }).catch(function(){
-    if(state.liveRunning)liveStatus("AI 模型載入失敗，無法即時分析。可重試載入，或按「凍結・人工修正」先拍照再手動標點。",true);
+    if(state.liveRunning)liveStatus("AI 模型載入失敗，無法即時分析。可重試載入，或關閉相機改用上傳照片／手動標點。",true);
   });
   var gen=state.liveGen;
   openCamera(state.liveFacing).then(function(){
@@ -1079,7 +1079,7 @@ function retryLiveModel(){
   loadModels(true).then(function(){
     if(state.liveRunning)liveStatus(null);
   }).catch(function(){
-    if(state.liveRunning)liveStatus("AI 模型載入仍失敗。可再重試，或按「凍結・人工修正」先拍照再手動標點。",true);
+    if(state.liveRunning)liveStatus("AI 模型載入仍失敗。可再重試，或關閉相機改用上傳照片／手動標點。",true);
   });
 }
 function switchCamera(){
@@ -1108,7 +1108,7 @@ function stopLive(){
   exitLiveFullscreen();
   if(state.liveWakeLock){try{state.liveWakeLock.release();}catch(e){}state.liveWakeLock=null;}
   if(state.hasImage)$("stageImg").classList.remove("hidden");
-  if(wasRunning){ /* 未凍結就關閉／相機開啟失敗：還原開啟前的照片點位 */
+  if(wasRunning){ /* 關閉相機／相機開啟失敗：還原開啟前的照片點位 */
     if(state.hasImage&&state.livePrevPoints){
       state.points=state.livePrevPoints;state.manual=state.livePrevManual;
       renderPoints();updateResult();
@@ -1119,28 +1119,66 @@ function stopLive(){
     state.livePrevPoints=null;
   }
 }
-function freezeLive(){
-  var v=$("stageVideo");
-  if(!v.videoWidth){liveStatus("相機畫面尚未就緒，請稍候再凍結。");return;}
-  var snap=null;
-  if(state.points&&sessions){
-    snap={};Object.keys(state.points).forEach(function(k){
-      var p=state.points[k];snap[k]={x:p.x,y:p.y,conf:p.conf};});
+function downloadLiveShot(){
+  var v=$("stageVideo"),stage=$("stage");
+  if(!v.videoWidth||!stage.clientWidth){liveStatus("相機畫面尚未就緒，請稍候再下載。");return;}
+  if(state.points)renderPoints(); /* 確保骨架 canvas 與目前畫面同步 */
+  var sw=stage.clientWidth,sh=stage.clientHeight;
+  var k=Math.max(1,Math.min(2.5,1600/Math.max(sw,sh))); /* 長邊約 1600px，畫面比例與實際檢測畫面相同 */
+  var W=Math.round(sw*k),H=Math.round(sh*k);
+  var c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  /* 相機畫面：與預覽相同 object-fit:cover 裁切，前鏡頭同步鏡像 */
+  var scale=Math.max(W/v.videoWidth,H/v.videoHeight);
+  var dw=v.videoWidth*scale,dh=v.videoHeight*scale,dx=(W-dw)/2,dy=(H-dh)/2;
+  ctx.save();
+  if(state.liveFacing==="user"){ctx.translate(W,0);ctx.scale(-1,1);}
+  ctx.drawImage(v,dx,dy,dw,dh);
+  ctx.restore();
+  /* 骨架：直接合成目前疊加 canvas（人體框、骨架線、關節點與標籤） */
+  var lines=$("lines");
+  if(lines.width&&lines.height)ctx.drawImage(lines,0,0,W,H);
+  /* 角度面板：照實際畫面位置與內容重繪（半透明深底、白字靠右） */
+  var box=$("liveAngleBox"),sr=stage.getBoundingClientRect(),br=box.getBoundingClientRect();
+  var px=(br.left-sr.left)*k,py=(br.top-sr.top)*k,pw=br.width*k,ph=br.height*k;
+  if(!(pw>40&&ph>30)){pw=142*k;ph=84*k;px=W-pw-10*k;py=54*k;}
+  var r=Math.min(12*k,ph/3);
+  ctx.beginPath();
+  ctx.moveTo(px+r,py);
+  ctx.arcTo(px+pw,py,px+pw,py+ph,r);ctx.arcTo(px+pw,py+ph,px,py+ph,r);
+  ctx.arcTo(px,py+ph,px,py,r);ctx.arcTo(px,py,px+pw,py,r);
+  ctx.closePath();
+  ctx.fillStyle="rgba(7,32,54,.55)";ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=Math.max(1,k);ctx.stroke();
+  ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="alphabetic";
+  var tx=px+pw-10*k;
+  ctx.font="700 "+Math.round(ph*0.16)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText($("liveAngleLab").textContent,tx,py+ph*0.25);
+  ctx.font="900 "+Math.round(ph*0.46)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText($("liveAngle").textContent,tx,py+ph*0.71);
+  ctx.font="700 "+Math.round(ph*0.16)+"px 'Noto Sans TC',sans-serif";
+  ctx.fillText($("liveAngleSub").textContent,tx,py+ph*0.93);
+  var now=new Date(),pad=function(n){return (n<10?"0":"")+n;};
+  var name="活動度檢測_"+state.item.name+"_"+(state.side==="L"?"左側":"右側")+"_"+
+    now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+
+    pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+".png";
+  var btn=$("liveDownloadBtn"),old=btn?btn.textContent:"";
+  var done=function(){
+    if(btn){btn.textContent="已下載 ✓";setTimeout(function(){btn.textContent=old;},1600);}
+  };
+  if(c.toBlob){
+    c.toBlob(function(blob){
+      if(!blob){liveStatus("畫面產生失敗，請再按一次「下載畫面」。");return;}
+      var url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);done();
+    },"image/png");
+  }else{
+    var a=document.createElement("a");
+    a.href=c.toDataURL("image/png");a.download=name;
+    document.body.appendChild(a);a.click();a.remove();done();
   }
-  var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
-  c.getContext("2d").drawImage(v,0,0);
-  var url=c.toDataURL("image/jpeg",0.92);
-  stopLive();
-  loadImageSource(url,false).then(function(img){
-    if(snap){
-      state.points=snap;state.manual=false;ensureExtraPoints();state.selPt=null;
-      renderPoints();updateResult();
-      setStatus("analyzeStatus","已凍結這一幀並帶入即時抓點。請拖曳關節點人工修正到正確位置（拖曳時有放大鏡），確認角度後儲存紀錄；也可按「回到即時相機」繼續動態觀察。"+(state.liveFacing==="user"?"（前鏡頭凍結照片為未鏡像原圖，左右側以本人為準。）":""),"ok");
-      $("stageCard").scrollIntoView({behavior:"smooth"});
-    }else{
-      return analyze(img);
-    }
-  });
 }
 function smoothLivePoints(raw){
   var prev=state.points,out={};
@@ -1163,7 +1201,7 @@ function updateLiveHud(angle){
   $("liveAngle").innerHTML=(angle===null?"–":angle.toFixed(1))+"<small>°</small>";
   var sub="AAOS "+state.item.aaos+"°";
   if(angle!==null)sub+=angle>=state.item.aaos?"・已達":"・差 "+(state.item.aaos-angle).toFixed(1)+"°";
-  if(state.item.id==="ankle_df")sub+="・估計值，凍結後修正";
+  if(state.item.id==="ankle_df")sub+="・估計值";
   if(state.item.id==="thoracic_rot")sub+="・投影估算";
   $("liveAngleSub").textContent=sub;
   $("liveStats").textContent=
@@ -1518,7 +1556,7 @@ async function liveLoop(gen){
       if(!state.liveRunning||gen!==state.liveGen)break;
       state.liveErrCount++;
       if(state.liveErrCount>=5)
-        liveStatus("即時分析連續出錯（"+errText(err)+"）。可按「凍結・人工修正」拍照分析，或關閉相機重新開啟。");
+        liveStatus("即時分析連續出錯（"+errText(err)+"）。可關閉相機改用上傳照片分析，或重新開啟相機。");
       await sleepMs(400);
     }
   }
