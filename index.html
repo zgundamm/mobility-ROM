@@ -68,7 +68,11 @@ input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid v
 .notice.err{background:#fdecea;color:var(--bad)}
 .notice.ok{background:#e6f4ec;color:var(--ok)}
 .hidden{display:none!important}
-progress{width:100%;height:10px;accent-color:var(--teal)}
+progress{width:100%;height:16px;accent-color:var(--teal);border:0;border-radius:99px;overflow:hidden;background:var(--chip)}
+progress::-webkit-progress-bar{background:var(--chip);border-radius:99px}
+progress::-webkit-progress-value{background:var(--teal);border-radius:99px;transition:width .3s ease}
+progress::-moz-progress-bar{background:var(--teal);border-radius:99px}
+#modelProgPct{font-weight:800;font-size:1.2rem;color:var(--teal2);min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
 #stage{position:relative;background:var(--stage);border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #stage img,#stage video{display:block;width:100%;height:auto;pointer-events:none}
 #stage video{aspect-ratio:3/4;object-fit:cover}
@@ -333,8 +337,13 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
           <button class="btn alt" id="loadModelBtn" onclick="loadModels(true).catch(function(){})">載入 AI 模型（首次共約 38MB，建議用 Wi-Fi，之後快取）</button>
         </div>
         <div id="modelStatus" class="muted" style="margin-top:8px">模型：RTMDet-nano 人體偵測＋RTMPose-s 17 點（OpenMMLab，Apache-2.0），以 ONNX Runtime Web（WASM 相容模式、單執行緒）在手機本機推論。首次需下載運算引擎＋模型共約 38MB，優先從本站同源下載，任一來源失敗（例如 Failed to fetch）會自動換備援來源（jsDelivr、unpkg、cdnjs、HuggingFace 等）；建議用 Wi-Fi，下載有進度、可取消，載入期間仍可選項目或先用手動標點。</div>
-        <progress id="modelProg" class="hidden" value="0" max="100"></progress>
-        <div id="modelProgText" class="muted hidden" style="margin-top:6px"></div>
+        <div id="modelProgWrap" class="hidden" style="margin-top:12px" role="status" aria-live="polite">
+          <div style="display:flex;align-items:center;gap:12px">
+            <progress id="modelProg" value="0" max="100" style="flex:1" aria-label="AI 模型載入進度"></progress>
+            <span id="modelProgPct">0%</span>
+          </div>
+          <div id="modelProgText" class="muted" style="margin-top:6px"></div>
+        </div>
         <div class="row hidden" id="modelCancelRow" style="margin-top:10px">
           <button class="btn alt sm" onclick="cancelLoad()">取消載入</button>
         </div>
@@ -1887,12 +1896,10 @@ function renderLoadProgress(){
     txt+="："+mb(ls.stageGot)+" / "+mb(ls.stageSize)+" MB（"+pct+"%）";
     if(ls.stageGot>0&&ls.stageGot<ls.stageSize)
       txt+="・約 "+mb(ls.stageGot/stageElapsed)+" MB/s";
-    var overall=Math.min(100,Math.round((ls.base+ls.stageGot)/SIZE_TOTAL*100));
-    $("modelProg").value=overall;
-    txt+="・總進度 "+overall+"%";
-  }else{
-    $("modelProg").removeAttribute("value");
   }
+  var overall=Math.min(100,Math.round((ls.base+Math.min(ls.stageGot,ls.stageSize||0))/SIZE_TOTAL*100));
+  $("modelProg").value=overall;
+  $("modelProgPct").textContent=overall+"%";
   txt+="・已等待 "+elapsed+" 秒";
   if(ls.note)txt+="・"+ls.note;
   $("modelProgText").textContent=txt;
@@ -2169,8 +2176,8 @@ function loadModels(manual){
     if(mb3&&mb3.scrollIntoView)mb3.scrollIntoView({behavior:"smooth",block:"center"});
   }
   btn.disabled=true;btn.textContent="AI 模型載入中…（可先選項目或手動標點）";
-  prog.classList.remove("hidden");prog.value=0;
-  $("modelProgText").classList.remove("hidden");
+  $("modelProgWrap").classList.remove("hidden");prog.value=0;
+  $("modelProgPct").textContent="0%";
   $("modelCancelRow").classList.remove("hidden");
   $("modelFailRow").classList.add("hidden");
   $("modelErrDetail").classList.add("hidden");
@@ -2272,18 +2279,18 @@ function loadModels(manual){
   .then(function(s){
     sessions=s;loadingModels=null;
     if(loadTick){clearInterval(loadTick);loadTick=null;}
-    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelProgWrap").classList.add("hidden");
     $("modelCancelRow").classList.add("hidden");$("modelFailRow").classList.add("hidden");
     btn.textContent="AI 模型已載入 ✓";btn.disabled=true;
-    st.textContent="模型就緒：上傳照片即自動抓點。照片只在本機運算。"+
-      (loadRecovered.length?"（部分來源失敗已自動切換："+loadRecovered.join("；")+"）":"");
-    renderErrDetail();
+    st.textContent="模型就緒：上傳照片即自動抓點。照片只在本機運算。";
+    /* 成功不顯示下載紀錄（loadLog 仍保留在記憶體，之後出問題可複製回報） */
+    $("modelErrDetail").innerHTML="";$("modelErrDetail").classList.add("hidden");
     return s;
   })
   .catch(function(err){
     loadingModels=null;
     if(loadTick){clearInterval(loadTick);loadTick=null;}
-    prog.classList.add("hidden");$("modelProgText").classList.add("hidden");
+    $("modelProgWrap").classList.add("hidden");
     $("modelCancelRow").classList.add("hidden");
     $("modelFailRow").classList.remove("hidden");
     btn.disabled=false;btn.textContent="重新載入 AI 模型（首次共約 38MB，建議用 Wi-Fi）";
