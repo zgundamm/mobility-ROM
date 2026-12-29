@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="ROM">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="assets/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -471,13 +471,13 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
       <h2>輸出報告</h2>
       <p style="margin-top:0">建議<b>人物圖＋雷達圖兩者都看</b>：人物圖一眼看出哪一側、哪個關節受限；雷達圖看十個項目整體輪廓與左右差。報告以每項目、每邊<b>最新一筆</b>紀錄組成，缺項顯示「未檢測」。</p>
       <div class="row">
-        <button class="btn" style="flex:1 1 42%" onclick="printReport()">列印／存 PDF（A4 一頁）</button>
+        <button class="btn" style="flex:1 1 42%" onclick="printReport()">列印／存 PDF 說明（A4 一頁）</button>
         <button class="btn lime" style="flex:1 1 42%" onclick="exportReportPNG()">下載報告 PNG 圖片</button>
         <button class="btn alt" style="flex:1 1 42%" onclick="shareReport()">分享報告圖片</button>
         <button class="btn alt" style="flex:1 1 42%" onclick="renderReport()">重新整理報告</button>
       </div>
       <div id="reportStatus"></div>
-      <p class="muted">按「列印／存 PDF」會直接開啟列印視窗，只輸出下方報告（一頁 A4），印表機選「另存為 PDF」即可存檔。PNG 與分享都在本機產生，免費、不上傳。</p>
+      <p class="muted">列印／存 PDF：用瀏覽器選單「列印」（電腦 Ctrl／Cmd+P；手機 Chrome「⋮」→「分享」→「列印」），只會輸出下方報告（一頁 A4），印表機選「另存為 PDF」即可存檔。PNG 與分享都在本機產生，免費、不上傳。</p>
     </div>
     <div class="report-sheet" id="reportSheet">
       <div class="report-head">
@@ -564,7 +564,7 @@ table.report-table .dt{color:var(--muted);font-size:.72rem}
         <li><b>兩者都看</b>：人物圖（正面）標示肩／胸椎／髖／膝／踝左右位置並依達成率上色，一眼看出哪側哪關節受限；雷達圖把 10 項目左右兩條線畫在同一張圖（軸為 AAOS 百分比），看整體輪廓與左右不對稱。</li>
         <li>報告用每項目、每邊<b>最新一筆</b>紀錄組成，沒測的顯示「未檢測」，雷達圖不畫點、不以 0 計算；明細表列左、右、AAOS、左右差、達成率與狀態，總結列完成度、最受限前三項與左右不對稱（≥10°）提醒。</li>
         <li>達成率＝角度÷AAOS 參考值；≥90% 綠（接近參考）、75–89% 黃（輕度受限）、&lt;75% 紅（明顯受限），僅供前後追蹤，不是診斷分級。</li>
-        <li><b>輸出</b>：「列印／存 PDF」直接開啟列印視窗、只印報告一頁 A4，印表機選「另存為 PDF」即可存檔；「下載 PNG」產生完整報告圖片（十項訓練影響說明依實際換行完整顯示、不截斷）；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
+        <li><b>輸出</b>：列印／存 PDF 用瀏覽器選單「列印」（電腦 Ctrl／Cmd+P；手機 Chrome「⋮」→「分享」→「列印」），只印報告一頁 A4，印表機選「另存為 PDF」即可存檔；「下載 PNG」產生完整報告圖片（十項訓練影響說明依實際換行完整顯示、不截斷）；「分享」用手機分享選單傳圖片（不支援時自動改下載）。全部在本機產生，免費、不上傳。</li>
       </ul>
     </details>
     <details><summary>各項目拍法一覽</summary><div id="guideAll"></div></details>
@@ -2778,10 +2778,7 @@ function renderReport(){
 }
 function printReport(){
   renderReport();
-  setStatus("reportStatus","正在開啟列印視窗：只會列印下方報告（A4 一頁），印表機選「另存為 PDF」即可存檔。若列印視窗沒有出現，請用瀏覽器選單「列印」（電腦 Ctrl／Cmd+P；手機 Chrome「⋮」→「分享」→「列印」）。","ok");
-  /* GitHub Pages／一般瀏覽器直接開啟列印；部分內嵌瀏覽器會擋下，
-     上方狀態訊息已提供瀏覽器選單的備援路徑。 */
-  setTimeout(function(){window.print();},60);
+  setStatus("reportStatus","請用瀏覽器選單「列印」：電腦 Ctrl／Cmd+P；手機 Chrome「⋮」→「分享」→「列印」。只會列印下方報告（A4 一頁），印表機選「另存為 PDF」即可存檔。","ok");
 }
 /* ---- PNG 報告：canvas 本機繪製（人物圖＋雷達圖＋明細＋說明＋總結）---- */
 function rr(ctx,x,y,w,h,r){
